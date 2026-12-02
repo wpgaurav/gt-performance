@@ -6,7 +6,7 @@ GT Performance is an independent WordPress performance plugin for safe page cach
 
 [Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgaurav/gt-performance/main/distribution-assets/wordpress-org/blueprints/blueprint.json) · [GT Performance Community](https://gauravtiwari.org/portal/) · [More WordPress Plugins](https://gauravtiwari.org/wordpress-plugins/)
 
-The current release is `1.3.8`. It is free GPL software in the WordPress.org plugin directory as [`gt-performance`](https://wordpress.org/plugins/gt-performance/), where 1.0.14 was its first release. Origin caching uses a maximum-impact shared-cache profile while aggressive frontend transformations remain opt-in. Cache correctness and prevention of private commerce-page caching take priority over cache hit rate.
+The current release is `1.4.0`. It is free GPL software in the WordPress.org plugin directory as [`gt-performance`](https://wordpress.org/plugins/gt-performance/), where 1.0.14 was its first release. Origin caching uses a maximum-impact shared-cache profile while aggressive frontend transformations remain opt-in. Cache correctness and prevention of private commerce-page caching take priority over cache hit rate.
 
 ## What is implemented
 
@@ -231,6 +231,46 @@ A warm run is now a sequence of bounded jobs instead of one request loop. It sta
 - **Order and limits:** the home page goes first, then sitemap entries modified in the last seven days, then everything else. **URLs per warming batch** (`preload_max_urls`, default 200, maximum 2,000) sets how many preloads are queued at once. The next batch waits until the previous one reports. With a positive `cache.entry_budget`, a run stops at that many entries (mobile copies count separately) and reports `capacity_limited` instead of evicting pages just to finish.
 - **Outcomes:** every preload records `origin_ready` (a fresh page is stored, and whether this request rebuilt it), `edge_observed` (Cloudflare answered from cache, so the origin was not rebuilt), `requested` (HTTP 200 with no stored page), `skipped`, or `failed`. HTTP 200 alone is not treated as success. With a separate mobile cache, mobile copies are requested with a phone user agent.
 - **Run states:** `discovering`, `warming`, `complete`, `partial` (a sitemap failed, was truncated, hit a limit, or preloads were disabled), `capacity_limited`, or `superseded`.
+
+### Template-aware loading
+
+In **Optimization → Template-aware loading**, select **Observe** to measure cache-eligible public pages in GT's store or optimize-only mode. In the published HTML a small sampler selects 5% of visible page views. The sampled browser loads the bundled [web-vitals 6.2.3](https://github.com/GoogleChrome/web-vitals/tree/v6.2.3) library. Metrics go to the same site's REST endpoint without credentials, referrers, page URLs, DOM text, or persistent visitor IDs. Do Not Track, Global Privacy Control, and a denied statistics signal from the available WordPress consent API suppress measurement. The site can disable the feature on a page with `gt_performance_loading_experiment`.
+
+Groups distinguish templates and mobile (up to 782 CSS pixels) or desktop. At least 30 observations with an 80% winner expose a candidate. Choose that group and **Run a controlled trial**. For images GT resolves the winning slot against the current page's final HTML and includes its responsive candidates. Explicit hero rules, existing image preloads and art-directed pictures take precedence. For text, enter the same-origin WOFF2 path actually used by that template. For an ordinary existing font preload, eligible control visits omit it and hint visits restore it. Otherwise the hint arm adds it. Pages outside the selected group retain their original policy.
+
+Both arms share one cached document. Half the sampled eligible visits receive each arm. The report shows p75 LCP and INP in milliseconds and p75 CLS. After at least 30 layout-shift observations per arm, a 100 ms LCP improvement with no increase in p75 CLS prompts a rollout suggestion. Apply or omit the hint explicitly. The threshold is a screening rule, not a statistical significance test. Missing metrics stay blank. Each group is bounded to 120 visits per arm, 48 template/viewport groups per site, and one accepted visit per group per second. The hourly maintenance job removes readings older than 28 days. A new cache generation or experiment configuration starts fresh cohorts. Export before changing settings:
+
+```sh
+wp gt-performance loading-report > loading-before.json
+```
+
+### First-interaction scripts
+
+With JavaScript delay enabled, turn on **Stage optional scripts after interaction**. Only explicitly selected registered classic scripts can enter the staged queue. The menu/form protections and **First-interaction script handles** keep interactive code and the prerequisites it needs ready. An unmatched dependent also prevents its selected prerequisite from being postponed. Unknown tags run as authored. The loader yields after the first input, then waits for each optional script to load or fail before it schedules the next one. It also releases idle work after five seconds. Compare p75 INP for the same groups across releases and exercise a first tap on the actual menu and form.
+
+### Repeat-visit compression
+
+The dictionary prototype handles **one same-origin, self-contained, registered classic JavaScript file** of up to 256 KiB. Select a bundle that can run from a different URL. Scripts that resolve chunks, workers or other resources relative to their own URL need their original location. HTTPS (or localhost), a working REST API and pretty permalinks are required. Publication is a trusted WP-CLI operation. The browser endpoint never accepts a file to publish.
+
+1. Publish the first version, then enable **Optimization → Repeat-visit compression**. For example, `wp gt-performance dictionary publish jquery-core includes/js/jquery/jquery.min.js`. For a theme bundle, use its WordPress handle and `content/themes/your-theme/assets/bundle.js`. Keep a copy of this exact public source for the following release.
+2. When the file changes, publish the same handle and path again. With PHP's dictionary-capable Zstandard extension, GT computes the patch on publication. Otherwise create and verify a pack offline with Python and the `zstd` command, transfer the pack to the server, and pass its local path to WP-CLI:
+
+   ```sh
+   python3 bin/dictionary-pack.py previous.js current.js bundle-pack.json
+   wp gt-performance dictionary publish jquery-core includes/js/jquery/jquery.min.js --pack=/private/path/bundle-pack.json
+   wp gt-performance dictionary status
+   ```
+
+3. Refresh cached HTML referencing the bundle as part of the asset release. GT checks that the registered source still matches the published bytes before emitting the content-addressed script URL. The normal first download registers as the dictionary; no separate dictionary download is needed. An exact SHA-256 match and browser support enable a smaller RFC 9842 `dcz` response. Gzip or identity covers other visits. The status command shows all body sizes including the 40-byte dcz header. A pack that cannot beat the smaller full representation is discarded.
+4. To roll back, switch off dictionary delivery. Older HTML can still resolve its signed script URL to the original source. Responses are browser-cacheable, private to shared caches, and carry `Vary` and `no-transform`. Confirm your host preserves the content-coding and dictionary headers before broad rollout.
+
+**Database → Autoloaded options** saves the 20 largest entries in WordPress's effective autoload set, their byte sizes and percentage shares, and the change in total bytes since the previous scan. Run `wp gt-performance diagnostics autoload --format=json` to take a new snapshot.
+
+**Tools → Outbound HTTP calls** opens a signed-in dashboard, homepage, or WooCommerce shop request. Refresh Tools after the page finishes to see calls grouped by host, total elapsed milliseconds, and the slowest call. Capture covers completed WordPress HTTP API calls from the start of `init` through shutdown. Short-circuited calls, direct cURL, and browser-side requests are outside that measurement. The latest result for the site expires after 24 hours. Read it with `wp gt-performance diagnostics http --format=json`.
+
+When Action Scheduler is active, **Tools → Health** and `wp gt-performance health` show pending actions at least 15 minutes late, the oldest scheduled delay when available, and failures from the last 24 hours. Counts above 100 display as 100+.
+
+**Optimization → Media** lets you exclude registered sizes and the full image from future modern-format conversions, including jobs waiting in the queue. Existing files remain available. Preview the jobs for a saved image with `wp gt-performance diagnostics media --attachment=123`. Multiple size names sharing a source file count once.
 
 **Tools → Health** combines queue backlog and age, the last scheduled queue run, WP-Cron, cache storage, drop-ins, edge ownership, runtime configuration publication, purge verification receipts, recent unused-CSS failures, and the latest warm run. Each row names its source (live probe or saved state) and observation time. It requests no pages and never estimates a site-wide hit rate: early cache and edge hits skip WordPress, so the plugin cannot count them. The same report appears as one WordPress Site Health test. **Download support report** exports redacted JSON, without absolute paths, credentials, or query strings.
 

@@ -34,7 +34,7 @@ final class ScriptPlan {
 	 * @param callable(string):bool                                         $selected   Whether a source matches a delay pattern.
 	 * @return array<string, array{action:string,reason:string}>
 	 */
-	public static function build( array $scripts, bool $defer, bool $delay, callable $excluded, callable $selected ): array {
+	public static function build( array $scripts, bool $defer, bool $delay, callable $excluded, callable $selected, ?callable $ready = null ): array {
 		$dependents = array();
 		foreach ( $scripts as $handle => $script ) {
 			foreach ( $script['deps'] as $dep ) {
@@ -48,7 +48,7 @@ final class ScriptPlan {
 		foreach ( $scripts as $handle => $script ) {
 			$plan[ $handle ] = array(
 				'action' => self::KEEP,
-				'reason' => $excluded( $script['src'] ) ? 'excluded' : 'unchanged',
+				'reason' => $excluded( $script['src'] ) || ( null !== $ready && $ready( (string) $handle, $script['src'] ) ) ? 'excluded' : 'unchanged',
 			);
 		}
 
@@ -60,7 +60,9 @@ final class ScriptPlan {
 				$chain   = self::closure( (string) $handle, $dependents );
 				$blocker = '';
 				foreach ( $chain as $member ) {
-					if ( $excluded( $scripts[ $member ]['src'] ) ) {
+					if ( null !== $ready && ( $ready( (string) $member, $scripts[ $member ]['src'] ) || ( '' !== $scripts[ $member ]['src'] && ! $selected( $scripts[ $member ]['src'] ) ) ) ) {
+						$blocker = $member . ' must be ready for interaction';
+					} elseif ( $excluded( $scripts[ $member ]['src'] ) ) {
 						$blocker = $member . ' is excluded';
 					} elseif ( $scripts[ $member ]['after'] ) {
 						$blocker = $member . ' has inline code that runs right after it';
@@ -91,7 +93,7 @@ final class ScriptPlan {
 				if ( self::KEEP !== $plan[ $handle ]['action'] || 'unchanged' !== $plan[ $handle ]['reason'] ) {
 					continue;
 				}
-				$blocker = self::deferBlocker( (string) $handle, $scripts, $dependents, $plan, $excluded, $memo );
+				$blocker = self::deferBlocker( (string) $handle, $scripts, $dependents, $plan, $excluded, $memo, null !== $ready );
 				$plan[ $handle ] = '' === $blocker
 					? array(
 						'action' => self::DEFER,
@@ -135,13 +137,13 @@ final class ScriptPlan {
 	 * @param callable(string):bool                                         $excluded   Exclusion test.
 	 * @param array<string, string>                                         $memo       Results by handle.
 	 */
-	private static function deferBlocker( string $handle, array $scripts, array $dependents, array $plan, callable $excluded, array &$memo ): string {
+	private static function deferBlocker( string $handle, array $scripts, array $dependents, array $plan, callable $excluded, array &$memo, bool $staged ): string {
 		if ( isset( $memo[ $handle ] ) ) {
 			return $memo[ $handle ];
 		}
 		$memo[ $handle ] = 'dependency cycle';
 		$blocker         = '';
-		if ( $excluded( $scripts[ $handle ]['src'] ) ) {
+		if ( ( $staged && self::KEEP === $plan[ $handle ]['action'] && 'unchanged' !== $plan[ $handle ]['reason'] ) || $excluded( $scripts[ $handle ]['src'] ) ) {
 			$blocker = $handle . ' is excluded';
 		} elseif ( $scripts[ $handle ]['after'] ) {
 			$blocker = $handle . ' has inline code that runs right after it';
@@ -150,7 +152,7 @@ final class ScriptPlan {
 				if ( self::DELAY === $plan[ $child ]['action'] ) {
 					continue;
 				}
-				$childBlocker = self::deferBlocker( $child, $scripts, $dependents, $plan, $excluded, $memo );
+				$childBlocker = self::deferBlocker( $child, $scripts, $dependents, $plan, $excluded, $memo, $staged );
 				if ( '' !== $childBlocker ) {
 					$blocker = 'dependent ' . $child . ' cannot be deferred (' . $childBlocker . ')';
 					break;

@@ -79,6 +79,33 @@ final class ImageVariantGeneratorTest extends TestCase {
 		);
 	}
 
+	public function test_exclusions_filter_sizes_before_alias_deduplication(): void {
+		$settings = Settings::defaults();
+		$settings['media']['optimize_uploads'] = true;
+		$settings['media']['excluded_variant_sizes'] = array( 'full', 'medium' );
+		$GLOBALS['gtperf_test_options'][ Settings::OPTION ] = $settings;
+		$metadata = array( 'file' => '2026/08/fixture.png', 'sizes' => array(
+			'medium' => array( 'file' => '400.png' ),
+			'theme-alias' => array( 'file' => '400.png' ),
+			'new-theme-size' => array( 'file' => '600.png' ),
+		) );
+		$generator = new ImageVariantGenerator( new Logger() );
+		$generator->enqueue( $metadata, 42 );
+		self::assertSame( array( array( 42, 'theme-alias' ), array( 42, 'new-theme-size' ) ), array_column( $GLOBALS['gtperf_test_actions'], 'args' ) );
+		self::assertFalse( Settings::affectsCachedPages( Settings::defaults(), $settings ) );
+	}
+
+	public function test_plans_only_convertible_sources_in_mixed_attachment_metadata(): void {
+		$GLOBALS['gtperf_test_options'][ Settings::OPTION ]['media']['optimize_uploads'] = true;
+		$worker = new ImageVariantGenerator( new Logger() );
+		$metadata = array( 'file' => 'already.webp', 'sizes' => array(
+			'modern' => array( 'file' => 'small.webp' ),
+			'preview' => array( 'file' => 'preview.JPG' ),
+		) );
+		self::assertSame( array( 'preview' ), $worker->plannedSizes( $metadata, 42 ) );
+		self::assertSame( array(), $worker->plannedSizes( array( 'file' => 'audio.mp3' ), 42 ) );
+	}
+
 	public function testDisabledUploadOptimizationDoesNotQueueAttachment(): void {
 		$metadata = array( 'file' => '2026/08/example.png' );
 

@@ -928,6 +928,147 @@ final class Command {
 	}
 
 	/**
+	 * Export current first-party field measurements, including sample counts per metric.
+	 *
+	 * @subcommand loading-report
+	 */
+	public function loadingReport(): void {
+		\WP_CLI::line(
+			(string) wp_json_encode(
+				array(
+					'epoch' => \GTPerformance\Optimization\LoadingMetrics::epoch(),
+					'mode' => Settings::get( 'delivery.mode', 'off' ),
+					'staged' => (bool) Settings::get( 'javascript.staged', false ),
+					'rows' => \GTPerformance\Optimization\LoadingMetrics::report(),
+				),
+				JSON_PRETTY_PRINT
+			)
+		);
+	}
+
+	/**
+	 * Publish or inspect a repeat-visit compression bundle.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : status or publish.
+	 *
+	 * [<handle>]
+	 * : Registered classic script handle.
+	 *
+	 * [<source>]
+	 * : Public JS path beginning content/themes/, content/plugins/, or includes/js/.
+	 *
+	 * [--pack=<file>]
+	 * : Local JSON from bin/dictionary-pack.py, built from the previous and current source.
+	 *
+	 * @param list<string> $args Positional arguments.
+	 * @param array<string,string> $assocArgs Options.
+	 */
+	public function dictionary( array $args, array $assocArgs ): void {
+		$action = $args[0] ?? '';
+		if ( 'status' === $action ) {
+			\WP_CLI::line( (string) wp_json_encode( get_option( \GTPerformance\Optimization\DictionaryDelivery::META, null ), JSON_PRETTY_PRINT ) );
+			return;
+		}
+		if ( 'publish' !== $action || count( $args ) !== 3 ) {
+			\WP_CLI::error( 'Use dictionary status or dictionary publish <handle> <source> [--pack=<file>].' );
+			return;
+		}
+		$pack = '';
+		if ( isset( $assocArgs['pack'] ) ) {
+			$file = realpath( $assocArgs['pack'] );
+			if ( ! $file || ! is_file( $file ) || ! is_readable( $file ) || filesize( $file ) > 400000 ) {
+				\WP_CLI::error( 'Choose a readable local dictionary pack under 400 KB.' );
+				return;
+			}
+			$pack = file_get_contents( $file );
+			if ( ! is_string( $pack ) || '' === $pack ) {
+				\WP_CLI::error( 'Empty or unreadable dictionary pack.' );
+				return;
+			}
+		}
+		$result = \GTPerformance\Optimization\DictionaryDelivery::publish( $args[1], $args[2], $pack );
+		if ( is_wp_error( $result ) ) {
+			\WP_CLI::error( $result->get_error_message() );
+			return;
+		}
+		\WP_CLI::line( (string) wp_json_encode( $result, JSON_PRETTY_PRINT ) );
+	}
+
+	/**
+	 * Inspect autoloaded options, outbound HTTP calls, or planned image conversions.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <report>
+	 * : autoload, http or media. The autoload scan saves a new baseline.
+	 *
+	 * [--attachment=<id>]
+	 * : Image attachment ID for the media queue preview.
+	 *
+	 * [--format=<format>]
+	 * : table or json.
+	 *
+	 * @param list<string> $args Positional arguments.
+	 * @param array<string,string> $assocArgs Named arguments.
+	 */
+	public function diagnostics( array $args, array $assocArgs ): void {
+		$type   = $this->action( $args, '', array( 'autoload', 'http', 'media' ), 'diagnostics' );
+		$format = $assocArgs['format'] ?? 'table';
+		if ( null === $type ) {
+			return;
+		}
+		if ( ! in_array( $format, array( 'json', 'table' ), true ) ) {
+			\WP_CLI::error( 'Use --format=table or --format=json.' );
+			return;
+		}
+		if ( 'autoload' === $type ) {
+			$report = \GTPerformance\Diagnostics\AutoloadReport::scan();
+			if ( is_wp_error( $report ) ) {
+				\WP_CLI::error( $report->get_error_message() );
+				return;
+			}
+			$columns = array( 'name', 'bytes', 'percent' );
+			$summary = sprintf( '%d options, %d bytes. Change since previous scan: %s.', $report['count'], $report['bytes'], null === $report['delta_bytes'] ? 'first scan' : sprintf( '%+d bytes', $report['delta_bytes'] ) );
+		} elseif ( 'media' === $type ) {
+			$id = filter_var( $assocArgs['attachment'] ?? null, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+			if ( false === $id || ! wp_attachment_is_image( $id ) ) {
+				\WP_CLI::error( 'Supply an image attachment ID with --attachment=<id>.' );
+				return;
+			}
+			$metadata = wp_get_attachment_metadata( $id );
+			if ( ! is_array( $metadata ) ) {
+				\WP_CLI::error( 'The image has no saved attachment metadata.' );
+				return;
+			}
+			$sizes = ( new \GTPerformance\Optimization\ImageVariantGenerator( new \GTPerformance\Core\Logger() ) )->plannedSizes( $metadata, $id );
+			$report = array(
+				'attachment_id' => $id,
+				'jobs' => count( $sizes ),
+				'rows' => array_map( static fn( string $key ): array => array( 'size' => $key ), $sizes ),
+			);
+			$columns = array( 'size' );
+			$summary = sprintf( '%d conversion jobs would be submitted for attachment %d.', count( $sizes ), $id );
+		} else {
+			$report = get_transient( \GTPerformance\Diagnostics\HttpCapture::RESULT );
+			if ( ! is_array( $report ) ) {
+				\WP_CLI::error( 'No current HTTP capture. Open a capture link under GT Performance > Tools.' );
+				return;
+			}
+			$columns = array( 'host', 'calls', 'total_ms', 'slowest_ms' );
+			$summary = sprintf( 'Captured %s (%s). Calls to additional hosts omitted: %d.', gmdate( 'c', $report['captured_at'] ), $report['area'], $report['omitted_calls'] );
+		}
+		if ( 'json' === $format ) {
+			\WP_CLI::line( (string) wp_json_encode( $report, JSON_PRETTY_PRINT ) );
+			return;
+		}
+		\WP_CLI::line( $summary );
+		\WP_CLI\Utils\format_items( 'table', $report['rows'], $columns );
+	}
+
+	/**
 	 * Preview or execute database cleanup.
 	 *
 	 * Runs the tasks saved on the Database tab. Revisions keep the newest

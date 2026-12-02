@@ -7,12 +7,13 @@
 
 declare(strict_types=1);
 
+defined( 'WPINC' ) || define( 'WPINC', 'wp-includes' );
 defined( 'ABSPATH' ) || define( 'ABSPATH', '/tmp/wordpress/' );
 defined( 'WP_CONTENT_DIR' ) || define( 'WP_CONTENT_DIR', '/tmp/wordpress/wp-content' );
 defined( 'GTPERF_DIR' ) || define( 'GTPERF_DIR', dirname( __DIR__ ) );
 defined( 'GTPERF_FILE' ) || define( 'GTPERF_FILE', dirname( __DIR__ ) . '/gt-performance.php' );
 defined( 'GTPERF_BASENAME' ) || define( 'GTPERF_BASENAME', 'gt-performance/gt-performance.php' );
-defined( 'GTPERF_VERSION' ) || define( 'GTPERF_VERSION', '1.3.8' );
+defined( 'GTPERF_VERSION' ) || define( 'GTPERF_VERSION', '1.4.0' );
 
 if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
 	/**

@@ -20,6 +20,12 @@ final class Eligibility {
 		if ( $request->alternateRepresentation() ) {
 			return Decision::deny( 'alternate_representation' );
 		}
+		if ( array_key_exists( 'gtperf_bundle', $request->query ) ) {
+			return Decision::deny( 'query:gtperf_bundle' );
+		}
+		if ( array_key_exists( 'gtperf_capture_http', $request->query ) ) {
+			return Decision::deny( 'query:gtperf_capture_http' );
+		}
 		// Asset delivery must never collide with a cached HTML page, even when an
 		// administrator accidentally adds this parameter to the ignored-query list.
 		if ( array_key_exists( 'gtperf_js', $request->query ) ) {

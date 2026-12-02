@@ -156,6 +156,8 @@ final class Settings {
 				'minify'         => false,
 				'defer'          => false,
 				'delay'          => false,
+				'staged'         => false,
+				'ready_handles'  => array(),
 				'delay_patterns' => array(
 					'clarity.ms',
 					'connect.facebook.net',
@@ -170,6 +172,7 @@ final class Settings {
 				'add_dimensions'        => true,
 				'critical_images'       => 2,
 				'optimize_uploads'      => false,
+				'excluded_variant_sizes' => array(),
 				'rewrite_variants'      => false,
 				'format'                => 'webp',
 				'compression'           => 82,
@@ -250,6 +253,12 @@ final class Settings {
 			'agents'     => array(
 				'mode' => 'off',
 			),
+			'delivery'   => array(
+				'mode'       => 'off',
+				'target'     => '',
+				'font'       => '',
+				'dictionary' => false,
+			),
 			'speculation' => array(
 				'mode' => 'core',
 			),
@@ -327,6 +336,12 @@ final class Settings {
 		$merged['cache']['preload_sitemaps'] = self::sanitizeSitemaps( $merged['cache']['preload_sitemaps'] ?? array() );
 		$merged['advisor']['enabled']        = (bool) ( $merged['advisor']['enabled'] ?? false );
 		$merged['advisor']['provider']       = sanitize_key( (string) ( $merged['advisor']['provider'] ?? '' ) );
+		$mode = $merged['delivery']['mode'] ?? '';
+		$merged['delivery']['mode'] = in_array( $mode, array( 'observe', 'trial', 'apply', 'omit' ), true ) ? $mode : 'off';
+		$target = $merged['delivery']['target'] ?? '';
+		$merged['delivery']['target'] = is_string( $target ) && preg_match( '/^[a-z0-9_-]{1,64}\|(mobile|desktop)\|(text|img-(?:[0-9]|1[01]))$/D', $target ) ? $target : '';
+		$font = $merged['delivery']['font'] ?? '';
+		$merged['delivery']['font'] = is_string( $font ) && preg_match( '~^/(?!/)[a-zA-Z0-9_./%-]+\.woff2$~iD', $font ) ? $font : '';
 		$merged['speculation']['mode']       = in_array( $merged['speculation']['mode'] ?? 'core', \GTPerformance\Optimization\SpeculationPolicy::MODES, true ) ? (string) $merged['speculation']['mode'] : 'core';
 		$merged['agents']['mode']            = in_array( $merged['agents']['mode'] ?? 'off', \GTPerformance\Abilities\Permissions::MODES, true ) ? (string) $merged['agents']['mode'] : 'off';
 		$merged['cache']['post_publish_purge'] = ( new \GTPerformance\Cache\PostPublishPurgePolicy() )->sanitize(
@@ -419,6 +434,8 @@ final class Settings {
 			array( 'javascript', 'minify' ),
 			array( 'javascript', 'defer' ),
 			array( 'javascript', 'delay' ),
+			array( 'javascript', 'staged' ),
+			array( 'delivery', 'dictionary' ),
 			array( 'media', 'lazy_load' ),
 			array( 'media', 'add_dimensions' ),
 			array( 'media', 'optimize_uploads' ),
@@ -481,8 +498,10 @@ final class Settings {
 		$merged['redis']['connection_timeout']     = max( 0.1, min( 10.0, (float) ( $merged['redis']['connection_timeout'] ?? 0.5 ) ) );
 		$merged['redis']['read_timeout']           = max( 0.1, min( 10.0, (float) ( $merged['redis']['read_timeout'] ?? 0.5 ) ) );
 		$merged['bloat']['google_maps_exclusions'] = self::sanitizeList( $merged['bloat']['google_maps_exclusions'] ?? array() );
+		$merged['media']['excluded_variant_sizes'] = self::sanitizeList( $merged['media']['excluded_variant_sizes'] ?? array() );
 		$merged['media']['lazy_render_selectors'] = self::sanitizeList( $merged['media']['lazy_render_selectors'] ?? array() );
 		$merged['javascript']['exclusions']       = self::sanitizeList( $merged['javascript']['exclusions'] ?? array() );
+		$merged['javascript']['ready_handles'] = array_values( array_filter( array_map( 'sanitize_key', self::sanitizeList( $merged['javascript']['ready_handles'] ?? array() ) ) ) );
 		$merged['javascript']['delay_patterns']   = self::sanitizeList( $merged['javascript']['delay_patterns'] ?? array() );
 		$safelist                                  = \GTPerformance\Optimization\Css\SelectorSafelist::split( $merged['css']['safelist'] ?? array() );
 		$safelist                                  = array_map( 'sanitize_text_field', $safelist );
@@ -524,6 +543,7 @@ final class Settings {
 		'cloudflare.drift_hash',
 		'xcloud',
 		'media.optimize_uploads',
+		'media.excluded_variant_sizes',
 		'media.compression',
 		'database',
 		'bloat.heartbeat_mode',

@@ -27,17 +27,7 @@ final class ImageVariantGenerator {
 	 * @return array<string, mixed>
 	 */
 	public function enqueue( array $metadata, int $attachmentId ): array {
-		if ( ! (bool) Settings::get( 'media.optimize_uploads', false ) ) {
-			return $metadata;
-		}
-		if ( $attachmentId <= 0 ) {
-			return $metadata;
-		}
-		if ( ! (bool) apply_filters( 'gt_performance_generate_image_variants', true, $attachmentId, $metadata ) ) {
-			return $metadata;
-		}
-
-		foreach ( $this->variantKeys( $metadata ) as $variantKey ) {
+		foreach ( $this->plannedSizes( $metadata, $attachmentId ) as $variantKey ) {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- ENQUEUE_HOOK is the prefixed literal 'gt_performance_enqueue_image_variants'.
 			do_action( self::ENQUEUE_HOOK, $attachmentId, $variantKey );
 		}
@@ -66,18 +56,19 @@ final class ImageVariantGenerator {
 		if ( ! is_array( $metadata ) ) {
 			throw new \RuntimeException( 'Image attachment metadata is unavailable.' );
 		}
-		if ( ! (bool) apply_filters( 'gt_performance_generate_image_variants', true, $attachmentId, $metadata ) ) {
+		$selected = $this->plannedSizes( $metadata, $attachmentId );
+		if ( ! $selected ) {
 			return;
 		}
 
+		$variantKey = (string) ( $payload['variant_key'] ?? 'full' );
 		$source = get_attached_file( $attachmentId );
 		if ( ! is_string( $source ) || ! is_readable( $source ) ) {
 			$this->logger->log( 'warning', 'Image source unavailable for queued variant generation', array( 'attachment_id' => $attachmentId ) );
 			return;
 		}
 
-		$variantKey = (string) ( $payload['variant_key'] ?? 'full' );
-		$file       = $this->fileForVariant( $source, $metadata, $variantKey );
+		$file = $this->fileForVariant( $source, $metadata, $variantKey );
 		if ( null === $file || ! is_readable( $file ) ) {
 			$this->logger->log(
 				'warning',
@@ -88,6 +79,15 @@ final class ImageVariantGenerator {
 				)
 			);
 			return;
+		}
+
+		// An older job can name an excluded size that shares a file with a selected size.
+		// Match the physical source before deciding to skip the queued conversion.
+		if ( ! in_array( $variantKey, $selected, true ) ) {
+			$selectedFiles = array_map( fn( string $size ): ?string => $this->fileForVariant( $source, $metadata, $size ), $selected );
+			if ( ! in_array( $file, $selectedFiles, true ) ) {
+				return;
+			}
 		}
 
 		$started   = microtime( true );
@@ -123,14 +123,18 @@ final class ImageVariantGenerator {
 			}
 
 			$srcset = (string) $processor->get_attribute( 'srcset' );
-			if ( '' !== $srcset ) {
-				$items = array();
+			if ( '' !== $srcset && false === stripos( $srcset, 'data:' ) && false === strpbrk( $srcset, '?#' ) ) {
+				$items   = array();
+				$changed = false;
 				foreach ( explode( ',', $srcset ) as $item ) {
 					$parts   = preg_split( '/\\s+/', trim( $item ), 2 );
 					$variant = $this->variantUrl( (string) ( $parts[0] ?? '' ) );
+					$changed = $changed || null !== $variant;
 					$items[] = ( $variant ?? (string) ( $parts[0] ?? '' ) ) . ( isset( $parts[1] ) ? ' ' . $parts[1] : '' );
 				}
-				$processor->set_attribute( 'srcset', implode( ', ', $items ) );
+				if ( $changed ) {
+					$processor->set_attribute( 'srcset', implode( ', ', $items ) );
+				}
 			}
 		}
 
@@ -146,7 +150,7 @@ final class ImageVariantGenerator {
 		$format = (string) Settings::get( 'media.format', 'webp' );
 		$mime   = 'avif' === $format ? 'image/avif' : 'image/webp';
 		$target = preg_replace( '/\\.(?:jpe?g|png)$/i', '.' . ( 'image/avif' === $mime ? 'avif' : 'webp' ), $file );
-		if ( ! is_string( $target ) || is_file( $target ) ) {
+		if ( ! is_string( $target ) || $target === $file || ( is_file( $target ) && filesize( $target ) > 0 ) ) {
 			return false;
 		}
 
@@ -160,21 +164,24 @@ final class ImageVariantGenerator {
 		\GTPerformance\Queue\JobLease::checkpoint();
 		$temp = dirname( $target ) . '/.gtperf-' . wp_generate_uuid4() . '.' . ( 'image/avif' === $mime ? 'avif' : 'webp' );
 		$saved = $editor->save( $temp, $mime );
-		if ( is_wp_error( $saved ) ) {
+		if ( is_wp_error( $saved ) || ! is_file( $temp ) || 0 === filesize( $temp ) || wp_get_image_mime( $temp ) !== $mime ) {
 			wp_delete_file( $temp );
-			$this->logger->log( 'warning', 'Image variant generation failed', array( 'error' => $saved->get_error_message() ) );
+			$error = is_wp_error( $saved ) ? $saved->get_error_message() : 'The editor did not produce the requested format.';
+			$this->logger->log( 'warning', 'Image variant generation failed', array( 'error' => $error ) );
 			return false;
 		}
 
+		$published = false;
 		try {
-			return \GTPerformance\Queue\JobLease::publish(
+			$published = \GTPerformance\Queue\JobLease::publish(
 				static function () use ( $temp, $target ): bool {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Publish the complete encoded image atomically.
 					return rename( $temp, $target );
 				}
 			);
+			return $published;
 		} finally {
-			if ( is_file( $temp ) ) {
+			if ( ! $published ) {
 				wp_delete_file( $temp );
 			}
 		}
@@ -190,17 +197,22 @@ final class ImageVariantGenerator {
 	 * @param array<string, mixed> $metadata Attachment metadata.
 	 * @return list<string>
 	 */
-	private function variantKeys( array $metadata ): array {
-		$keys = array( 'full' );
-		$seen = array();
+	public function plannedSizes( array $metadata, int $attachmentId ): array {
+		if ( $attachmentId <= 0 || ! Settings::get( 'media.optimize_uploads', false ) || ! apply_filters( 'gt_performance_generate_image_variants', true, $attachmentId, $metadata ) ) {
+			return array();
+		}
+		$excluded = (array) Settings::get( 'media.excluded_variant_sizes', array() );
+		$source   = (string) ( $metadata['file'] ?? get_attached_file( $attachmentId ) );
+		$keys     = ! in_array( 'full', $excluded, true ) && self::convertible( $source ) ? array( 'full' ) : array();
+		$seen     = $keys && ! empty( $metadata['file'] ) ? array( basename( (string) $metadata['file'] ) => true ) : array();
 
 		foreach ( (array) ( $metadata['sizes'] ?? array() ) as $key => $size ) {
-			if ( ! is_array( $size ) || empty( $size['file'] ) ) {
+			if ( in_array( (string) $key, $excluded, true ) || ! is_array( $size ) || empty( $size['file'] ) ) {
 				continue;
 			}
 
 			$file = basename( (string) $size['file'] );
-			if ( '' === $file || isset( $seen[ $file ] ) ) {
+			if ( ! self::convertible( $file ) || isset( $seen[ $file ] ) ) {
 				continue;
 			}
 
@@ -235,18 +247,23 @@ final class ImageVariantGenerator {
 		return dirname( $source ) . '/' . basename( (string) $size['file'] );
 	}
 
+	private static function convertible( string $name ): bool {
+		return 1 === preg_match( '/\.(?:jpe?g|png)$/iD', $name );
+	}
+
 	private function variantUrl( string $url ): ?string {
 		$uploads = wp_get_upload_dir();
-		$baseUrl = (string) ( $uploads['baseurl'] ?? '' );
+		$baseUrl = rtrim( (string) ( $uploads['baseurl'] ?? '' ), '/' );
 		$baseDir = (string) ( $uploads['basedir'] ?? '' );
-		if ( '' === $url || '' === $baseUrl || ! str_starts_with( $url, $baseUrl ) ) {
+		// Query strings can select a transformation or carry a path-specific signature.
+		if ( '' === $baseUrl || '' === $baseDir || ! str_starts_with( $url, $baseUrl . '/' ) || false !== strpbrk( $url, '?#' ) || ! self::convertible( $url ) ) {
 			return null;
 		}
 
-		$relative = (string) wp_parse_url( substr( $url, strlen( $baseUrl ) ), PHP_URL_PATH );
+		$relative = substr( $url, strlen( $baseUrl ) );
 		$format   = (string) Settings::get( 'media.format', 'webp' );
 		$relative = preg_replace( '/\\.(?:jpe?g|png)$/i', '.' . ( 'avif' === $format ? 'avif' : 'webp' ), $relative );
-		if ( ! is_string( $relative ) || ! is_file( $baseDir . $relative ) ) {
+		if ( ! is_string( $relative ) || ! is_file( $baseDir . $relative ) || ! filesize( $baseDir . $relative ) ) {
 			return null;
 		}
 

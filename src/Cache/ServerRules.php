@@ -332,7 +332,7 @@ final class ServerRules {
 			$ignored = array_values(
 				array_filter(
 					array_map( 'strval', (array) ( $config['cache']['ignored_query_params'] ?? array() ) ),
-					static fn ( string $parameter ): bool => 1 === preg_match( '/^[A-Za-z0-9_.-]{1,64}$/', $parameter )
+					static fn ( string $parameter ): bool => ! in_array( strtolower( $parameter ), array( 'gtperf_capture_http', 'gtperf_bundle' ), true ) && 1 === preg_match( '/^[A-Za-z0-9_.-]{1,64}$/', $parameter )
 				)
 			);
 			$common = null === $common ? $ignored : array_values( array_intersect( $common, $ignored ) );

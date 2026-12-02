@@ -4,7 +4,7 @@ Tags: cache, performance, cloudflare, unused css, woocommerce
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.8
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Speed doesn't matter if the site breaks, so safety comes first. WooCommerce, Eas
 
 It also shows its work. Explain this page tells you why any URL is or isn't cached. Each purge comes with a receipt showing whether it actually reached Cloudflare, the health report lists what needs attention, and settings history lets you roll back a change.
 
-GT Performance suits blogs, content sites, online stores, and anyone who manages sites from WP-CLI or deploy scripts. Everything runs on your own WordPress server. There's no account to create, no telemetry, and the plugin never contacts servers of its own.
+GT Performance suits blogs, content sites, online stores, and anyone who manages sites from WP-CLI or deploy scripts. Everything runs on your own WordPress server. There's no account to create. Optional field measurements stay on your WordPress site. The plugin never contacts servers of its own.
 
 ### Feature highlights
 
@@ -148,7 +148,7 @@ On WordPress 7.0 or later, an optional adviser explains diagnostics using the AI
 
 ### Privacy
 
-GT Performance collects no data and has no telemetry. It contacts a third-party service only after you turn on an integration that needs one. Each service, what it receives, and when is listed under External Services below.
+Field measurements are disabled by default. When enabled, a sample of public visitors sends template, viewport class, LCP element type or image slot, cohort, and timings to your own site. The plugin stores no visitor identifiers, page text, referrers, or visited URLs in this report. Samples age out after 28 days during scheduled maintenance. It contacts a third-party service only after you turn on an integration that needs one. Each service, what it receives, and when is listed under External Services below.
 
 ### Links
 
@@ -247,6 +247,9 @@ Cache warming, CSS generation, and purge verification request your own site's UR
 
 == Upgrade Notice ==
 
+= 1.4.0 =
+Adds opt-in loading measurement and preload trials, staged optional scripts, repeat-visit compression for one script, and autoload, outbound HTTP and Action Scheduler diagnostics. WooCommerce order notes no longer purge the cache.
+
 = 1.3.8 =
 Adds Clear expired transients and Clear all transients to the admin bar, and fixes the Database tab's transient count.
 
@@ -296,6 +299,17 @@ Removes the automatic revision limit and multisite activation. Cloudflare edge c
 Upgrading from 1.0.0 or earlier requires replacing the cache drop-in first. Run the standalone repair script linked in the 1.0.4 changelog entry before updating.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added first-party LCP, CLS and INP sampling, viewport-specific image or font preload trials, and controlled rollout. All are off by default. The local measurement library is web-vitals 6.2.3 from https://github.com/GoogleChrome/web-vitals/tree/v6.2.3, distributed under Apache-2.0.
+* Added staged JavaScript delay with dependency and first-interaction protection.
+* Added RFC 9842 dictionary delivery for one approved classic script, with gzip and ordinary fallbacks and WP-CLI bundle publication.
+* Database can scan the largest autoloaded options. Tools can capture outbound HTTP timings and report Action Scheduler delays and recent failures. WP-CLI supports autoload scans, HTTP reports, a loading report, and a conversion queue preview for one attachment.
+* Optimization lets you skip selected sizes during image conversion. The encoder checks the output format before publishing and replaces empty variants left by older jobs.
+* WooCommerce order notes skip public cache invalidation. Public product reviews and stock changes continue to invalidate cached pages.
+* Fixed image conversion planning and URL rewriting for unsupported formats and for URLs carrying transformations or signatures.
+* Fixed health checks during Action Scheduler migrations, and excluded HTTP capture URLs from cache rules.
+* Improved admin spacing for diagnostic reports, media settings, form actions, and dashboard cards, and fixed narrow-screen overflow in Tools and Setup.
 
 = 1.3.8 =
 * The admin bar's GT Performance menu has Clear expired transients and Clear all transients. Each runs the Database tab's cleanup at once and opens the Database tab with the number removed. Clearing all transients also flushes the object cache. On sites with a persistent object cache, where WordPress keeps transients outside the database, the notice says so.

@@ -70,6 +70,12 @@ final class Plugin {
 			new \GTPerformance\Database\DatabaseModule(),
 		);
 
+		// Only a marked page load installs timing hooks. Resolve permissions after authentication loads.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- HttpCapture::start verifies nonce and capability.
+		if ( isset( $_GET['gtperf_capture_http'] ) ) {
+			add_action( 'init', array( \GTPerformance\Diagnostics\HttpCapture::class, 'start' ), 0 );
+		}
+
 		// LiteSpeed's own cache, and any purge still owed to it after switching off.
 		if ( Settings::get( 'cache.litespeed', false ) || array() !== get_option( \GTPerformance\Cache\LiteSpeedCache::QUEUE_OPTION, array() ) ) {
 			$this->modules[] = new \GTPerformance\Cache\LiteSpeedCache();

@@ -129,6 +129,11 @@ final class HealthReport {
 			);
 		}
 
+		if ( isset( $evidence['scheduler'] ) ) {
+			$scheduler = $evidence['scheduler'];
+			$checks[] = self::check( 'action_scheduler', __( 'Action Scheduler', 'gt-performance' ), $scheduler['status'], $scheduler['value'], 'live', $now );
+		}
+
 		$beat     = (int) $evidence['heartbeat'];
 		$checks[] = 0 === $beat
 			? self::check( 'queue_heartbeat', __( 'Queue runner', 'gt-performance' ), 'warning', __( 'No scheduled queue run has been recorded yet.', 'gt-performance' ), 'saved', 0 )
@@ -319,6 +324,7 @@ final class HealthReport {
 
 		return array(
 			'queue'            => $queue,
+			'scheduler'        => SchedulerHealth::read(),
 			'heartbeat'        => (int) get_option( QueueModule::HEARTBEAT_OPTION, 0 ),
 			'cron'             => $cron,
 			'storage_writable' => wp_is_writable( Paths::cacheRoot() ),

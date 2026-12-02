@@ -145,7 +145,11 @@ final class LiteSpeedCacheTest extends TestCase {
 		$compiled = (array) ConfigFile::read( Paths::config() );
 
 		self::assertSame( array( 'prefix' => LiteSpeedCache::prefix(), 'max_age' => 900, 'cookie_domain' => '' ), $compiled['litespeed'] ?? null );
+		$settings = Settings::all();
+		$settings['cache']['ignored_query_params'][] = 'gtperf_capture_http';
+		Settings::compile( $settings );
 		$block = ( new ServerRules( sys_get_temp_dir() . '/gtperf-none/.htaccess' ) )->apacheBlock();
+		self::assertStringNotContainsString( 'CacheKeyModify -qs:gtperf_capture_http', $block );
 		self::assertStringContainsString( "<IfModule LiteSpeed>\nCacheLookup on\nCacheKeyModify -qs:fbclid\n", $block );
 		self::assertStringContainsString( 'RewriteCond %{HTTP:Accept} text/(x-)?markdown [NC]', $block );
 		self::assertStringContainsString( 'RewriteRule .* - [E=Cache-Control:no-cache]', $block );

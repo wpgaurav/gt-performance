@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.0 - 2026-12-02
+
+Combines the 1.3.9 and 1.4.0 betas. The loading trials, staged scripts and dictionary delivery are off by default.
+
+- Added sampled template and viewport field measurements, explicit responsive image and font preload experiments, and p75 LCP, CLS, and INP reports.
+- Added staged release of optional scripts with first-interaction handle and dependency protection.
+- Added opt-in RFC 9842 Zstandard dictionary delivery for one public classic script, with bounded version retention and full-response fallback.
+- Aligned diagnostic report headers, result tables, and media size controls with the rest of the admin. Fixed excess card gaps and nested padding, crowded header actions, and narrow-screen overflow in Tools and Setup.
+- Corrected image conversion planning and URL rewriting for unsupported formats and URLs carrying transformations or signatures.
+- Preserved the dashboard capture's referrer policy and excluded capture URLs from cache rules.
+- Avoided Action Scheduler migrations during health reporting and kept backlog counts when the oldest sampled action changes.
+- WooCommerce order notes no longer trigger a homepage purge or preload.
+- Added on-demand autoload scans, bounded outbound HTTP timing by host, and Action Scheduler health checks.
+- Added per-size exclusions for image conversion and a WP-CLI preview of jobs for an attachment. The encoder validates the output format before publishing and can replace empty variants from older jobs.
+
 ## 1.3.8 - 2026-11-12
 
 - The admin bar's GT Performance menu has **Clear expired transients** and **Clear all transients**. Both run the Database tab's existing cleanup tasks (`expired_transients`, `all_transients`) right away and open the Database tab with the number removed. Clearing all transients also flushes the object cache, as the Database task always has. With a persistent object cache, WordPress keeps transients there rather than in the options table, so the notice says so instead of reporting a bare zero.

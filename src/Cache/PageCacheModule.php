@@ -459,13 +459,13 @@ final class PageCacheModule implements Module {
 	public function purgeCommentById( int $commentId ): void {
 		$comment = get_comment( $commentId );
 		if ( $comment instanceof \WP_Comment ) {
-			$this->purgeCommentPost( (int) $comment->comment_post_ID );
+			$this->purgeCommentPost( $comment );
 		}
 	}
 
 	public function purgeInsertedComment( int $commentId, \WP_Comment $comment ): void {
 		unset( $commentId );
-		$this->purgeCommentPost( (int) $comment->comment_post_ID );
+		$this->purgeCommentPost( $comment );
 	}
 
 	public function purgeDeletedComment( int $commentId, \WP_Comment $comment ): void {
@@ -474,7 +474,7 @@ final class PageCacheModule implements Module {
 		if ( in_array( (string) $comment->comment_approved, array( 'spam', 'trash' ), true ) ) {
 			return;
 		}
-		$this->purgeCommentPost( (int) $comment->comment_post_ID );
+		$this->purgeCommentPost( $comment );
 	}
 
 	public function purgeCommentTransition( string $newStatus, string $oldStatus, \WP_Comment $comment ): void {
@@ -482,7 +482,7 @@ final class PageCacheModule implements Module {
 			return;
 		}
 
-		$this->purgeCommentPost( (int) $comment->comment_post_ID );
+		$this->purgeCommentPost( $comment );
 	}
 
 	public function purgeAll(): void {
@@ -533,7 +533,12 @@ final class PageCacheModule implements Module {
 		return (bool) wp_verify_nonce( $nonce, 'gtperf_css_preview' );
 	}
 
-	private function purgeCommentPost( int $postId ): void {
+	private function purgeCommentPost( \WP_Comment $comment ): void {
+		// Order notes, including customer account notes, never change a public page.
+		if ( 'order_note' === $comment->comment_type ) {
+			return;
+		}
+		$postId = (int) $comment->comment_post_ID;
 		if ( $postId <= 0 || isset( $this->purgedCommentPosts[ $postId ] ) ) {
 			return;
 		}

@@ -15,6 +15,20 @@ use GTPerformance\Optimization\ScriptPlan;
 use PHPUnit\Framework\TestCase;
 
 final class ScriptPlanTest extends TestCase {
+	public function test_staging_preserves_an_unselected_interactive_dependent_and_its_selected_parent(): void {
+		$registry = array(
+			'root' => array( 'src'=>'/root.js', 'deps'=>array(), 'after'=>false ),
+			'optional' => array( 'src'=>'/optional.js', 'deps'=>array('root'), 'after'=>false ),
+			'nav' => array( 'src'=>'/nav.js', 'deps'=>array('optional'), 'after'=>false ),
+			'isolated' => array( 'src'=>'/isolated.js', 'deps'=>array(), 'after'=>false ),
+		);
+		$plan = ScriptPlan::build( $registry, true, true, static fn()=>false, static fn($src)=>in_array($src,array('/optional.js','/isolated.js'),true), static fn($handle)=>'nav'===$handle );
+		self::assertSame( ScriptPlan::KEEP, $plan['root']['action'] );
+		self::assertSame( ScriptPlan::KEEP, $plan['optional']['action'] );
+		self::assertSame( ScriptPlan::KEEP, $plan['nav']['action'] );
+		self::assertSame( ScriptPlan::DELAY, $plan['isolated']['action'] );
+	}
+
 	/**
 	 * @param list<string> $deps Dependencies.
 	 * @return array{src:string,deps:list<string>,after:bool}

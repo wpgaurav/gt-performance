@@ -32,7 +32,10 @@ final class JavaScriptOptimizer {
 		$patterns   = array_map( 'strval', (array) Settings::get( 'javascript.delay_patterns', array() ) );
 		$excluded   = fn ( string $src ): bool => $this->matches( $src, $exclusions ) || $this->matches( $src, self::COMMERCE );
 		$selected   = fn ( string $src ): bool => $this->matches( $src, $patterns );
-		$plan       = ScriptPlan::build( self::registry(), $defer, $delay, $excluded, $selected );
+		$staged     = $delay && Settings::get( 'javascript.staged', false );
+		$handles    = (array) Settings::get( 'javascript.ready_handles', array() );
+		$ready      = static fn( string $handle, string $src ): bool => in_array( $handle, $handles, true ) || 1 === preg_match( '~(?:^|[/_.-])(?:menu|navigation|form|forms|checkout|cart|payment)(?:[/_.?&-]|$)~i', $handle . '/' . $src );
+		$plan       = ScriptPlan::build( self::registry( $staged ), $defer, $delay, $excluded, $selected, $staged ? $ready : null );
 
 		$processor  = new \WP_HTML_Tag_Processor( $html );
 		$hasDelayed = false;
@@ -51,7 +54,7 @@ final class JavaScriptOptimizer {
 				$action = $plan[ $handle ]['action'];
 			} else {
 				// Not registered with WordPress: ordering unknown. Delay only on explicit selection.
-				$action = $delay && $selected( $src ) && ! $excluded( $src ) ? ScriptPlan::DELAY : ScriptPlan::KEEP;
+				$action = $delay && ! $staged && $selected( $src ) && ! $excluded( $src ) ? ScriptPlan::DELAY : ScriptPlan::KEEP;
 				++$unregistered;
 			}
 			if ( $excluded( $src ) && ScriptPlan::KEEP === $action ) {
@@ -79,7 +82,7 @@ final class JavaScriptOptimizer {
 
 		$output = $processor->get_updated_html();
 		if ( $hasDelayed ) {
-			$output = self::beforeBodyEnd( $output, BufferedAssets::script( 'delay' ) );
+			$output = self::beforeBodyEnd( $output, BufferedAssets::script( $staged ? 'staged' : 'delay' ) );
 		}
 		if ( (bool) Settings::get( 'debug', false ) ) {
 			$output = self::beforeBodyEnd( $output, self::explanation( $plan, $unregistered, $override ) );
@@ -93,7 +96,7 @@ final class JavaScriptOptimizer {
 	 *
 	 * @return array<string, array{src:string,deps:list<string>,after:bool}>
 	 */
-	private static function registry(): array {
+	private static function registry( bool $staged ): array {
 		$scripts  = wp_scripts();
 		$registry = array();
 		foreach ( (array) $scripts->done as $handle ) {
@@ -108,7 +111,7 @@ final class JavaScriptOptimizer {
 			$registry[ $handle ] = array(
 				'src'  => is_string( $item->src ) ? $item->src : '',
 				'deps' => array_values( array_map( 'strval', (array) $item->deps ) ),
-				'after' => array() !== array_filter( (array) $scripts->get_data( $handle, 'after' ) ),
+				'after' => array() !== array_filter( (array) $scripts->get_data( $handle, 'after' ) ) || ( $staged && array() !== array_filter( (array) $scripts->get_data( $handle, 'before' ) ) ),
 			);
 		}
 

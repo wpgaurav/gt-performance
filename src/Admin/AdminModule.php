@@ -33,6 +33,8 @@ use GTPerformance\Diagnostics\HealthReport;
 use GTPerformance\Diagnostics\SiteHealth;
 use GTPerformance\Diagnostics\PurgeReceiptRepository;
 use GTPerformance\Diagnostics\PurgeVerifier;
+use GTPerformance\Diagnostics\AutoloadReport;
+use GTPerformance\Diagnostics\HttpCapture;
 use GTPerformance\Integrations\RecommendedDefaults;
 use GTPerformance\Optimization\Css\ReportExplainer;
 use GTPerformance\Optimization\Css\ReportRepository;
@@ -118,6 +120,7 @@ final class AdminModule implements Module {
 		add_action( 'admin_post_gtperf_cloudflare_token', array( $this, 'cloudflareProvisionToken' ) );
 		add_action( 'admin_post_gtperf_cloudflare_disconnect', array( $this, 'cloudflareDisconnect' ) );
 		add_action( 'admin_post_gtperf_purge_verify', array( $this, 'purgeVerify' ) );
+		add_action( 'admin_post_gtperf_autoload_scan', array( $this, 'scanAutoload' ) );
 		add_action( 'admin_post_gtperf_database_clean', array( $this, 'databaseClean' ) );
 		add_action( 'admin_post_gtperf_database_stop', array( $this, 'databaseStop' ) );
 		add_action( 'wp_ajax_gtperf_database_status', array( $this, 'databaseStatus' ) );
@@ -889,6 +892,15 @@ final class AdminModule implements Module {
 		$this->redirect( 'verified' === (string) $result['status'] ? 'purge-verified' : 'purge-warning', 'tools' );
 	}
 
+	public function scanAutoload(): void {
+		$this->guard( 'gtperf_autoload_scan' );
+		$report = AutoloadReport::scan();
+		if ( is_wp_error( $report ) ) {
+			$this->redirectError( $report, 'database' );
+		}
+		$this->redirect( 'autoload-scanned', 'database' );
+	}
+
 	public function databaseClean(): void {
 		$this->guard( 'gtperf_database_clean' );
 		// The capability and action nonce are verified by guard() above.
@@ -1361,6 +1373,7 @@ final class AdminModule implements Module {
 		$this->pageIntro( __( 'Optimization', 'gt-performance' ), __( 'Make pages smaller and faster: CSS, JavaScript, images, fonts, and WordPress cleanup.', 'gt-performance' ) );
 		$this->settingsFormOpen();
 
+		$this->loadingExperiments( $settings );
 		$this->panelOpen( __( 'Unused CSS', 'gt-performance' ), __( 'Send only the CSS each page actually needs.', 'gt-performance' ) );
 		?>
 		<div class="gtp-inline-link"><a href="<?php echo esc_url( $this->tabUrl( 'css-status' ) ); ?>"><?php esc_html_e( 'See build results and regenerate CSS on CSS Status', 'gt-performance' ); ?> <span aria-hidden="true">&rarr;</span></a></div>
@@ -1398,6 +1411,7 @@ final class AdminModule implements Module {
 		$this->number( 'media', 'critical_images', __( 'Images to load immediately', 'gt-performance' ), __( 'Number of early images excluded from lazy loading.', 'gt-performance' ), $settings, 0, 10, __( 'images', 'gt-performance' ), '1', __( 'Counted from the top of the page. Include your main hero image.', 'gt-performance' ) );
 		$this->textarea( 'media', 'hero_rules', __( 'Hero image rules', 'gt-performance' ), __( 'One rule per line: scope => target, optionally followed by "preload". Scopes: *, front_page, post_type:<type>, template:<template>. Targets: attachment:<ID>, .<image class>, or url:<background image URL>. The first matching rule wins; a page\'s own GT Performance box overrides these.', 'gt-performance' ), $settings, "post_type:product => .wp-post-image preload\nfront_page => url:" . home_url( '/wp-content/uploads/hero.jpg' ), __( 'The hero gets high fetch priority and, with preload, a responsive preload link. Attributes set by your theme or WordPress always win, and an existing preload is never duplicated.', 'gt-performance' ) );
 		$this->checkbox( 'media', 'optimize_uploads', __( 'Generate optimized variants', 'gt-performance' ), __( 'Create the selected modern format when attachments are generated.', 'gt-performance' ), $settings );
+		$this->variantSizeSettings( (array) $settings['media']['excluded_variant_sizes'] );
 		$this->checkbox( 'media', 'rewrite_variants', __( 'Serve optimized image variants', 'gt-performance' ), __( 'Rewrite eligible attachment URLs to the generated WebP or AVIF files.', 'gt-performance' ), $settings, __( 'Turn on variant generation first. Images you already uploaded need regenerating before this can use them.', 'gt-performance' ) );
 		$this->select(
 			'media',
@@ -1538,6 +1552,8 @@ final class AdminModule implements Module {
 
 		$this->panelOpen( __( 'JavaScript exceptions', 'gt-performance' ), __( 'Patterns are matched against script URLs. Transactional cart, checkout, and payment scripts are protected automatically.', 'gt-performance' ) );
 		$this->textarea( 'javascript', 'exclusions', __( 'Never optimize scripts', 'gt-performance' ), __( 'Skip minify, defer, and delay for matching scripts.', 'gt-performance' ), $settings, 'interactive-widget.js' );
+		$this->checkbox( 'javascript', 'staged', __( 'Stage optional scripts after interaction', 'gt-performance' ), __( 'With JavaScript delay enabled, yield for the first paint and load selected registered scripts one at a time. Menu and form dependencies stay ready.', 'gt-performance' ), $settings );
+		$this->textarea( 'javascript', 'ready_handles', __( 'First-interaction script handles', 'gt-performance' ), __( 'Keep these WordPress handles and their dependencies available for the first tap in staged mode. Enter one handle per line.', 'gt-performance' ), $settings, 'theme-navigation' );
 		$this->textarea( 'javascript', 'delay_patterns', __( 'Scripts to delay', 'gt-performance' ), __( 'Delay only matching third-party scripts when JavaScript delay is enabled.', 'gt-performance' ), $settings, 'googletagmanager.com' );
 		$this->panelClose();
 
@@ -2258,6 +2274,7 @@ PHP;
 		<?php
 		$this->renderExplain();
 		$this->renderHealth();
+		$this->renderHttpCapture();
 		$this->renderWarming();
 		$this->renderPurgeReceipts();
 		$this->renderSettingsHistory();
@@ -2342,6 +2359,7 @@ PHP;
 	 */
 	private function renderDatabase( array $settings ): void {
 		$this->pageIntro( __( 'Database', 'gt-performance' ), __( 'Clean up revisions, drafts, spam, expired transients, and table overhead now or on a schedule.', 'gt-performance' ) );
+		$this->renderAutoloadReport();
 		$this->renderDatabaseOptimization( $settings );
 		$this->settingsFormOpen();
 		$this->panelOpen( __( 'Scheduled database optimization', 'gt-performance' ), __( 'Save cleanup tasks and run a bounded batch daily, weekly, or monthly.', 'gt-performance' ) );
@@ -2713,6 +2731,204 @@ PHP;
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() verifies the action nonce above.
 		$id = isset( $_POST['proposal_id'] ) ? absint( wp_unslash( $_POST['proposal_id'] ) ) : 0;
 		$this->redirect( ( new \GTPerformance\Operations\ProposalService() )->reject( $id ) ? 'proposal-rejected' : 'config-unchanged', 'ai' );
+	}
+
+	/** @param list<string> $excluded Size names skipped by GT's encoder. */
+	private function variantSizeSettings( array $excluded ): void {
+		$sizes = array( 'full' => null ) + wp_get_registered_image_subsizes() + array_fill_keys( $excluded, null );
+		$name = Settings::OPTION . '[media][excluded_variant_sizes][]';
+		?>
+		<div class="gtp-field gtp-field--stacked">
+			<div>
+				<span class="gtp-field__label" id="gtp-variant-sizes-label"><?php esc_html_e( 'Skip conversion for these image sizes', 'gt-performance' ); ?></span>
+				<p id="gtp-variant-sizes-help"><?php esc_html_e( 'Applies to new and queued conversions. WordPress still creates its usual images. Sizes that share a file need only one conversion.', 'gt-performance' ); ?></p>
+			</div>
+			<div class="gtp-checklist" role="group" aria-labelledby="gtp-variant-sizes-label" aria-describedby="gtp-variant-sizes-help">
+				<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="">
+				<?php foreach ( $sizes as $key => $size ) : ?>
+					<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php checked( in_array( $key, $excluded, true ) ); ?>>
+						<span><?php echo esc_html( $key ); ?>
+						<?php if ( is_array( $size ) ) : ?>
+							(<?php echo esc_html( ( $size['width'] > 0 ? $size['width'] : '∞' ) . ' × ' . ( $size['height'] > 0 ? $size['height'] : '∞' ) ); ?>)
+						<?php endif; ?></span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/** @param array<string,mixed> $settings Current site settings. */
+	private function loadingExperiments( array $settings ): void {
+		$rows = \GTPerformance\Optimization\LoadingMetrics::report();
+		$choices = array( '' => __( 'Choose after collecting samples', 'gt-performance' ) );
+		$current = (string) $settings['delivery']['target'];
+		if ( $current ) {
+			$choices[ $current ] = str_replace( '|', ' / ', $current );
+		}
+		$arms = array();
+		foreach ( $rows as $row ) {
+			if ( 'observe' === $row['arm'] && $row['candidate'] ) {
+				$choices[ $row['candidate'] ] = str_replace( '|', ' / ', $row['candidate'] );
+			}
+			if ( str_starts_with( $current, $row['group'] . '|' ) ) {
+				$arms[ $row['arm'] ] = $row;
+			}
+		}
+		$this->panelOpen( __( 'Template-aware loading', 'gt-performance' ), __( 'Sample 5% of eligible public page views on this site. Compare loading hints by template and screen size. Reports store timings and element types for up to 28 days.', 'gt-performance' ) );
+		$this->select(
+			'delivery',
+			'mode',
+			__( 'Loading experiment', 'gt-performance' ),
+			__( 'Observe first. A candidate appears after at least 30 samples when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload.', 'gt-performance' ),
+			$settings,
+			array(
+				'off' => __( 'Off', 'gt-performance' ),
+				'observe' => __( 'Observe', 'gt-performance' ),
+				'trial' => __( 'Run a controlled trial', 'gt-performance' ),
+				'apply' => __( 'Use the tested preload', 'gt-performance' ),
+				'omit' => __( 'Omit the tested font preload', 'gt-performance' ),
+			)
+		);
+		$this->select( 'delivery', 'target', __( 'Template and viewport', 'gt-performance' ), __( 'Image slots start at 0. Only the selected template and viewport receive the trial. Existing image preload and explicit hero rules take precedence.', 'gt-performance' ), $settings, $choices );
+		$this->text( 'delivery', 'font', __( 'Font to test for text LCP', 'gt-performance' ), __( 'Choose the WOFF2 file used above the fold, using its same-origin path. A font trial compares this preload with loading the font normally.', 'gt-performance' ), $settings, 'text', '/wp-content/themes/example/fonts/body.woff2' );
+		$this->panelClose();
+		if ( $rows ) {
+			?>
+			<section class="gtp-panel"><div class="gtp-panel__header"><div>
+				<h3><?php esc_html_e( 'Field measurements', 'gt-performance' ); ?></h3>
+				<p><?php esc_html_e( '75th percentile of the latest 120 sampled visits per cohort. A dash means the metric was unavailable. Settings changes start a fresh measurement period.', 'gt-performance' ); ?></p>
+			</div></div><div class="gtp-table-wrap"><table class="widefat striped"><thead><tr>
+			<?php foreach ( array( __( 'Template / viewport', 'gt-performance' ), __( 'Cohort', 'gt-performance' ), __( 'Visits', 'gt-performance' ), __( 'LCP element', 'gt-performance' ), 'LCP (ms)', 'CLS', 'INP (ms)' ) as $heading ) : ?>
+				<th scope="col"><?php echo esc_html( $heading ); ?></th>
+			<?php endforeach; ?>
+			</tr></thead><tbody>
+			<?php foreach ( $rows as $row ) : ?>
+				<tr><td><?php echo esc_html( str_replace( '|', ' / ', $row['group'] ) ); ?></td><td><?php echo esc_html( $row['arm'] ); ?></td><td><?php echo (int) $row['n']; ?></td><td><?php echo esc_html( $row['winner'] ); ?></td><td><?php echo (int) $row['lcp']; ?></td><td><?php echo esc_html( null === $row['cls'] ? '—' : number_format_i18n( $row['cls'] / 1000, 3 ) ); ?></td><td><?php echo esc_html( null === $row['inp'] ? '—' : (string) $row['inp'] ); ?></td></tr>
+			<?php endforeach; ?>
+			</tbody></table></div>
+			<?php
+			if ( isset( $arms['hint'], $arms['control'] ) ) {
+				$h = $arms['hint'];
+				$c = $arms['control'];
+				$verdict = __( 'Collect at least 30 observations per arm with layout shift data before comparing.', 'gt-performance' );
+				if ( min( $h['cls_n'], $c['cls_n'] ) >= 30 ) {
+					$verdict = __( 'This trial does not show a clear preload benefit. Keep the original policy or continue measuring.', 'gt-performance' );
+					if ( $h['lcp'] + 100 <= $c['lcp'] && $h['cls'] <= $c['cls'] ) {
+						$verdict = __( 'The preload improved p75 LCP by at least 100 ms with no increase in p75 layout shift. Consider applying it to this group.', 'gt-performance' );
+					} elseif ( str_ends_with( $current, '|text' ) && $c['lcp'] + 100 <= $h['lcp'] && $c['cls'] <= $h['cls'] ) {
+						$verdict = __( 'Loading the font normally improved p75 LCP by at least 100 ms with no increase in p75 layout shift. Consider omitting this font preload for the selected group.', 'gt-performance' );
+					}
+				}
+				echo '<p class="gtp-panel-note">' . esc_html( $verdict ) . '</p>';
+			}
+			echo '</section>';
+		}
+		$bundle = (array) get_option( \GTPerformance\Optimization\DictionaryDelivery::META, array() );
+		$this->panelOpen( __( 'Repeat-visit compression', 'gt-performance' ), __( 'Deliver one published, self-contained classic JavaScript bundle with a Zstandard dictionary when a returning browser holds its previous release.', 'gt-performance' ) );
+		$this->checkbox( 'delivery', 'dictionary', __( 'Enable dictionary delivery', 'gt-performance' ), __( 'Publish a bundle with WP-CLI first. Requires same-origin assets, HTTPS or localhost, and pretty permalinks. Other browsers receive the complete script.', 'gt-performance' ), $settings );
+		if ( ! empty( $bundle['handle'] ) ) {
+			/* translators: 1: registered script handle, 2: original bytes, 3: gzip bytes, 4: dictionary bytes. */
+			$message = sprintf( __( '%1$s: %2$d source bytes, %3$d gzip bytes, %4$d dictionary bytes. Zero dictionary bytes means no smaller patch has been published.', 'gt-performance' ), $bundle['handle'], $bundle['bytes'], $bundle['gzip_bytes'], $bundle['dcz_bytes'] );
+			echo '<p class="gtp-panel-note">' . esc_html( $message ) . '</p>';
+		} else {
+			echo '<p class="gtp-panel-note"><code>wp gt-performance dictionary publish jquery-core includes/js/jquery/jquery.min.js</code></p>';
+		}
+		$this->panelClose();
+	}
+
+	private function renderAutoloadReport(): void {
+		$report = get_option( AutoloadReport::OPTION, array() );
+		?>
+		<section class="gtp-panel">
+			<div class="gtp-panel__header">
+				<div>
+					<h3><?php esc_html_e( 'Autoloaded options', 'gt-performance' ); ?></h3>
+					<p><?php esc_html_e( 'Rank the 20 largest option values WordPress loads together. The report stores option names and byte counts.', 'gt-performance' ); ?></p>
+				</div>
+				<?php $this->actionButton( 'gtperf_autoload_scan', __( 'Scan autoloaded options', 'gt-performance' ) ); ?>
+			</div>
+			<?php if ( isset( $report['scanned_at'] ) ) : ?>
+				<p class="gtp-panel-note">
+				<?php
+				printf(
+					/* translators: 1: scan time, 2: option count, 3: byte count. */
+					esc_html__( 'Scanned %1$s. %2$s options total %3$s bytes.', 'gt-performance' ),
+					esc_html( wp_date( 'Y-m-d H:i:s T', $report['scanned_at'] ) ),
+					esc_html( number_format_i18n( $report['count'] ) ),
+					esc_html( number_format_i18n( $report['bytes'] ) )
+				);
+				if ( isset( $report['delta_bytes'] ) ) {
+					/* translators: %s: signed change in bytes. */
+					printf( ' ' . esc_html__( 'Change since previous scan: %s bytes.', 'gt-performance' ), esc_html( ( $report['delta_bytes'] > 0 ? '+' : '' ) . number_format_i18n( $report['delta_bytes'] ) ) );
+				}
+				?>
+				</p>
+				<div class="gtp-table-wrap"><table class="widefat striped gtp-diagnostic-table"><thead><tr><th><?php esc_html_e( 'Option', 'gt-performance' ); ?></th><th><?php esc_html_e( 'Bytes', 'gt-performance' ); ?></th><th><?php esc_html_e( 'Share of total', 'gt-performance' ); ?></th></tr></thead><tbody>
+				<?php foreach ( $report['rows'] as $row ) : ?>
+					<tr><td><code><?php echo esc_html( $row['name'] ); ?></code></td><td><?php echo esc_html( number_format_i18n( $row['bytes'] ) ); ?></td><td><?php echo esc_html( number_format_i18n( $row['percent'], 1 ) . '%' ); ?></td></tr>
+				<?php endforeach; ?>
+				</tbody></table></div>
+			<?php endif; ?>
+		</section>
+		<?php
+	}
+
+	private function renderHttpCapture(): void {
+		$report  = get_transient( HttpCapture::RESULT );
+		$targets = array(
+			__( 'Dashboard', 'gt-performance' ) => admin_url( 'index.php' ),
+			__( 'Homepage', 'gt-performance' ) => home_url( '/' ),
+		);
+		if ( function_exists( 'wc_get_page_permalink' ) ) {
+			$shop = get_post_type_archive_link( 'product' );
+			if ( $shop && wp_parse_url( $shop, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+				$targets[ __( 'Shop', 'gt-performance' ) ] = $shop;
+			}
+		}
+		?>
+		<section class="gtp-panel">
+			<div class="gtp-panel__header">
+				<div>
+					<h3><?php esc_html_e( 'Outbound HTTP calls', 'gt-performance' ); ?></h3>
+					<p><?php esc_html_e( 'Open a page to time WordPress HTTP API calls during that signed-in request. Then refresh Tools. Administrators can see the latest capture for 24 hours.', 'gt-performance' ); ?></p>
+				</div>
+				<div class="gtp-button-group">
+					<?php foreach ( $targets as $label => $url ) : ?>
+						<a class="button" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( HttpCapture::link( $url ) ); ?>"><?php echo esc_html( $label ); ?></a>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<?php if ( is_array( $report ) ) : ?>
+				<div class="gtp-panel-note gtp-panel-note--stacked">
+					<p>
+					<?php
+					/* translators: 1: capture time, 2: request area. */
+					printf( esc_html__( 'Captured %1$s (%2$s).', 'gt-performance' ), esc_html( wp_date( 'Y-m-d H:i:s T', $report['captured_at'] ) ), esc_html( $report['area'] ) );
+					?>
+					</p>
+					<?php if ( ! $report['rows'] ) : ?>
+						<p><?php esc_html_e( 'No completed HTTP calls recorded.', 'gt-performance' ); ?></p>
+					<?php endif; ?>
+				</div>
+				<?php if ( $report['rows'] ) : ?>
+					<div class="gtp-table-wrap"><table class="widefat striped gtp-diagnostic-table"><thead><tr><th><?php esc_html_e( 'Host', 'gt-performance' ); ?></th><th><?php esc_html_e( 'Calls', 'gt-performance' ); ?></th><th><?php esc_html_e( 'Total ms', 'gt-performance' ); ?></th><th><?php esc_html_e( 'Slowest ms', 'gt-performance' ); ?></th></tr></thead><tbody>
+					<?php foreach ( $report['rows'] as $row ) : ?>
+						<tr><td><?php echo esc_html( $row['host'] ); ?></td><td><?php echo (int) $row['calls']; ?></td><td><?php echo esc_html( number_format_i18n( $row['total_ms'], 1 ) ); ?></td><td><?php echo esc_html( number_format_i18n( $row['slowest_ms'], 1 ) ); ?></td></tr>
+					<?php endforeach; ?>
+					</tbody></table></div>
+				<?php endif; ?>
+				<?php if ( $report['omitted_calls'] ) : ?>
+					<p class="gtp-panel-note">
+					<?php
+					/* translators: %d: omitted calls. */
+					printf( esc_html__( 'Calls to additional hosts omitted: %d.', 'gt-performance' ), (int) $report['omitted_calls'] );
+					?>
+					</p>
+				<?php endif; ?>
+			<?php endif; ?>
+		</section>
+		<?php
 	}
 
 	private function renderHealth(): void {
@@ -4136,6 +4352,9 @@ PHP;
 		}
 
 		$notices = array(
+			'autoload-scanned' => array( __( 'Autoload report updated.', 'gt-performance' ), 'success' ),
+			'autoload-busy' => array( __( 'Another autoload scan is running.', 'gt-performance' ), 'warning' ),
+			'autoload-save' => array( __( 'The autoload report could not be saved.', 'gt-performance' ), 'error' ),
 			'dropin-installed'          => array( __( 'The page-cache drop-in was installed.', 'gt-performance' ), 'success' ),
 			'redis-installed'           => array( __( 'The Redis object-cache drop-in was installed.', 'gt-performance' ), 'success' ),
 			'redis-connected'           => array( __( 'Redis accepted the saved credentials and passed the connection test.', 'gt-performance' ), 'success' ),

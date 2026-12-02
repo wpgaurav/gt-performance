@@ -89,7 +89,7 @@ final class RuleExpression {
 		}
 
 		if ( ! $requireEmptyQuery ) {
-			$parameters = array_values( array_unique( array_filter( array_map( 'strtolower', array_map( 'strval', array_merge( array( 'format' ), (array) ( $cache['bypass_query_params'] ?? array() ) ) ) ), static fn ( string $name ): bool => '' !== $name ) ) );
+			$parameters = self::bypassParameters( $cache );
 			if ( $parameters ) {
 				// Decode before matching, as PHP does. A set matches whole parameter
 				// names (including empty values) without repeating the query field.
@@ -158,7 +158,7 @@ final class RuleExpression {
 		}
 
 		if ( ! $requireEmptyQuery ) {
-			$parameters = array_map( 'strtolower', array_map( 'strval', (array) ( $cache['bypass_query_params'] ?? array() ) ) );
+			$parameters = self::bypassParameters( $cache );
 			foreach ( array_keys( $request->query ) as $name ) {
 				if ( in_array( strtolower( (string) $name ), $parameters, true ) ) {
 					return false;
@@ -167,6 +167,15 @@ final class RuleExpression {
 		}
 
 		return true;
+	}
+
+	/**
+	 * @param array<string,mixed> $cache Cache policy.
+	 * @return list<string>
+	 */
+	private static function bypassParameters( array $cache ): array {
+		$names = array_merge( array( 'format', 'gtperf_capture_http', 'gtperf_bundle' ), (array) ( $cache['bypass_query_params'] ?? array() ) );
+		return array_values( array_unique( array_filter( array_map( 'strtolower', array_map( 'strval', $names ) ), static fn ( string $name ): bool => '' !== $name ) ) );
 	}
 
 	private function normalizeHost( string $host ): string {

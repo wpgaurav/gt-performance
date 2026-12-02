@@ -36,6 +36,14 @@ $gt_performance_remove_site = static function (): bool {
 	delete_option( 'gt_performance_agent_activity' );
 	delete_option( 'gt_performance_advisor_history' );
 	delete_option( 'gt_performance_database_run' );
+	foreach ( array_keys( (array) get_option( 'gtperf_loading_groups', array() ) ) as $gt_performance_group ) {
+		delete_option( 'gtperf_loading_' . md5( (string) $gt_performance_group ) );
+	}
+	delete_option( 'gtperf_loading_groups' );
+	delete_option( 'gtperf_dictionary_bundle' );
+	delete_option( 'gtperf_dictionary_descriptor' );
+	delete_option( 'gt_performance_autoload_report' );
+	delete_transient( 'gtperf_http_capture' );
 	delete_option( 'gt_performance_database_run_stop' );
 	delete_option( 'gt_performance_advisor_quota' );
 	delete_option( 'gt_performance_dropin_version' );

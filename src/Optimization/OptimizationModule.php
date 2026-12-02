@@ -39,6 +39,12 @@ final class OptimizationModule implements Module {
 		add_action( ImageVariantGenerator::JOB_HOOK, array( $this->images, 'generateQueued' ) );
 		add_action( FontOptimizer::JOB_HOOK, array( $this->fonts, 'localizeQueued' ) );
 		add_action( UnusedCssOptimizer::JOB_HOOK, array( $this->css, 'generateQueued' ) );
+		if ( 'off' !== \GTPerformance\Core\Settings::get( 'delivery.mode', 'off' ) ) {
+			add_filter( 'gt_performance_html', array( new TemplateLoading(), 'transform' ), 90 );
+			add_action( 'rest_api_init', array( LoadingMetrics::class, 'register' ) );
+		}
+		add_action( \GTPerformance\Cache\GarbageCollector::HOOK, array( LoadingMetrics::class, 'expire' ) );
+		( new DictionaryDelivery() )->register();
 		( new SpeculationPolicy() )->register();
 	}
 

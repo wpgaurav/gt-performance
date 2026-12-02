@@ -13,6 +13,14 @@ use GTPerformance\Cloudflare\RuleExpression;
 use PHPUnit\Framework\TestCase;
 
 final class RuleExpressionTest extends TestCase {
+	public function test_capture_bypasses_the_edge_even_when_configured_as_ignored(): void {
+		$rule = new RuleExpression();
+		$policy = array( 'ignored_query_params' => array( 'gtperf_capture_http' ) );
+		$url = \GTPerformance\Cache\RequestContext::fromUrl( 'https://example.com/?gtperf_capture_http=abc' );
+		self::assertFalse( $rule->matches( $url, 'example.com', $policy ) );
+		self::assertStringContainsString( '"gtperf_capture_http"', $rule->compile( 'example.com', $policy ) );
+	}
+
 	public function test_expression_contains_public_and_commerce_guards(): void {
 		$expression = ( new RuleExpression() )->compile(
 			'www.example.com',
