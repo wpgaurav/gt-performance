@@ -46,7 +46,7 @@ final class MediaHeroTest extends TestCase {
 		$this->rules( array( '* => .hero' ) );
 		$out = ( new MediaOptimizer() )->optimize( $this->page( '<img src="/logo.png" class="logo"><img src="/big.jpg" class="hero">' ) );
 
-		self::assertSame( array( 'fetchpriority' => 'auto', 'loading' => 'eager' ), $this->img( $out, '/logo.png' ) );
+		self::assertSame( array( 'fetchpriority' => null, 'loading' => 'eager' ), $this->img( $out, '/logo.png' ) );
 		self::assertSame( array( 'fetchpriority' => 'high', 'loading' => 'eager' ), $this->img( $out, '/big.jpg' ) );
 		self::assertStringNotContainsString( 'rel="preload"', $out, 'No preload unless the rule asks for one.' );
 	}
@@ -74,7 +74,7 @@ final class MediaHeroTest extends TestCase {
 
 		self::assertStringContainsString( 'href="https://example.com/wp-content/uploads/bg.jpg"', $out );
 		self::assertStringNotContainsString( 'other.jpg" as', $out );
-		self::assertSame( array( 'fetchpriority' => 'auto', 'loading' => 'eager' ), $this->img( $out, '/first.jpg' ), 'The declared background hero alone gets high priority.' );
+		self::assertSame( array( 'fetchpriority' => null, 'loading' => 'eager' ), $this->img( $out, '/first.jpg' ), 'The declared background hero alone gets high priority.' );
 
 		$this->rules( array( '* => .missing' ) );
 		$fallback = ( new MediaOptimizer() )->optimize( $this->page( '<img src="/first.jpg">' ) );

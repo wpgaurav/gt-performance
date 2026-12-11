@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.1 - 2026-12-11
+
+The page's main image is no longer lazy-loaded, and the features WordPress 7.2 turns on with no setting of their own get one.
+
+- `MediaOptimizer` added `loading="lazy"` to every image past `media.critical_images` that had no `loading` attribute, including the one WordPress core had already marked `fetchpriority="high"`. Core leaves `loading` off its high-priority image, so on gauravtiwari.org every post's first content image, and the homepage portrait, shipped with both `loading="lazy"` and `fetchpriority="high"`. The browser held the LCP fetch until layout. An image marked high is now never made lazy.
+- Document order no longer names a second high-priority image. The first image (on gauravtiwari.org, the header logo SVG) got `fetchpriority="high"` even when a later image was already marked. It now gets it only when no image declares high priority, no hero rule matched, and it is not an SVG.
+- Images inside the critical count that keep the default priority get no `fetchpriority` attribute instead of `fetchpriority="auto"`.
+- **Random content links** (Optimization > Editor, comments, and APIs): WordPress default, Blog posts only, or Turn off. WordPress 7.2 sends `/random/` and `/?random` to a random published item and opts in every public post type with an archive, so `/random/shop/` picks a random WooCommerce product. Blog posts only sets `randomable` to false for every type except `post` through `register_post_type_args`; Turn off returns false from `wp_enable_random_content_redirect`. Changing the mode deletes the stored rewrite rules, so WordPress rebuilds them on the next request. Shown only on WordPress 7.2 and later.
+- **Stop prefetching editor files**: returns an empty list from `wp_prefetch_admin_assets`, which on 7.2 adds about 18 `<link rel="prefetch">` hints to the Dashboard, the post lists and the login screen.
+- **Browser image processing** (Optimization > Images and embeds): WordPress default, No animated thumbnails (`wp_generate_animated_image_subsizes`), or Resize on the server (`wp_client_side_media_processing_enabled`). In Chrome and Edge, WordPress 7.1 and 7.2 resize uploads in the browser with wasm-vips, whose copies came out up to 4.4 times larger than the server's in testing. Shown on WordPress 7.1 and later.
+- **Save PNGs at 8 bits per channel**: caps `image_max_bit_depth` at 8, in the browser and in Imagick.
+- All four are output-neutral: changing them does not advance the cache generation.
+- Tested up to WordPress 7.2.
+
 ## 1.4.0 - 2026-12-02
 
 Combines the 1.3.9 and 1.4.0 betas. The loading trials, staged scripts and dictionary delivery are off by default.

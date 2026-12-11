@@ -25,6 +25,10 @@ final class MediaOptimizer {
 		$preload    = null;
 		$lazy       = (bool) apply_filters( 'gt_performance_media_lazy_load', (bool) Settings::get( 'media.lazy_load', true ) );
 		$dimensions = (bool) apply_filters( 'gt_performance_media_add_dimensions', (bool) Settings::get( 'media.add_dimensions', true ) );
+		// When the author, the theme or core already named the most important image,
+		// document order must not name a second one: the header logo would compete
+		// with the real LCP image for the same early bandwidth.
+		$declared   = self::declaresHighPriority( $html );
 
 		while ( $processor->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
 			// An author, a theme, or WordPress core's own Image Prioritizer may already
@@ -51,14 +55,20 @@ final class MediaOptimizer {
 					);
 				}
 			} elseif ( $index < $critical ) {
-				if ( ! $hasPriority ) {
-					// Only one resource is the most important: a found hero or a declared background.
-					$processor->set_attribute( 'fetchpriority', 0 === $index && null === $heroIndex && ( null === $hero || 'url' !== $hero['target'] ) ? 'high' : 'auto' );
+				// Only one resource is the most important: a found hero, a declared
+				// background, or an image already marked high. A vector (usually the
+				// logo) is never the LCP image. Every other image keeps the browser's
+				// default priority, so no fetchpriority="auto" is written.
+				if ( ! $hasPriority && 0 === $index && ! $declared && null === $heroIndex && ( null === $hero || 'url' !== $hero['target'] )
+					&& ! self::isVector( (string) $processor->get_attribute( 'src' ) ) ) {
+					$processor->set_attribute( 'fetchpriority', 'high' );
 				}
 				if ( ! $hasLoading ) {
 					$processor->set_attribute( 'loading', 'eager' );
 				}
-			} elseif ( $lazy && ! $hasLoading ) {
+			} elseif ( $lazy && ! $hasLoading && 'high' !== strtolower( (string) $processor->get_attribute( 'fetchpriority' ) ) ) {
+				// An image marked high priority is the LCP candidate; lazy would hold
+				// its fetch until layout and undo the priority.
 				$processor->set_attribute( 'loading', 'lazy' );
 			}
 
@@ -137,6 +147,27 @@ final class MediaOptimizer {
 		}
 
 		return null;
+	}
+
+	/** Whether any image in the document is already marked fetchpriority="high". */
+	private static function declaresHighPriority( string $html ): bool {
+		if ( false === stripos( $html, 'fetchpriority' ) ) {
+			return false;
+		}
+		$processor = new \WP_HTML_Tag_Processor( $html );
+		while ( $processor->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			if ( 'high' === strtolower( (string) $processor->get_attribute( 'fetchpriority' ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static function isVector( string $src ): bool {
+		$path = (string) wp_parse_url( $src, PHP_URL_PATH );
+
+		return str_ends_with( strtolower( $path ), '.svg' ) || str_starts_with( strtolower( $src ), 'data:image/svg' );
 	}
 
 	/**

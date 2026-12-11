@@ -68,6 +68,8 @@ final class Plugin {
 			new \GTPerformance\Compatibility\CompatibilityModule(),
 			new \GTPerformance\Optimization\OptimizationModule( $logger ),
 			new \GTPerformance\Database\DatabaseModule(),
+			// The /random/ switch must reach front-end requests.
+			new \GTPerformance\Database\CoreFeatureControls(),
 		);
 
 		// Only a marked page load installs timing hooks. Resolve permissions after authentication loads.

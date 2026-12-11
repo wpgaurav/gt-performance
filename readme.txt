@@ -2,9 +2,9 @@
 Contributors: gauravtiwari
 Tags: cache, performance, cloudflare, unused css, woocommerce
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ GT Performance suits blogs, content sites, online stores, and anyone who manages
 * **Multisite**: Each site on a network keeps its own settings, bypass rules, and page cache, on subfolder and subdomain networks alike.
 * **LiteSpeed's own cache**: On LiteSpeed and OpenLiteSpeed, the server keeps the pages GT Performance would cache and answers hits without starting PHP. Edits and purges clear the server's copies too.
 * **Compressed once**: Every stored page keeps a gzip copy, plus Brotli when PHP has the extension, so no visit compresses it again.
+* **Random post links under your control**: WordPress 7.2 sends `/random/` and `/?random` to a random published item, including store products and custom post types, and every one of those requests skips the page cache. Keep it, limit it to blog posts, or turn it off. Permalinks are rebuilt for you.
 
 ### Page caching
 
@@ -105,6 +106,7 @@ Stylesheet collection, selector analysis, and pruning all happen on your WordPre
 * Local hosting for Google Fonts your theme or plugins already load.
 * Lightweight YouTube embeds that load the player from youtube-nocookie.com only after a click.
 * Separate controls for the main feed and secondary feeds.
+* WordPress 7.2 controls: random post links (`/random/`) for blog posts only or off, no editor prefetching from the Dashboard, and browser-side image processing without animated thumbnails or back on the server, plus an 8-bit cap for 16-bit PNG uploads.
 
 ### Database and object cache
 
@@ -220,6 +222,10 @@ Yes. Tools → Settings history keeps the last 20 saves for up to 90 days and re
 
 Yes. GT Performance reads the `WP_REDIS_HOST`, port, socket path, scheme, database, ACL password array, prefix, timeout, read-timeout, and disable constants used by Till Krüss's Redis Object Cache. Existing `GTPERF_REDIS_*` constants remain supported and take highest precedence. The Object Cache screen provides a copy-ready example.
 
+= How do I turn off the /random/ links in WordPress 7.2? =
+
+Go to GT Performance > Optimization > Editor, comments, and APIs and set Random content links to Turn off. /random/ then returns a 404 and /?random no longer redirects. Choose Blog posts only to keep /random/ for posts while products, downloads and custom post types stop being picked. GT Performance rebuilds the permalinks when you change it, so you don't need to save Settings > Permalinks. The setting appears on WordPress 7.2 and later.
+
 = Does GT Performance send my site data to an AI service? =
 
 Only when you ask it to. The optional abilities answer requests from an assistant you connect yourself, using an Application Password you create. They're off by default, require an administrator account, and never include credentials. The optional adviser (also off by default) sends a redacted diagnostic report to the AI provider configured in WordPress only after you review exactly what will be sent and press Send. Nothing is sent automatically, from visitors, or from scheduled tasks.
@@ -246,6 +252,9 @@ GT Performance sends no data anywhere by default. Each service below is contacte
 Cache warming, CSS generation, and purge verification request your own site's URLs only. Script hostnames such as `googletagmanager.com` are stored only as patterns for matching the scripts your site already loads. They are never contacted.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+The image a page marks as most important is no longer lazy-loaded. Adds switches for WordPress 7.2's random content links, admin editor prefetching and browser-side image processing.
 
 = 1.4.0 =
 Adds opt-in loading measurement and preload trials, staged optional scripts, repeat-visit compression for one script, and autoload, outbound HTTP and Action Scheduler diagnostics. WooCommerce order notes no longer purge the cache.
@@ -299,6 +308,16 @@ Removes the automatic revision limit and multisite activation. Cloudflare edge c
 Upgrading from 1.0.0 or earlier requires replacing the cache drop-in first. Run the standalone repair script linked in the 1.0.4 changelog entry before updating.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fixed: an image marked fetchpriority="high" by WordPress, the theme or the author was also given loading="lazy" when it was not among the first two images on the page, which delayed the main image (LCP). Such an image now loads right away.
+* The first image in the page is no longer given high priority when another image already has it, or when it is an SVG such as a logo.
+* Images that keep the default priority no longer get fetchpriority="auto"; the attribute is left out.
+* New: Random content links can stay as WordPress sets them, cover blog posts only, or be turned off. WordPress 7.2 sends /random/ to a random item, including store products. Shown on WordPress 7.2 and later.
+* New: Stop prefetching editor files from the Dashboard, the post lists and the login screen (WordPress 7.2).
+* New: Browser image processing can skip animated thumbnails or send resizing back to the server, so every browser produces the same files (WordPress 7.1 and later).
+* New: Save PNGs at 8 bits per channel.
+* Tested with WordPress 7.2.
 
 = 1.4.0 =
 * Added first-party LCP, CLS and INP sampling, viewport-specific image or font preload trials, and controlled rollout. All are off by default. The local measurement library is web-vitals 6.2.3 from https://github.com/GoogleChrome/web-vitals/tree/v6.2.3, distributed under Apache-2.0.

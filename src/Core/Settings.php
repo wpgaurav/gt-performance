@@ -179,6 +179,8 @@ final class Settings {
 				'youtube_previews'      => false,
 				'lazy_render_selectors' => array(),
 				'hero_rules'            => array(),
+				'browser_processing'    => 'default',
+				'cap_bit_depth'         => false,
 			),
 			'fonts'      => array(
 				'self_host_google' => false,
@@ -225,6 +227,8 @@ final class Settings {
 				'heartbeat_mode'                 => 'reduce',
 				'heartbeat_seconds'              => 60,
 				'autosave_interval'              => 60,
+				'random_content'                 => 'default',
+				'disable_admin_prefetch'         => false,
 			),
 			'redis'      => array(
 				'enabled'            => false,
@@ -415,6 +419,10 @@ final class Settings {
 		$merged['bloat']['disable_rest_api'] = in_array( $restMode, array( 'default', 'non_admin', 'disabled' ), true ) ? $restMode : 'default';
 		$heartbeatMode                       = (string) ( $merged['bloat']['heartbeat_mode'] ?? 'reduce' );
 		$merged['bloat']['heartbeat_mode']   = in_array( $heartbeatMode, array( 'default', 'reduce', 'disable_dashboard', 'disabled' ), true ) ? $heartbeatMode : 'reduce';
+		$randomMode                           = (string) ( $merged['bloat']['random_content'] ?? 'default' );
+		$merged['bloat']['random_content']    = in_array( $randomMode, \GTPerformance\Database\CoreFeatureControls::RANDOM_MODES, true ) ? $randomMode : 'default';
+		$browserMode                          = (string) ( $merged['media']['browser_processing'] ?? 'default' );
+		$merged['media']['browser_processing'] = in_array( $browserMode, \GTPerformance\Database\CoreFeatureControls::BROWSER_PROCESSING_MODES, true ) ? $browserMode : 'default';
 		$perfmattersOwner                     = (string) ( $merged['integrations']['perfmatters_owner'] ?? 'automatic' );
 		$merged['integrations']['perfmatters_owner'] = in_array( $perfmattersOwner, array( 'automatic', 'gt_performance', 'perfmatters' ), true )
 			? $perfmattersOwner
@@ -441,6 +449,7 @@ final class Settings {
 			array( 'media', 'optimize_uploads' ),
 			array( 'media', 'rewrite_variants' ),
 			array( 'media', 'youtube_previews' ),
+			array( 'media', 'cap_bit_depth' ),
 			array( 'fonts', 'self_host_google' ),
 			array( 'database', 'enabled' ),
 			array( 'bloat', 'disable_emojis' ),
@@ -464,6 +473,7 @@ final class Settings {
 			array( 'bloat', 'blank_favicon' ),
 			array( 'bloat', 'remove_global_styles' ),
 			array( 'bloat', 'separate_block_styles' ),
+			array( 'bloat', 'disable_admin_prefetch' ),
 			array( 'redis', 'enabled' ),
 			array( 'redis', 'tls' ),
 			array( 'redis', 'persistent' ),
@@ -545,10 +555,15 @@ final class Settings {
 		'media.optimize_uploads',
 		'media.excluded_variant_sizes',
 		'media.compression',
+		'media.browser_processing',
+		'media.cap_bit_depth',
 		'database',
 		'bloat.heartbeat_mode',
 		'bloat.heartbeat_seconds',
 		'bloat.autosave_interval',
+		// Random redirects are never cached, nor are the 404s that replace them.
+		'bloat.random_content',
+		'bloat.disable_admin_prefetch',
 		'redis',
 		'agents',
 		'advisor',

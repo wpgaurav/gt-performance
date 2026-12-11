@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: GT Performance 1.4.0\n"
+"Project-Id-Version: GT Performance 1.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/gt-performance/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T16:38:33+00:00\n"
+"POT-Creation-Date: 2026-12-11T04:30:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gt-performance\n"
@@ -205,7 +205,7 @@ msgid "Open dashboard"
 msgstr ""
 
 #: src/Admin/AdminBarModule.php:53
-#: src/Admin/AdminModule.php:2304
+#: src/Admin/AdminModule.php:2338
 msgid "Explain this page"
 msgstr ""
 
@@ -238,7 +238,7 @@ msgid "Clear all transients"
 msgstr ""
 
 #: src/Admin/AdminBarModule.php:77
-#: src/Admin/AdminModule.php:4229
+#: src/Admin/AdminModule.php:4263
 msgid "You are not allowed to manage GT Performance."
 msgstr ""
 
@@ -337,7 +337,7 @@ msgid "This site has not saved its own settings yet and uses the network default
 msgstr ""
 
 #: src/Admin/AdminModule.php:506
-#: src/Admin/AdminModule.php:2110
+#: src/Admin/AdminModule.php:2144
 msgid "Not detected"
 msgstr ""
 
@@ -450,7 +450,7 @@ msgstr ""
 
 #: src/Admin/AdminModule.php:946
 #: src/Admin/AdminModule.php:1065
-#: src/Admin/AdminModule.php:2880
+#: src/Admin/AdminModule.php:2914
 msgid "Dashboard"
 msgstr ""
 
@@ -466,23 +466,23 @@ msgstr ""
 
 #: src/Admin/AdminModule.php:949
 #: src/Admin/AdminModule.php:1373
-#: src/Admin/AdminModule.php:2198
+#: src/Admin/AdminModule.php:2232
 msgid "Optimization"
 msgstr ""
 
 #: src/Admin/AdminModule.php:950
-#: src/Admin/AdminModule.php:3492
+#: src/Admin/AdminModule.php:3526
 msgid "CSS Status"
 msgstr ""
 
 #: src/Admin/AdminModule.php:951
-#: src/Admin/AdminModule.php:1537
+#: src/Admin/AdminModule.php:1571
 msgid "Exceptions"
 msgstr ""
 
 #: src/Admin/AdminModule.php:952
 #: src/Admin/AdminModule.php:1071
-#: src/Admin/AdminModule.php:2340
+#: src/Admin/AdminModule.php:2374
 msgid "Cloudflare"
 msgstr ""
 
@@ -491,27 +491,27 @@ msgid "CDN"
 msgstr ""
 
 #: src/Admin/AdminModule.php:954
-#: src/Admin/AdminModule.php:2003
+#: src/Admin/AdminModule.php:2037
 msgid "Object Cache"
 msgstr ""
 
 #: src/Admin/AdminModule.php:955
-#: src/Admin/AdminModule.php:2361
+#: src/Admin/AdminModule.php:2395
 msgid "Database"
 msgstr ""
 
 #: src/Admin/AdminModule.php:956
-#: src/Admin/AdminModule.php:1953
+#: src/Admin/AdminModule.php:1987
 msgid "Integrations"
 msgstr ""
 
 #: src/Admin/AdminModule.php:957
-#: src/Admin/AdminModule.php:2056
+#: src/Admin/AdminModule.php:2090
 msgid "AI & MCP"
 msgstr ""
 
 #: src/Admin/AdminModule.php:958
-#: src/Admin/AdminModule.php:2257
+#: src/Admin/AdminModule.php:2291
 msgid "Tools"
 msgstr ""
 
@@ -552,8 +552,8 @@ msgid "Performance status"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1070
-#: src/Admin/AdminModule.php:2107
-#: src/Admin/AdminModule.php:2197
+#: src/Admin/AdminModule.php:2141
+#: src/Admin/AdminModule.php:2231
 msgid "Page cache"
 msgstr ""
 
@@ -574,7 +574,7 @@ msgid "Connected"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1071
-#: src/Admin/AdminModule.php:2105
+#: src/Admin/AdminModule.php:2139
 msgid "Not connected"
 msgstr ""
 
@@ -584,12 +584,12 @@ msgid "Unused CSS"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1072
-#: src/Admin/AdminModule.php:2107
-#: src/Admin/AdminModule.php:2108
-#: src/Admin/AdminModule.php:2109
-#: src/Admin/AdminModule.php:2114
-#: src/Admin/AdminModule.php:3551
-#: src/Admin/AdminModule.php:4301
+#: src/Admin/AdminModule.php:2141
+#: src/Admin/AdminModule.php:2142
+#: src/Admin/AdminModule.php:2143
+#: src/Admin/AdminModule.php:2148
+#: src/Admin/AdminModule.php:3585
+#: src/Admin/AdminModule.php:4335
 msgid "Enabled"
 msgstr ""
 
@@ -598,9 +598,9 @@ msgid "Not running"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1072
-#: src/Admin/AdminModule.php:1443
-#: src/Admin/AdminModule.php:2458
-#: src/Admin/AdminModule.php:2786
+#: src/Admin/AdminModule.php:1459
+#: src/Admin/AdminModule.php:2492
+#: src/Admin/AdminModule.php:2820
 msgid "Off"
 msgstr ""
 
@@ -640,31 +640,31 @@ msgid "Stale retention"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1087
-#: src/Admin/AdminModule.php:3704
-#: src/Admin/AdminModule.php:3708
+#: src/Admin/AdminModule.php:3738
+#: src/Admin/AdminModule.php:3742
 msgid "CSS delivery"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1088
-#: src/Admin/AdminModule.php:2013
-#: src/Admin/AdminModule.php:2269
+#: src/Admin/AdminModule.php:2047
+#: src/Admin/AdminModule.php:2303
 msgid "Redis drop-in"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1089
-#: src/Admin/AdminModule.php:2270
+#: src/Admin/AdminModule.php:2304
 #: src/Setup/SetupReport.php:92
 msgid "Cache directory"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1089
-#: src/Admin/AdminModule.php:2270
-#: src/Admin/AdminModule.php:4305
+#: src/Admin/AdminModule.php:2304
+#: src/Admin/AdminModule.php:4339
 msgid "Writable"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1089
-#: src/Admin/AdminModule.php:2270
+#: src/Admin/AdminModule.php:2304
 msgid "Not writable"
 msgstr ""
 
@@ -729,7 +729,7 @@ msgid "What GT Performance needs before it can store anything."
 msgstr ""
 
 #: src/Admin/AdminModule.php:1142
-#: src/Admin/AdminModule.php:3554
+#: src/Admin/AdminModule.php:3588
 #: src/Optimization/Css/ReportExplainer.php:38
 msgid "Ready"
 msgstr ""
@@ -768,7 +768,7 @@ msgstr ""
 
 #: src/Admin/AdminModule.php:1153
 #: src/Admin/AdminModule.php:1236
-#: src/Admin/AdminModule.php:2938
+#: src/Admin/AdminModule.php:2972
 msgid "Review"
 msgstr ""
 
@@ -803,12 +803,12 @@ msgid "None found"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1163
-#: src/Admin/AdminModule.php:1748
+#: src/Admin/AdminModule.php:1782
 msgid "Not checked"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1163
-#: src/Admin/AdminModule.php:3447
+#: src/Admin/AdminModule.php:3481
 msgid "Found"
 msgstr ""
 
@@ -867,7 +867,7 @@ msgid "Cache pages at Cloudflare's edge on the Free plan. Skip this step if the 
 msgstr ""
 
 #: src/Admin/AdminModule.php:1200
-#: src/Admin/AdminModule.php:1612
+#: src/Admin/AdminModule.php:1646
 msgid "Scoped API token"
 msgstr ""
 
@@ -876,12 +876,12 @@ msgid "Needs Zone Read, Cache Rules Edit, and Cache Purge. Leave blank to keep t
 msgstr ""
 
 #: src/Admin/AdminModule.php:1205
-#: src/Admin/AdminModule.php:1617
+#: src/Admin/AdminModule.php:1651
 msgid "Create a Cloudflare API token"
 msgstr ""
 
 #: src/Admin/AdminModule.php:1207
-#: src/Admin/AdminModule.php:1630
+#: src/Admin/AdminModule.php:1664
 msgid "Domain"
 msgstr ""
 
@@ -898,8 +898,8 @@ msgid "After saving the token, create the managed cache rule. Your other rules a
 msgstr ""
 
 #: src/Admin/AdminModule.php:1216
-#: src/Admin/AdminModule.php:1652
-#: src/Admin/AdminModule.php:3308
+#: src/Admin/AdminModule.php:1686
+#: src/Admin/AdminModule.php:3342
 msgid "Connect/sync Cloudflare"
 msgstr ""
 
@@ -926,7 +926,7 @@ msgid "%s: cart, checkout, and account pages and shopper cookies bypass the cach
 msgstr ""
 
 #: src/Admin/AdminModule.php:1227
-#: src/Admin/AdminModule.php:2214
+#: src/Admin/AdminModule.php:2248
 msgid "Protected"
 msgstr ""
 
@@ -1091,11 +1091,11 @@ msgstr ""
 #: src/Admin/AdminModule.php:1338
 #: src/Admin/AdminModule.php:1339
 #: src/Admin/AdminModule.php:1340
-#: src/Admin/AdminModule.php:1507
-#: src/Admin/AdminModule.php:1508
-#: src/Admin/AdminModule.php:1643
-#: src/Admin/AdminModule.php:2029
-#: src/Admin/AdminModule.php:2030
+#: src/Admin/AdminModule.php:1523
+#: src/Admin/AdminModule.php:1524
+#: src/Admin/AdminModule.php:1677
+#: src/Admin/AdminModule.php:2063
+#: src/Admin/AdminModule.php:2064
 msgid "seconds"
 msgstr ""
 
@@ -1176,7 +1176,7 @@ msgid "Related pages means the post itself, your homepage, and the archives it a
 msgstr ""
 
 #: src/Admin/AdminModule.php:1360
-#: src/Admin/AdminModule.php:2977
+#: src/Admin/AdminModule.php:3011
 #: src/Diagnostics/HealthReport.php:268
 #: src/Diagnostics/HealthReport.php:299
 msgid "Cache warming"
@@ -1420,2323 +1420,2385 @@ msgid "Replace eligible embeds with a click-to-load preview."
 msgstr ""
 
 #: src/Admin/AdminModule.php:1433
+msgid "Browser image processing"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1434
+msgid "In Chrome and Edge, WordPress resizes uploads in the browser instead of on the server. Its files can be much larger than the server's."
+msgstr ""
+
 #: src/Admin/AdminModule.php:1437
+#: src/Admin/AdminModule.php:1516
+#: src/Admin/AdminModule.php:1547
+msgid "WordPress default"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1438
+msgid "No animated thumbnails"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1439
+msgid "Resize on the server"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1441
+msgid "Resize on the server gives the same files from every browser, and generated variants cover every upload. No animated thumbnails keeps browser resizing but stops animated GIF and WebP sub-sizes."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1444
+msgid "Save PNGs at 8 bits per channel"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1444
+msgid "Reduce 16-bit PNG uploads to 8 bits when WordPress makes their smaller sizes."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1449
+#: src/Admin/AdminModule.php:1453
 msgid "Speculative loading"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1433
+#: src/Admin/AdminModule.php:1449
 msgid "WordPress prefetches a page when a visitor starts to click its link. GT Performance keeps it away from cart, checkout, account, and other uncached paths."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: src/Admin/AdminModule.php:1438
+#: src/Admin/AdminModule.php:1454
 #, php-format
 msgid "%s controls how pages are prefetched; GT Performance adds only its safety exclusions."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: src/Admin/AdminModule.php:1438
+#: src/Admin/AdminModule.php:1454
 msgid "Safety exclusions apply in both on modes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1441
+#: src/Admin/AdminModule.php:1457
 msgid "WordPress default, with safety exclusions (recommended)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1442
+#: src/Admin/AdminModule.php:1458
 msgid "Prefetch only when a link is pressed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1445
+#: src/Admin/AdminModule.php:1461
 msgid "Excluded: every cache bypass path (including commerce cart, checkout, and account pages) in addition to WordPress's own exclusions for admin, login, files, and query-string links."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1450
-#: src/Admin/AdminModule.php:1862
+#: src/Admin/AdminModule.php:1466
+#: src/Admin/AdminModule.php:1896
 msgid "Fonts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1450
+#: src/Admin/AdminModule.php:1466
 msgid "Keep font requests predictable and reduce render blocking."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1451
+#: src/Admin/AdminModule.php:1467
 msgid "Self-host Google Fonts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1451
+#: src/Admin/AdminModule.php:1467
 msgid "Copy Google Fonts to your own site so visitors never load them from Google."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1455
+#: src/Admin/AdminModule.php:1471
 msgid "Font display"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1456
+#: src/Admin/AdminModule.php:1472
 msgid "Swap is the safest default for readable text during loading."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1464
+#: src/Admin/AdminModule.php:1480
 msgid "Swap shows your fallback font straight away. Optional may skip the web font on a slow connection. Block can leave text invisible for a moment."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1468
+#: src/Admin/AdminModule.php:1484
 msgid "WordPress quick toggles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1468
+#: src/Admin/AdminModule.php:1484
 msgid "Turn off things WordPress loads on every page that most sites never use."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1470
+#: src/Admin/AdminModule.php:1486
 msgid "Disable WordPress emoji assets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1470
+#: src/Admin/AdminModule.php:1486
 msgid "Remove the legacy emoji detection script and styles."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1471
+#: src/Admin/AdminModule.php:1487
 msgid "Disable Dashicons for visitors"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1471
+#: src/Admin/AdminModule.php:1487
 msgid "Keep Dashicons for logged-in users and remove them from public pages."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1472
+#: src/Admin/AdminModule.php:1488
 msgid "Disable WordPress embeds"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1472
+#: src/Admin/AdminModule.php:1488
 msgid "Remove oEmbed discovery and the frontend embed script."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1473
+#: src/Admin/AdminModule.php:1489
 msgid "Disable XML-RPC"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1473
+#: src/Admin/AdminModule.php:1489
 msgid "Disable legacy XML-RPC requests while leaving the REST API available."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1474
+#: src/Admin/AdminModule.php:1490
 msgid "Remove RSD link"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1474
+#: src/Admin/AdminModule.php:1490
 msgid "Remove the Really Simple Discovery link from the document head."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1475
+#: src/Admin/AdminModule.php:1491
 msgid "Remove jQuery Migrate for visitors"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1475
+#: src/Admin/AdminModule.php:1491
 msgid "Reduce a legacy dependency on public pages."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1475
+#: src/Admin/AdminModule.php:1491
 msgid "Some older themes and plugins still need this. Check menus, forms, sliders, and checkout after turning it on."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1476
+#: src/Admin/AdminModule.php:1492
 msgid "Remove WordPress version"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1476
+#: src/Admin/AdminModule.php:1492
 msgid "Stop pages from advertising which WordPress version you run."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1477
+#: src/Admin/AdminModule.php:1493
 msgid "Remove shortlink"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1477
+#: src/Admin/AdminModule.php:1493
 msgid "Remove shortlink output from the document head and response headers."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1478
+#: src/Admin/AdminModule.php:1494
 msgid "Disable every RSS feed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1478
+#: src/Admin/AdminModule.php:1494
 msgid "Turn off every feed, including your main one. Leave this off if anyone subscribes to your site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1479
+#: src/Admin/AdminModule.php:1495
 msgid "Disable secondary feeds only"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1479
+#: src/Admin/AdminModule.php:1495
 msgid "Keep your main feed at /feed/ and turn off the rest."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1480
+#: src/Admin/AdminModule.php:1496
 msgid "Remove every RSS feed link"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1480
+#: src/Admin/AdminModule.php:1496
 msgid "Feeds keep working, but browsers and readers stop finding them automatically."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1481
+#: src/Admin/AdminModule.php:1497
 msgid "Remove secondary RSS feed links"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1481
+#: src/Admin/AdminModule.php:1497
 msgid "Keep the link to your main feed and remove the others."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1482
+#: src/Admin/AdminModule.php:1498
 msgid "Disable self pingbacks"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1482
+#: src/Admin/AdminModule.php:1498
 msgid "Prevent WordPress from pinging links that point back to this site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1483
+#: src/Admin/AdminModule.php:1499
 msgid "Remove REST API links"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1483
+#: src/Admin/AdminModule.php:1499
 msgid "The REST API keeps working; pages just stop pointing at it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1484
+#: src/Admin/AdminModule.php:1500
 msgid "Disable Google Maps"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1484
+#: src/Admin/AdminModule.php:1500
 msgid "Remove Google Maps scripts except on paths listed in Exceptions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1485
+#: src/Admin/AdminModule.php:1501
 msgid "Disable password strength meter"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1485
+#: src/Admin/AdminModule.php:1501
 msgid "Removes the password strength meter. Check your sign-up and account forms after turning it on."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1486
+#: src/Admin/AdminModule.php:1502
 msgid "Remove comment author URLs"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1486
+#: src/Admin/AdminModule.php:1502
 msgid "Discard author website links to reduce comment backlink spam."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1487
+#: src/Admin/AdminModule.php:1503
 msgid "Add a blank fallback favicon"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1487
+#: src/Admin/AdminModule.php:1503
 msgid "Prevent a missing favicon request when the site has no Site Icon."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1488
+#: src/Admin/AdminModule.php:1504
 msgid "Remove global styles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1488
+#: src/Admin/AdminModule.php:1504
 msgid "Only use this if your theme does not rely on the WordPress default styles."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1489
+#: src/Admin/AdminModule.php:1505
 msgid "Load separate core block styles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1489
+#: src/Admin/AdminModule.php:1505
 msgid "Load core block CSS only when the corresponding block is rendered."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1492
+#: src/Admin/AdminModule.php:1508
 msgid "Editor, comments, and APIs"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1492
+#: src/Admin/AdminModule.php:1508
 msgid "Revisions, autosaves, comments, and background admin requests."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1496
+#: src/Admin/AdminModule.php:1512
 msgid "Heartbeat behavior"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1497
+#: src/Admin/AdminModule.php:1513
 msgid "Fewer background requests, while editing still works normally."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1500
-msgid "WordPress default"
-msgstr ""
-
-#: src/Admin/AdminModule.php:1501
+#: src/Admin/AdminModule.php:1517
 msgid "Reduce frequency (recommended)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1502
+#: src/Admin/AdminModule.php:1518
 msgid "Disable outside the editor"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1503
+#: src/Admin/AdminModule.php:1519
 msgid "Disable everywhere"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1505
+#: src/Admin/AdminModule.php:1521
 msgid "Turning this off everywhere can break autosave, post locking, and some plugins."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1507
+#: src/Admin/AdminModule.php:1523
 msgid "Heartbeat interval"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1507
+#: src/Admin/AdminModule.php:1523
 msgid "Slow the admin Heartbeat API without disabling autosave locks."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1508
+#: src/Admin/AdminModule.php:1524
 msgid "Autosave interval"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1508
+#: src/Admin/AdminModule.php:1524
 msgid "Increase the editor autosave interval to reduce background requests."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1512
+#: src/Admin/AdminModule.php:1528
 msgid "REST API access"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1513
+#: src/Admin/AdminModule.php:1529
 msgid "Turning the REST API off can break the block editor and other plugins."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1516
+#: src/Admin/AdminModule.php:1532
 msgid "Keep enabled"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1517
+#: src/Admin/AdminModule.php:1533
 msgid "Administrators only"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1518
+#: src/Admin/AdminModule.php:1534
 msgid "Disable all requests"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1520
+#: src/Admin/AdminModule.php:1536
 msgid "Restricting it can break the block editor, the mobile app, and other plugins."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1522
+#: src/Admin/AdminModule.php:1538
 msgid "Disable comments"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1522
+#: src/Admin/AdminModule.php:1538
 msgid "Close comments and pingbacks across all public post types."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1525
+#: src/Admin/AdminModule.php:1543
+msgid "Random content links"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1544
+msgid "WordPress 7.2 sends /random/ and /?random to a random published item, including store products and custom post types."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1548
+msgid "Blog posts only"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1549
+msgid "Turn off"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1551
+msgid "Every random request skips the page cache. Turning it off makes /random/ a 404. Permalinks are rebuilt for you when this changes."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1555
+msgid "Stop prefetching editor files"
+msgstr ""
+
+#: src/Admin/AdminModule.php:1555
+msgid "WordPress 7.2 prefetches block editor scripts and styles from the Dashboard, the post lists and the login screen."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1555
+msgid "Useful on slow staging servers or metered connections. Opening the editor for the first time takes a little longer."
+msgstr ""
+
+#: src/Admin/AdminModule.php:1559
 msgid "Diagnostics"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1525
+#: src/Admin/AdminModule.php:1559
 msgid "Only turn these on while you are troubleshooting."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1526
+#: src/Admin/AdminModule.php:1560
 msgid "Diagnostic logging"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1526
+#: src/Admin/AdminModule.php:1560
 msgid "Keep the last 100 redacted plugin events in the database, and add cache-decision headers and a script-decision comment to public pages."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1527
+#: src/Admin/AdminModule.php:1561
 msgid "Remove all data when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1527
+#: src/Admin/AdminModule.php:1561
 msgid "Delete everything this plugin created when you delete the plugin."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1527
+#: src/Admin/AdminModule.php:1561
 msgid "Leave this off to keep your settings if you reinstall. With it off, deleting the plugin leaves its data behind, including saved Redis credentials."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1537
+#: src/Admin/AdminModule.php:1571
 msgid "Protect dynamic URLs and scripts, and preserve selectors that server-side analysis cannot discover from the initial HTML."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1540
+#: src/Admin/AdminModule.php:1574
 msgid "Cache exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1540
+#: src/Admin/AdminModule.php:1574
 msgid "Enter one path, cookie-name prefix, or parameter per line. Paths match complete URL segments and parameter names match exactly."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1541
+#: src/Admin/AdminModule.php:1575
 msgid "Paths that must stay dynamic"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1541
+#: src/Admin/AdminModule.php:1575
 msgid "Examples: /account/ or /members/. Core WordPress paths are included by default."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1541
+#: src/Admin/AdminModule.php:1575
 msgid "/account/ matches /account and its child paths, but does not match /accounting. Add only paths whose HTML varies by visitor or request."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1542
+#: src/Admin/AdminModule.php:1576
 msgid "Cookie prefixes that bypass cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1542
+#: src/Admin/AdminModule.php:1576
 msgid "Bypass when a request contains a cookie name beginning with one of these values."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1542
+#: src/Admin/AdminModule.php:1576
 msgid "Enter cookie names or stable prefixes, without cookie values. Example: membership_session_ matches every cookie whose name starts that way."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1543
+#: src/Admin/AdminModule.php:1577
 msgid "Never cache query parameters"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1543
+#: src/Admin/AdminModule.php:1577
 msgid "Bypass the cache whenever one of these parameters is present."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1544
+#: src/Admin/AdminModule.php:1578
 msgid "Cache each value separately"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1544
+#: src/Admin/AdminModule.php:1578
 msgid "Parameters that change the page, such as orderby, a product filter, or lang. Each value gets its own cached copy instead of bypassing the cache, up to 100 copies per page; values longer than 100 characters are not cached."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1544
+#: src/Admin/AdminModule.php:1578
 msgid "List a parameter here only if the page is the same for every visitor who sends the same value. A parameter that personalizes the page belongs under \"Never cache query parameters\"."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1545
+#: src/Admin/AdminModule.php:1579
 msgid "Parameters that do not change content"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1545
+#: src/Admin/AdminModule.php:1579
 msgid "Remove these parameters from the cache key so equivalent URLs share public HTML."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1545
+#: src/Admin/AdminModule.php:1579
 msgid "Only list tracking parameters that never alter the page. Ignoring a parameter that changes price, language, personalization, or content can serve the wrong HTML."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1548
+#: src/Admin/AdminModule.php:1582
 msgid "Unused CSS exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1548
+#: src/Admin/AdminModule.php:1582
 msgid "Use partial selector matches, regular expressions, or stylesheet URLs. Add the smallest stable pattern that protects the dynamic component."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1549
+#: src/Admin/AdminModule.php:1583
 msgid "Selector safelist"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1549
+#: src/Admin/AdminModule.php:1583
 msgid "One pattern per line. Plain text is a partial match; use a delimited expression such as /^\\.modal(?:--|\\b)/i for regex matching."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1550
+#: src/Admin/AdminModule.php:1584
 msgid "Excluded stylesheets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1550
+#: src/Admin/AdminModule.php:1584
 msgid "Leave matching external stylesheet URLs or inline style IDs untouched and loaded normally."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1553
+#: src/Admin/AdminModule.php:1587
 msgid "JavaScript exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1553
+#: src/Admin/AdminModule.php:1587
 msgid "Patterns are matched against script URLs. Transactional cart, checkout, and payment scripts are protected automatically."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1554
+#: src/Admin/AdminModule.php:1588
 msgid "Never optimize scripts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1554
+#: src/Admin/AdminModule.php:1588
 msgid "Skip minify, defer, and delay for matching scripts."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1555
+#: src/Admin/AdminModule.php:1589
 msgid "Stage optional scripts after interaction"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1555
+#: src/Admin/AdminModule.php:1589
 msgid "With JavaScript delay enabled, yield for the first paint and load selected registered scripts one at a time. Menu and form dependencies stay ready."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1556
+#: src/Admin/AdminModule.php:1590
 msgid "First-interaction script handles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1556
+#: src/Admin/AdminModule.php:1590
 msgid "Keep these WordPress handles and their dependencies available for the first tap in staged mode. Enter one handle per line."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1557
+#: src/Admin/AdminModule.php:1591
 msgid "Scripts to delay"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1557
+#: src/Admin/AdminModule.php:1591
 msgid "Delay only matching third-party scripts when JavaScript delay is enabled."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1560
+#: src/Admin/AdminModule.php:1594
 msgid "Media exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1560
+#: src/Admin/AdminModule.php:1594
 msgid "Selectors let interactive embeds keep their normal rendering behavior."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1561
+#: src/Admin/AdminModule.php:1595
 msgid "Lazy-render selectors"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1561
+#: src/Admin/AdminModule.php:1595
 msgid "CSS selectors for supported embeds or components that may render after interaction."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1564
+#: src/Admin/AdminModule.php:1598
 msgid "WordPress exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1564
+#: src/Admin/AdminModule.php:1598
 msgid "Keep Google Maps on URLs that require it while disabling the script everywhere else."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1565
+#: src/Admin/AdminModule.php:1599
 msgid "Google Maps path exceptions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1565
+#: src/Admin/AdminModule.php:1599
 msgid "Enter one path fragment per line, such as /contact/ or /store-locator/."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1575
+#: src/Admin/AdminModule.php:1609
 msgid "Cloudflare Free"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1575
+#: src/Admin/AdminModule.php:1609
 msgid "Synchronize one cache rule and targeted purges without requiring APO, Workers, Argo, or a paid Cloudflare plan."
 msgstr ""
 
 #. translators: %s: date and time the plugin was deactivated.
-#: src/Admin/AdminModule.php:1583
+#: src/Admin/AdminModule.php:1617
 #, php-format
 msgid "GT Performance deleted its Cloudflare cache rule when it was deactivated on %s, so Cloudflare is not caching pages for this site. Use Connect/sync Cloudflare below to restore it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1592
+#: src/Admin/AdminModule.php:1626
 msgid "xCloud Cloudflare Enterprise serves this site: its automatic cache purge plugin is installed. GT Performance purges through xCloud, so this direct Cloudflare integration is paused and makes no API calls. Its settings are kept, and it resumes if the xCloud plugin is removed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1596
+#: src/Admin/AdminModule.php:1630
 msgid "Connection"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1596
+#: src/Admin/AdminModule.php:1630
 msgid "A scoped token is safer. Global API Key authentication remains available for legacy accounts."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1597
+#: src/Admin/AdminModule.php:1631
 msgid "Enable Cloudflare integration"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1597
+#: src/Admin/AdminModule.php:1631
 msgid "Allow GT Performance to purge and maintain its managed cache rule."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1601
+#: src/Admin/AdminModule.php:1635
 #: src/Cloudflare/ConnectionDiagnostics.php:118
 #: src/Cloudflare/ConnectionDiagnostics.php:127
 #: src/Cloudflare/ConnectionDiagnostics.php:139
 msgid "Authentication"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1602
+#: src/Admin/AdminModule.php:1636
 msgid "Use a token limited to Zone Read, Cache Rules Edit, and Cache Purge when possible."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1605
+#: src/Admin/AdminModule.php:1639
 msgid "Scoped API token (recommended)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1606
+#: src/Admin/AdminModule.php:1640
 msgid "Global API Key (legacy)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1613
+#: src/Admin/AdminModule.php:1647
 msgid "Leave blank to keep the encrypted token already saved."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1622
+#: src/Admin/AdminModule.php:1656
 msgid "Global API Key"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1623
+#: src/Admin/AdminModule.php:1657
 msgid "Requires the Cloudflare account email below. Leave blank to keep the saved key."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1627
+#: src/Admin/AdminModule.php:1661
 msgid "Find your Global API Key"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1629
+#: src/Admin/AdminModule.php:1663
 msgid "Cloudflare account email"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1629
+#: src/Admin/AdminModule.php:1663
 msgid "Required only for Global API Key authentication."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1630
+#: src/Admin/AdminModule.php:1664
 msgid "Used to discover the zone automatically when Zone ID is blank."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1634
+#: src/Admin/AdminModule.php:1668
 msgid "Zone ID"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1635
+#: src/Admin/AdminModule.php:1669
 msgid "Optional. Direct Zone ID avoids the discovery request."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1641
+#: src/Admin/AdminModule.php:1675
 msgid "Find your Zone ID"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1643
+#: src/Admin/AdminModule.php:1677
 msgid "Cloudflare edge cache lifetime"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1643
+#: src/Admin/AdminModule.php:1677
 msgid "How long eligible public HTML remains fresh at Cloudflare."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1643
+#: src/Admin/AdminModule.php:1677
 msgid "A positive value overrides the origin freshness value in the managed Cache Rule. Use 0 to respect the origin Cache-Control header instead."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1649
+#: src/Admin/AdminModule.php:1683
 msgid "Connect and synchronize"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1650
+#: src/Admin/AdminModule.php:1684
 msgid "Save credentials first, then discover the zone if needed and reconcile the managed Cloudflare cache rule. After upgrading, sync once to apply current purge compatibility and cache protections. Other rules are preserved."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1657
+#: src/Admin/AdminModule.php:1691
 msgid "Disconnect"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1658
+#: src/Admin/AdminModule.php:1692
 msgid "Deletes the cache rule GT Performance manages, purges this site's hostnames at Cloudflare so no page stored under it lingers, and turns the integration off. Your other rules and the saved credentials stay. Deactivating the plugin does the same, except the integration stays on for when you reactivate."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1660
+#: src/Admin/AdminModule.php:1694
 msgid "Disconnect Cloudflare"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1676
+#: src/Admin/AdminModule.php:1710
 msgid "Accepted by Cloudflare"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1677
+#: src/Admin/AdminModule.php:1711
 msgid "Failed; retry scheduled"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1678
+#: src/Admin/AdminModule.php:1712
 msgid "Failed; action needed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1682
+#: src/Admin/AdminModule.php:1716
 msgid "Latest Cloudflare purge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1683
-#: src/Admin/AdminModule.php:1915
-#: src/Admin/AdminModule.php:2106
+#: src/Admin/AdminModule.php:1717
+#: src/Admin/AdminModule.php:1949
+#: src/Admin/AdminModule.php:2140
 msgid "Unknown"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1686
+#: src/Admin/AdminModule.php:1720
 msgid "Transient failures are retried up to three times through WordPress cron. Successful batches are not repeated."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1709
+#: src/Admin/AdminModule.php:1743
 msgid "Get an API token"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1710
+#: src/Admin/AdminModule.php:1744
 msgid "The connection needs a token carrying exactly these three permissions, scoped to this site's zone:"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1720
+#: src/Admin/AdminModule.php:1754
 msgid "Create token at Cloudflare"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1722
+#: src/Admin/AdminModule.php:1756
 msgid "Opens the Create Token form with the name and zone filled in. Cloudflare does not currently preselect the permission groups, so pick the three above from the dropdowns, then paste the token into the Scoped API token field and save."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1727
+#: src/Admin/AdminModule.php:1761
 msgid "Or create it automatically"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1728
+#: src/Admin/AdminModule.php:1762
 msgid "A Global API Key is on file, so GT Performance can create the zone-scoped token for you and save it. The new token is tested before it replaces the current credentials. Clear the Global API Key afterwards: it grants far more than this plugin needs."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1730
+#: src/Admin/AdminModule.php:1764
 msgid "Create scoped token"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1733
+#: src/Admin/AdminModule.php:1767
 msgid "Cloudflare does not allow an application to sign in to your account, so the token has to be created in the dashboard. Saving a Global API Key and account email here would let GT Performance mint the scoped token over the API instead."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1745
-#: src/Admin/AdminModule.php:2937
+#: src/Admin/AdminModule.php:1779
+#: src/Admin/AdminModule.php:2971
 msgid "Pass"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1746
-#: src/Admin/AdminModule.php:2406
-#: src/Admin/AdminModule.php:3000
-#: src/Admin/AdminModule.php:3558
+#: src/Admin/AdminModule.php:1780
+#: src/Admin/AdminModule.php:2440
+#: src/Admin/AdminModule.php:3034
+#: src/Admin/AdminModule.php:3592
 #: src/Optimization/Css/ReportExplainer.php:58
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1747
+#: src/Admin/AdminModule.php:1781
 msgid "Warning"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1760
+#: src/Admin/AdminModule.php:1794
 msgid "Connection check"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1761
+#: src/Admin/AdminModule.php:1795
 msgid "Walks credentials, authentication, zone lookup, whether visitors actually pass through Cloudflare, whether APO is also caching HTML, and cache-rule read and write in order, and reports the exact stage and reason for any failure. The write stage rewrites the managed rule with its own current contents, so it changes nothing."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1763
+#: src/Admin/AdminModule.php:1797
 msgid "Run connection check"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1766
+#: src/Admin/AdminModule.php:1800
 msgid "No connection check has been run yet."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1773
+#: src/Admin/AdminModule.php:1807
 msgid "Stage"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1774
+#: src/Admin/AdminModule.php:1808
 msgid "Result"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1775
-#: src/Admin/AdminModule.php:2952
+#: src/Admin/AdminModule.php:1809
+#: src/Admin/AdminModule.php:2986
 msgid "Detail"
 msgstr ""
 
 #. translators: %s: UTC timestamp of the last connection check.
-#: src/Admin/AdminModule.php:1794
+#: src/Admin/AdminModule.php:1828
 #, php-format
 msgid "Last checked %s UTC."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1809
+#: src/Admin/AdminModule.php:1843
 msgid "Content delivery network"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1810
+#: src/Admin/AdminModule.php:1844
 msgid "Serve selected static files from an origin-pull CDN URL while Cloudflare continues to cache public HTML independently."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1814
+#: src/Admin/AdminModule.php:1848
 msgid "Asset CDN"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1815
+#: src/Admin/AdminModule.php:1849
 msgid "GT Performance changes same-site asset URLs only. Configure the CDN provider to pull from this WordPress site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1820
+#: src/Admin/AdminModule.php:1854
 msgid "Enable CDN URL rewriting"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1821
+#: src/Admin/AdminModule.php:1855
 msgid "Rewrite eligible public asset URLs to the CDN address below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1823
+#: src/Admin/AdminModule.php:1857
 msgid "This does not upload files or configure a provider account. The CDN must be able to fetch the original WordPress paths."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1828
+#: src/Admin/AdminModule.php:1862
 msgid "CDN URL"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1829
+#: src/Admin/AdminModule.php:1863
 msgid "Use the HTTPS hostname or hostname plus path supplied by your CDN provider."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1833
+#: src/Admin/AdminModule.php:1867
 msgid "GT Performance preserves each original asset path, query string, and fragment after this base URL."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1842
+#: src/Admin/AdminModule.php:1876
 msgid "How this works with Cloudflare"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1843
+#: src/Admin/AdminModule.php:1877
 msgid "Cloudflare may cache the HTML page while the browser requests selected static files from the separate CDN hostname."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1847
+#: src/Admin/AdminModule.php:1881
 msgid "Only URLs hosted by this WordPress site are rewritten. Third-party files, HTML routes, API requests, data URLs, and unselected extensions remain unchanged."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1848
+#: src/Admin/AdminModule.php:1882
 msgid "GT Performance purges its origin page cache and Cloudflare when these settings change. Purge the separate CDN through its provider when replacing a file without changing its URL."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1860
+#: src/Admin/AdminModule.php:1894
 msgid "Images"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1861
+#: src/Admin/AdminModule.php:1895
 msgid "Styles and scripts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1863
+#: src/Admin/AdminModule.php:1897
 msgid "Video and audio"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1864
+#: src/Admin/AdminModule.php:1898
 msgid "Downloads"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1870
+#: src/Admin/AdminModule.php:1904
 msgid "Files served by the CDN"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1871
+#: src/Admin/AdminModule.php:1905
 msgid "Select exact extensions. Unselected file types keep their original WordPress URLs."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1900
+#: src/Admin/AdminModule.php:1934
 msgid "Cloudflare Free rule compiler"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1901
+#: src/Admin/AdminModule.php:1935
 msgid "Preview rule usage, managed-rule drift, overlapping host rules, and the exact expression before changing Cloudflare."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1903
+#: src/Admin/AdminModule.php:1937
 msgid "Preview live plan"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1906
+#: src/Admin/AdminModule.php:1940
 msgid "No live rule plan has been checked yet."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1909
+#: src/Admin/AdminModule.php:1943
 msgid "Planned operation"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1910
+#: src/Admin/AdminModule.php:1944
 msgid "Free rule budget"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1911
+#: src/Admin/AdminModule.php:1945
 msgid "Expression size"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1912
+#: src/Admin/AdminModule.php:1946
 msgid "Managed-rule drift"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1912
+#: src/Admin/AdminModule.php:1946
 msgid "Needs reconciliation"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1912
+#: src/Admin/AdminModule.php:1946
 msgid "In sync"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1913
+#: src/Admin/AdminModule.php:1947
 msgid "Potential overlaps"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1914
+#: src/Admin/AdminModule.php:1948
 msgid "Custom cache key"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1914
+#: src/Admin/AdminModule.php:1948
 msgid "Applied"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1914
+#: src/Admin/AdminModule.php:1948
 msgid "Not supported on this plan, so query-string exclusions are skipped"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1915
-#: src/Admin/AdminModule.php:2115
+#: src/Admin/AdminModule.php:1949
+#: src/Admin/AdminModule.php:2149
 msgid "Last checked"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1918
+#: src/Admin/AdminModule.php:1952
 msgid "This plan bypasses edge caching because the complete policy exceeds Cloudflare's expression limit. Simplify exclusions before synchronizing; no private-page protections were dropped."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1920
+#: src/Admin/AdminModule.php:1954
 msgid "To fit the expression limit, this plan caches only URLs without query strings. All path and cookie exclusions remain protected."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1923
+#: src/Admin/AdminModule.php:1957
 msgid "Other cache rules that also match this site"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1924
+#: src/Admin/AdminModule.php:1958
 msgid "These rules sit in the same phase and can override the managed rule. A rule that never names a hostname applies to every hostname in the zone."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1928
+#: src/Admin/AdminModule.php:1962
 msgid "Untitled rule"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1930
+#: src/Admin/AdminModule.php:1964
 msgid "(matches every hostname)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1933
+#: src/Admin/AdminModule.php:1967
 msgid "(bypasses cache)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1941
+#: src/Admin/AdminModule.php:1975
 msgid "Compiled expression"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1953
+#: src/Admin/AdminModule.php:1987
 msgid "Coordinate optimization ownership and protect plugin, host, and commerce state without overlapping work."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1956
+#: src/Admin/AdminModule.php:1990
 msgid "Optimization ownership"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1956
+#: src/Admin/AdminModule.php:1990
 msgid "GT Performance coordinates known overlap instead of letting two plugins rewrite the same response."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1957
+#: src/Admin/AdminModule.php:1991
 msgid "Automatic conflict protection"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1957
+#: src/Admin/AdminModule.php:1991
 msgid "Detect active performance plugins, preserve known dynamic state, and apply supported ownership filters."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1961
+#: src/Admin/AdminModule.php:1995
 msgid "Perfmatters ownership"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1962
+#: src/Admin/AdminModule.php:1996
 msgid "Automatic lets GT Performance own only the front-end features enabled here. Page cache, Cloudflare, commerce, and Redis remain independent."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1965
+#: src/Admin/AdminModule.php:1999
 msgid "Automatic per feature (recommended)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1966
+#: src/Admin/AdminModule.php:2000
 msgid "GT Performance owns front-end optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1967
+#: src/Admin/AdminModule.php:2001
 msgid "Perfmatters owns front-end optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1972
+#: src/Admin/AdminModule.php:2006
 msgid "xCloud and Cloudflare Enterprise"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1972
+#: src/Admin/AdminModule.php:2006
 msgid "Connect the xCloud API, detect the separate Cloudflare Enterprise add-on, show its edge traffic snapshot, and keep cache ownership explicit."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1973
+#: src/Admin/AdminModule.php:2007
 msgid "Enable xCloud cache integration"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1973
+#: src/Admin/AdminModule.php:2007
 msgid "Let GT Performance detect xCloud ownership and purge token-authenticated host cache layers after origin invalidation."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1973
+#: src/Admin/AdminModule.php:2007
 msgid "Cloudflare Enterprise is distinct from xCloud's free Edge Full Page Cache. The current xCloud Public API has no token-authenticated Enterprise purge, so GT Performance fails closed instead of sending the broad host purge-all request."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1974
+#: src/Admin/AdminModule.php:2008
 msgid "xCloud site domain"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1974
+#: src/Admin/AdminModule.php:2008
 msgid "Exact primary domain used to discover the xCloud site UUID. Leave blank to use this WordPress home domain."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1975
+#: src/Admin/AdminModule.php:2009
 msgid "xCloud site UUID"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1975
+#: src/Admin/AdminModule.php:2009
 msgid "Optional. Connect/refresh discovers and saves it from the exact domain."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1976
+#: src/Admin/AdminModule.php:2010
 msgid "xCloud API token"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1976
+#: src/Admin/AdminModule.php:2010
 msgid "Requires read:sites and write:sites scopes. Encrypted in WordPress; leave blank to keep the saved token."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1979
+#: src/Admin/AdminModule.php:2013
 msgid "Service safeguards"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1979
+#: src/Admin/AdminModule.php:2013
 msgid "These protections activate only when the matching plugin is active."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1980
+#: src/Admin/AdminModule.php:2014
 msgid "Protect Akismet assets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1980
+#: src/Admin/AdminModule.php:2014
 msgid "Keep the privacy notice and anti-spam front-end assets during CSS and JavaScript optimization."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1980
+#: src/Admin/AdminModule.php:2014
 msgid "This compatibility switch does not classify comments itself. Akismet remains responsible for spam checks; this option prevents optimizations from removing its required front-end output."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1981
+#: src/Admin/AdminModule.php:2015
 msgid "Jetpack compatibility"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1981
+#: src/Admin/AdminModule.php:2015
 msgid "Protect forms, comments, subscriptions, search, VideoPress, and visitor-state cookies from unsafe optimization or public caching."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1984
+#: src/Admin/AdminModule.php:2018
 msgid "Commerce safeguards"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1984
+#: src/Admin/AdminModule.php:2018
 msgid "Only active integrations contribute bypass rules. Custom cache exceptions remain available separately."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1985
+#: src/Admin/AdminModule.php:2019
 msgid "FluentCart"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1985
+#: src/Admin/AdminModule.php:2019
 msgid "Protect FluentCart cart, checkout, account, order, and customer-session state."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1986
+#: src/Admin/AdminModule.php:2020
 msgid "Easy Digital Downloads"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1986
+#: src/Admin/AdminModule.php:2020
 msgid "Protect EDD checkout, purchase history, receipts, and session state."
 msgstr ""
 
-#: src/Admin/AdminModule.php:1987
+#: src/Admin/AdminModule.php:2021
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Admin/AdminModule.php:1987
+#: src/Admin/AdminModule.php:2021
 msgid "Protect WooCommerce cart, checkout, My Account, order, and session state."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2003
+#: src/Admin/AdminModule.php:2037
 msgid "Keep WordPress database query results in Redis between requests, through the GT Performance object-cache.php drop-in."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2008
+#: src/Admin/AdminModule.php:2042
 msgid "Drop-in status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2009
+#: src/Admin/AdminModule.php:2043
 msgid "GT Performance never overwrites an object-cache.php owned by another plugin."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2014
+#: src/Admin/AdminModule.php:2048
 msgid "PhpRedis extension"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2014
+#: src/Admin/AdminModule.php:2048
 msgid "Available"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2014
-#: src/Admin/AdminModule.php:4303
+#: src/Admin/AdminModule.php:2048
+#: src/Admin/AdminModule.php:4337
 msgid "Not installed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2019
-#: src/Admin/AdminModule.php:3310
+#: src/Admin/AdminModule.php:2053
+#: src/Admin/AdminModule.php:3344
 msgid "Redis object cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2019
+#: src/Admin/AdminModule.php:2053
 msgid "Use PhpRedis credentials or leave fields at their local defaults. GT Performance and standard Redis Object Cache constants override generated settings at runtime."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2020
+#: src/Admin/AdminModule.php:2054
 msgid "Enable Redis object cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2020
+#: src/Admin/AdminModule.php:2054
 msgid "Connect the GT Performance object-cache.php drop-in to Redis. Disable this before migrating to another object-cache owner."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2021
+#: src/Admin/AdminModule.php:2055
 msgid "Redis host or socket"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2021
+#: src/Admin/AdminModule.php:2055
 msgid "Hostname, IP address, or Unix socket path."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2022
+#: src/Admin/AdminModule.php:2056
 msgid "Redis port"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2022
+#: src/Admin/AdminModule.php:2056
 msgid "Use 6379 normally, or 0 with a Unix socket."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2023
+#: src/Admin/AdminModule.php:2057
 msgid "Redis database number"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2023
+#: src/Admin/AdminModule.php:2057
 msgid "Logical Redis database reserved for this site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2023
+#: src/Admin/AdminModule.php:2057
 msgid "Do not share this database with another site unless each installation uses a unique cache key prefix."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2024
+#: src/Admin/AdminModule.php:2058
 msgid "Redis username"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2024
+#: src/Admin/AdminModule.php:2058
 msgid "Optional ACL username. Leave blank for password-only authentication."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2025
+#: src/Admin/AdminModule.php:2059
 msgid "Redis password"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2025
+#: src/Admin/AdminModule.php:2059
 msgid "Encrypted in WordPress. Leave blank to keep the saved password."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2026
+#: src/Admin/AdminModule.php:2060
 msgid "Use TLS"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2026
+#: src/Admin/AdminModule.php:2060
 msgid "Connect with tls:// when the Redis provider requires encrypted transport."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2027
+#: src/Admin/AdminModule.php:2061
 msgid "Reuse Redis connections"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2027
+#: src/Admin/AdminModule.php:2061
 msgid "Keep a PhpRedis connection open between PHP requests when the host supports it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2027
+#: src/Admin/AdminModule.php:2061
 msgid "Persistent connections reduce connection overhead but may be unsuitable on hosts that tightly limit Redis clients."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2028
+#: src/Admin/AdminModule.php:2062
 msgid "Cache key prefix"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2028
+#: src/Admin/AdminModule.php:2062
 msgid "Optional. Leave blank for an automatic site-specific prefix."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2028
+#: src/Admin/AdminModule.php:2062
 msgid "Use a unique prefix whenever multiple WordPress installations share the same Redis database."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2029
+#: src/Admin/AdminModule.php:2063
 msgid "Connection timeout"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2029
+#: src/Admin/AdminModule.php:2063
 msgid "Fail back to request-local cache quickly when Redis is unavailable."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2030
+#: src/Admin/AdminModule.php:2064
 msgid "Read timeout"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2030
+#: src/Admin/AdminModule.php:2064
 msgid "Maximum time to wait for a Redis response."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2036
+#: src/Admin/AdminModule.php:2070
 msgid "Test Redis credentials"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2037
+#: src/Admin/AdminModule.php:2071
 msgid "Save first, then run a bounded connection, authentication, database selection, and ping check."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2039
+#: src/Admin/AdminModule.php:2073
 msgid "Test Redis connection"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2043
+#: src/Admin/AdminModule.php:2077
 msgid "Install the drop-in"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2044
+#: src/Admin/AdminModule.php:2078
 msgid "Tests the saved credentials, then installs object-cache.php when no other drop-in conflicts."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2046
-#: src/Admin/AdminModule.php:3310
+#: src/Admin/AdminModule.php:2080
+#: src/Admin/AdminModule.php:3344
 msgid "Test and install Redis"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2056
+#: src/Admin/AdminModule.php:2090
 msgid "Connect AI assistants over MCP or REST, ask the built-in adviser about diagnostics, and review the settings changes they propose."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2079
+#: src/Admin/AdminModule.php:2113
 msgid "Automatic, through xCloud's cache purge plugin"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2081
+#: src/Admin/AdminModule.php:2115
 msgid "xCloud's plugin is installed but has no usable purge token"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2083
+#: src/Admin/AdminModule.php:2117
 msgid "Manual: xCloud's automatic cache purge is not installed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2085
-#: src/Admin/AdminModule.php:2115
-#: src/Admin/AdminModule.php:2116
+#: src/Admin/AdminModule.php:2119
+#: src/Admin/AdminModule.php:2149
+#: src/Admin/AdminModule.php:2150
 msgid "Never"
 msgstr ""
 
 #. translators: %s: number of pages.
-#: src/Admin/AdminModule.php:2091
+#: src/Admin/AdminModule.php:2125
 #, php-format
 msgid "%s listing page cleared at the origin only"
 msgid_plural "%s listing pages cleared at the origin only"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminModule.php:2100
+#: src/Admin/AdminModule.php:2134
 msgid "xCloud cache status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2101
+#: src/Admin/AdminModule.php:2135
 msgid "Status is refreshed only on request. Enterprise settings stay in the xCloud dashboard. When xCloud's automatic cache purge plugin is installed, GT Performance purges Cloudflare Enterprise through it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2105
+#: src/Admin/AdminModule.php:2139
 #: src/Core/Network.php:431
 msgid "Site"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2106
+#: src/Admin/AdminModule.php:2140
 msgid "Stack"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2107
-#: src/Admin/AdminModule.php:2108
-#: src/Admin/AdminModule.php:2109
-#: src/Admin/AdminModule.php:2114
-#: src/Admin/AdminModule.php:4302
+#: src/Admin/AdminModule.php:2141
+#: src/Admin/AdminModule.php:2142
+#: src/Admin/AdminModule.php:2143
+#: src/Admin/AdminModule.php:2148
+#: src/Admin/AdminModule.php:4336
 msgid "Disabled"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2108
+#: src/Admin/AdminModule.php:2142
 msgid "Redis"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2109
+#: src/Admin/AdminModule.php:2143
 msgid "Object Cache Pro"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2110
+#: src/Admin/AdminModule.php:2144
 msgid "Cloudflare Enterprise"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2110
+#: src/Admin/AdminModule.php:2144
 msgid "Active through xCloud"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2111
+#: src/Admin/AdminModule.php:2145
 msgid "Enterprise purge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2112
+#: src/Admin/AdminModule.php:2146
 msgid "Last Enterprise purge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2113
+#: src/Admin/AdminModule.php:2147
 msgid "Enterprise edge traffic (12h)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2114
+#: src/Admin/AdminModule.php:2148
 msgid "Free xCloud edge cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2116
+#: src/Admin/AdminModule.php:2150
 msgid "Last xCloud purge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2122
+#: src/Admin/AdminModule.php:2156
 msgid "Resolve edge ownership"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2123
+#: src/Admin/AdminModule.php:2157
 msgid "xCloud Cloudflare Enterprise and GT Performance direct Cloudflare are both enabled. xCloud owns purge routing; direct Cloudflare rule synchronization is blocked until only one edge owner remains."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2128
+#: src/Admin/AdminModule.php:2162
 msgid "Enterprise purge is automatic"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2129
+#: src/Admin/AdminModule.php:2163
 msgid "Every GT Performance purge also clears Cloudflare Enterprise through xCloud: post saves and their related pages, the Purge button, scheduled purges, and WP-CLI. Direct Cloudflare is paused, because xCloud serves this site from its own Cloudflare zone."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2134
+#: src/Admin/AdminModule.php:2168
 msgid "Enterprise purge remains manual"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2135
+#: src/Admin/AdminModule.php:2169
 msgid "xCloud's Public API does not expose an Enterprise purge. Install automatic cache purge from the site's Cloudflare Enterprise page in xCloud, and GT Performance will purge through it. Until then, purge from the xCloud dashboard."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2140
+#: src/Admin/AdminModule.php:2174
 msgid "Keep commerce HTML out of edge cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2141
+#: src/Admin/AdminModule.php:2175
 msgid "Keep xCloud Enterprise Edge Page Caching off unless xCloud provides request-level bypass rules. Live testing found its current page-cache rule overrides origin no-store directives and caches cart, checkout, account, and receipt HTML. Enterprise static caching, WAF, and the other add-on features can remain enabled."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2148
+#: src/Admin/AdminModule.php:2182
 msgid "Open this site in xCloud"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2150
+#: src/Admin/AdminModule.php:2184
 msgid "Connect/refresh xCloud"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2168
+#: src/Admin/AdminModule.php:2202
 msgid "Compatible wp-config.php overrides"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2169
+#: src/Admin/AdminModule.php:2203
 msgid "GT Performance reads the same WP_REDIS_* constants used by Till Krüss Redis Object Cache. GTPERF_REDIS_* constants remain supported and take highest precedence."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2174
+#: src/Admin/AdminModule.php:2208
 msgid "Add only the constants you need before the WordPress stop-editing comment. WP_REDIS_HOST or WP_REDIS_PATH enables Redis unless WP_REDIS_DISABLED is true. Existing GTPERF_REDIS_* constants do not need to be changed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2189
+#: src/Admin/AdminModule.php:2223
 msgid "Detected plugin compatibility"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2190
+#: src/Admin/AdminModule.php:2224
 msgid "Foreign cache drop-ins are never overwritten. Active optimization owners that need a manual choice are flagged here."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2195
+#: src/Admin/AdminModule.php:2229
 msgid "Page builder"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2196
+#: src/Admin/AdminModule.php:2230
 msgid "Interactive plugin"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2199
+#: src/Admin/AdminModule.php:2233
 msgid "Service"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2200
+#: src/Admin/AdminModule.php:2234
 msgid "Analytics"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2201
+#: src/Admin/AdminModule.php:2235
 msgid "Language and currency"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2211
+#: src/Admin/AdminModule.php:2245
 msgid "Not active"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2217
+#: src/Admin/AdminModule.php:2251
 msgid "Review ownership"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2220
+#: src/Admin/AdminModule.php:2254
 msgid "Review cache setup"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2222
+#: src/Admin/AdminModule.php:2256
 msgid "Perfmatters owns optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2257
+#: src/Admin/AdminModule.php:2291
 msgid "Runtime status, health, warming, purge receipts, settings history, and the background queue. The everyday operations live on the dashboard."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2262
+#: src/Admin/AdminModule.php:2296
 msgid "Runtime status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2263
+#: src/Admin/AdminModule.php:2297
 msgid "GT Performance never overwrites a drop-in owned by another plugin."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2267
+#: src/Admin/AdminModule.php:2301
 #: src/Diagnostics/HealthReport.php:169
 msgid "Page-cache drop-in"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2268
+#: src/Admin/AdminModule.php:2302
 msgid "WP_CACHE"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2272
+#: src/Admin/AdminModule.php:2306
 msgid "Install drop-ins, purge, and sync Cloudflare on the dashboard"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2293
-#: src/Admin/AdminModule.php:2298
+#: src/Admin/AdminModule.php:2327
+#: src/Admin/AdminModule.php:2332
 msgid "Not stored"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2295
+#: src/Admin/AdminModule.php:2329
 msgid "Stored and fresh"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2296
+#: src/Admin/AdminModule.php:2330
 msgid "Stored, stale (served while it is rebuilt)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2297
+#: src/Admin/AdminModule.php:2331
 msgid "Stored, expired (the next visit rebuilds it)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2305
+#: src/Admin/AdminModule.php:2339
 msgid "Why a URL is or is not cached, and what the origin and Cloudflare hold for it. Checked as a signed-out visitor; nothing is fetched or purged."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2311
+#: src/Admin/AdminModule.php:2345
 msgid "Page URL"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2313
+#: src/Admin/AdminModule.php:2347
 msgid "Explain"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2323
-#: src/Admin/AdminModule.php:3266
+#: src/Admin/AdminModule.php:2357
+#: src/Admin/AdminModule.php:3300
 msgid "URL"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2324
+#: src/Admin/AdminModule.php:2358
 msgid "Decision"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2328
+#: src/Admin/AdminModule.php:2362
 msgid "Cacheable"
 msgstr ""
 
 #. translators: %s: machine-readable bypass reason, such as path:/cart/.
-#: src/Admin/AdminModule.php:2330
+#: src/Admin/AdminModule.php:2364
 #, php-format
 msgid "Bypassed (%s)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2334
+#: src/Admin/AdminModule.php:2368
 msgid "Origin copy"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2335
+#: src/Admin/AdminModule.php:2369
 msgid "Stored"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2336
+#: src/Admin/AdminModule.php:2370
 msgid "Fresh until"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2337
+#: src/Admin/AdminModule.php:2371
 msgid "Size"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2338
+#: src/Admin/AdminModule.php:2372
 msgid "Cache key"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2344
+#: src/Admin/AdminModule.php:2378
 msgid "Agrees with the origin: may cache at the edge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2344
+#: src/Admin/AdminModule.php:2378
 msgid "Agrees with the origin: bypasses the edge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2351
+#: src/Admin/AdminModule.php:2385
 msgid "Open this page with every optimization off"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2361
+#: src/Admin/AdminModule.php:2395
 msgid "Clean up revisions, drafts, spam, expired transients, and table overhead now or on a schedule."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2365
+#: src/Admin/AdminModule.php:2399
 msgid "Scheduled database optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2365
+#: src/Admin/AdminModule.php:2399
 msgid "Save cleanup tasks and run a bounded batch daily, weekly, or monthly."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2366
+#: src/Admin/AdminModule.php:2400
 msgid "Schedule database cleanup"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2366
+#: src/Admin/AdminModule.php:2400
 msgid "Run the selected database tasks automatically."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2370
+#: src/Admin/AdminModule.php:2404
 msgid "Cleanup schedule"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2371
+#: src/Admin/AdminModule.php:2405
 msgid "The schedule starts one hour after settings are saved."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2374
+#: src/Admin/AdminModule.php:2408
 msgid "Daily"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2375
+#: src/Admin/AdminModule.php:2409
 msgid "Weekly"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2376
+#: src/Admin/AdminModule.php:2410
 msgid "Monthly"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2379
+#: src/Admin/AdminModule.php:2413
 msgid "Scheduled revisions to retain"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2379
+#: src/Admin/AdminModule.php:2413
 msgid "How many recent revisions to keep per post when cleanup runs."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2379
+#: src/Admin/AdminModule.php:2413
 msgid "revisions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2387
+#: src/Admin/AdminModule.php:2421
 msgid "Queue upgrade in progress"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2387
+#: src/Admin/AdminModule.php:2421
 msgid "New jobs wait until the queue schema and existing jobs are ready. Reload this screen to continue the bounded migration. Active workers keep their leases. If this persists, check database permissions and that the jobs table uses InnoDB."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2397
+#: src/Admin/AdminModule.php:2431
 #: src/Diagnostics/HealthReport.php:109
 #: src/Diagnostics/HealthReport.php:115
 msgid "Background queue"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2398
+#: src/Admin/AdminModule.php:2432
 msgid "Pause optional warming and generation. Cache invalidation keeps running."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2400
+#: src/Admin/AdminModule.php:2434
 msgid "Resume queue"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2400
+#: src/Admin/AdminModule.php:2434
 msgid "Pause optional work"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2404
+#: src/Admin/AdminModule.php:2438
 msgid "Pending"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2405
-#: src/Admin/AdminModule.php:2407
+#: src/Admin/AdminModule.php:2439
+#: src/Admin/AdminModule.php:2441
 msgid "Running"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2407
-#: src/Admin/AdminModule.php:2704
-#: src/Admin/AdminModule.php:2996
+#: src/Admin/AdminModule.php:2441
+#: src/Admin/AdminModule.php:2738
+#: src/Admin/AdminModule.php:3030
 msgid "State"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2407
+#: src/Admin/AdminModule.php:2441
 msgid "Paused"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2411
+#: src/Admin/AdminModule.php:2445
 msgid "No recent jobs."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2414
+#: src/Admin/AdminModule.php:2448
 msgid "Job"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2414
-#: src/Admin/AdminModule.php:2952
-#: src/Admin/AdminModule.php:3267
-#: src/Admin/AdminModule.php:3599
+#: src/Admin/AdminModule.php:2448
+#: src/Admin/AdminModule.php:2986
+#: src/Admin/AdminModule.php:3301
+#: src/Admin/AdminModule.php:3633
 msgid "Status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2414
+#: src/Admin/AdminModule.php:2448
 msgid "Attempts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2414
+#: src/Admin/AdminModule.php:2448
 msgid "Updated"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2414
-#: src/Admin/AdminModule.php:3599
+#: src/Admin/AdminModule.php:2448
+#: src/Admin/AdminModule.php:3633
 msgid "Action"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2419
+#: src/Admin/AdminModule.php:2453
 msgid "Cancellation requested"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2424
+#: src/Admin/AdminModule.php:2458
 msgid "Retry"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2426
+#: src/Admin/AdminModule.php:2460
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2445
+#: src/Admin/AdminModule.php:2479
 msgid "MCP and REST access"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2445
+#: src/Admin/AdminModule.php:2479
 msgid "Let an external AI assistant read cache, queue, and health evidence and, if you allow it, purge or preload URLs and propose settings for you to approve."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2447
+#: src/Admin/AdminModule.php:2481
 msgid "Requires WordPress 6.9 or later, which provides the Abilities API. Caching and every other feature work without it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2454
+#: src/Admin/AdminModule.php:2488
 msgid "Agent access"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2455
+#: src/Admin/AdminModule.php:2489
 msgid "Off hides GT Performance abilities and denies every call, even from a client that cached them earlier."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2459
+#: src/Admin/AdminModule.php:2493
 msgid "Read-only"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2460
+#: src/Admin/AdminModule.php:2494
 msgid "Read and operate"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2462
+#: src/Admin/AdminModule.php:2496
 msgid "Operate allows purging and preloading up to 20 URLs at a time, regenerating CSS, retrying failed jobs, and proposing settings. Proposals change nothing until you apply them on this tab. Every call requires an administrator account."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2467
+#: src/Admin/AdminModule.php:2501
 msgid "REST API"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2467
+#: src/Admin/AdminModule.php:2501
 msgid "Works with no extra plugin: scripts, automations, and assistants that call HTTP APIs run abilities at …/abilities/gt-performance/<name>/run."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2468
+#: src/Admin/AdminModule.php:2502
 msgid "MCP"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2471
+#: src/Admin/AdminModule.php:2505
 msgid "Optional. MCP clients such as Claude, Codex, and Cursor need the official WordPress MCP Adapter plugin; it is not active."
 msgstr ""
 
 #. translators: 1: adapter version, 2: name of the plugin that bundles it.
-#: src/Admin/AdminModule.php:2473
+#: src/Admin/AdminModule.php:2507
 #, php-format
 msgid "MCP Adapter %1$s active, loaded by %2$s, which bundles it"
 msgstr ""
 
 #. translators: %s: adapter version.
-#: src/Admin/AdminModule.php:2475
+#: src/Admin/AdminModule.php:2509
 #, php-format
 msgid "MCP Adapter %s active"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2481
+#: src/Admin/AdminModule.php:2515
 msgid "Abilities"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2482
+#: src/Admin/AdminModule.php:2516
 msgid "Last read"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2482
+#: src/Admin/AdminModule.php:2516
 msgid "None yet"
 msgstr ""
 
 #. translators: 1: ability name, 2: user ID, 3: time since the call.
-#: src/Admin/AdminModule.php:2482
+#: src/Admin/AdminModule.php:2516
 #, php-format
 msgid "%1$s by user %2$d, %3$s ago"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2485
+#: src/Admin/AdminModule.php:2519
 msgid "Connect over HTTPS with a WordPress Application Password for a dedicated administrator account, and revoke it from that user's profile to disconnect. An Application Password carries the account's full WordPress privileges, and the adapter's shared server may list other plugins' abilities too; GT Performance controls only its own. On the server itself, the adapter's WP-CLI transport runs as the user you select."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2495
+#: src/Admin/AdminModule.php:2529
 msgid "AI adviser"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2495
+#: src/Admin/AdminModule.php:2529
 msgid "Ask an AI model, configured in WordPress, to explain diagnostics and suggest settings. Off by default; nothing is sent until you press Send."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2497
+#: src/Admin/AdminModule.php:2531
 msgid "Requires WordPress 7.0 or later, which includes the AI Client. Diagnostics work without it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2502
+#: src/Admin/AdminModule.php:2536
 msgid "Enable the AI adviser"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2502
+#: src/Admin/AdminModule.php:2536
 msgid "Administrators can send a redacted diagnostic report to your AI provider from this tab. Each request shows exactly what will be sent first."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2502
+#: src/Admin/AdminModule.php:2536
 msgid "Uses the provider and credentials configured in WordPress. GT Performance stores no AI keys. At most 20 requests per site per day."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2503
+#: src/Admin/AdminModule.php:2537
 msgid "Automatic (first configured provider)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2507
+#: src/Admin/AdminModule.php:2541
 msgid "Provider"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2507
+#: src/Admin/AdminModule.php:2541
 msgid "No AI provider is configured in WordPress yet. Add one through a provider plugin, then return here."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2507
+#: src/Admin/AdminModule.php:2541
 msgid "Which configured WordPress AI provider receives adviser requests."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2522
+#: src/Admin/AdminModule.php:2556
 msgid "Ask the adviser"
 msgstr ""
 
 #. translators: 1: requests used today, 2: daily limit.
-#: src/Admin/AdminModule.php:2526
+#: src/Admin/AdminModule.php:2560
 #, php-format
 msgid "Findings come from a model and may be wrong; each cites the report items it relies on. %1$d of %2$d requests used today."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2536
+#: src/Admin/AdminModule.php:2570
 msgid "Ask about"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2542
+#: src/Admin/AdminModule.php:2576
 msgid "Page URL, for explaining a page"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2543
+#: src/Admin/AdminModule.php:2577
 msgid "Post ID (purge)"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2543
+#: src/Admin/AdminModule.php:2577
 msgid "Post ID, for explaining a purge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2544
+#: src/Admin/AdminModule.php:2578
 msgid "Prepare request"
 msgstr ""
 
 #. translators: 1: byte count, 2: provider list.
-#: src/Admin/AdminModule.php:2551
+#: src/Admin/AdminModule.php:2585
 #, php-format
 msgid "Ready to send %1$s bytes to: %2$s"
 msgstr ""
 
 #. translators: 1: byte count, 2: provider list.
-#: src/Admin/AdminModule.php:2551
+#: src/Admin/AdminModule.php:2585
 msgid "no configured provider"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2554
+#: src/Admin/AdminModule.php:2588
 msgid "Exactly what will be sent"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2557
+#: src/Admin/AdminModule.php:2591
 msgid "Send"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2558
+#: src/Admin/AdminModule.php:2592
 msgid "Discard"
 msgstr ""
 
 #. translators: 1: time since, 2: provider, 3: model, 4: tokens.
-#: src/Admin/AdminModule.php:2576
+#: src/Admin/AdminModule.php:2610
 #, php-format
 msgid "%1$s ago · %2$s %3$s · %4$s tokens"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2583
+#: src/Admin/AdminModule.php:2617
 msgid "Not in the report:"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2608
+#: src/Admin/AdminModule.php:2642
 msgid "Create a proposal from these suggestions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2612
+#: src/Admin/AdminModule.php:2646
 msgid "Discarded from the answer:"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2667
+#: src/Admin/AdminModule.php:2701
 msgid "Assistant proposals and operations"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2668
+#: src/Admin/AdminModule.php:2702
 msgid "Settings an assistant proposed wait here for you. Applying re-checks that settings have not changed since the proposal; proposals expire after 15 minutes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2672
+#: src/Admin/AdminModule.php:2706
 msgid "No open proposals."
 msgstr ""
 
 #. translators: 1: proposal ID, 2: user ID, 3: time left.
-#: src/Admin/AdminModule.php:2679
+#: src/Admin/AdminModule.php:2713
 #, php-format
 msgid "Proposal #%1$d from user %2$d, expires in %3$s"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2684
+#: src/Admin/AdminModule.php:2718
 msgid "After applying, sync Cloudflare to apply the cache changes at the edge."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2688
+#: src/Admin/AdminModule.php:2722
 msgid "Apply"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2689
+#: src/Admin/AdminModule.php:2723
 msgid "Reject"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2704
+#: src/Admin/AdminModule.php:2738
 msgid "Operation"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2704
+#: src/Admin/AdminModule.php:2738
 msgid "Target"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2704
+#: src/Admin/AdminModule.php:2738
 msgid "Requested"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2711
-#: src/Admin/AdminModule.php:2959
-#: src/Admin/AdminModule.php:3065
+#: src/Admin/AdminModule.php:2745
+#: src/Admin/AdminModule.php:2993
+#: src/Admin/AdminModule.php:3099
 msgid "ago"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2743
+#: src/Admin/AdminModule.php:2777
 msgid "Skip conversion for these image sizes"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2744
+#: src/Admin/AdminModule.php:2778
 msgid "Applies to new and queued conversions. WordPress still creates its usual images. Sizes that share a file need only one conversion."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2764
+#: src/Admin/AdminModule.php:2798
 msgid "Choose after collecting samples"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2778
+#: src/Admin/AdminModule.php:2812
 msgid "Template-aware loading"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2778
+#: src/Admin/AdminModule.php:2812
 msgid "Sample 5% of eligible public page views on this site. Compare loading hints by template and screen size. Reports store timings and element types for up to 28 days."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2782
+#: src/Admin/AdminModule.php:2816
 msgid "Loading experiment"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2783
+#: src/Admin/AdminModule.php:2817
 msgid "Observe first. A candidate appears after at least 30 samples when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2787
+#: src/Admin/AdminModule.php:2821
 msgid "Observe"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2788
+#: src/Admin/AdminModule.php:2822
 msgid "Run a controlled trial"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2789
+#: src/Admin/AdminModule.php:2823
 msgid "Use the tested preload"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2790
+#: src/Admin/AdminModule.php:2824
 msgid "Omit the tested font preload"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2793
+#: src/Admin/AdminModule.php:2827
 msgid "Template and viewport"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2793
+#: src/Admin/AdminModule.php:2827
 msgid "Image slots start at 0. Only the selected template and viewport receive the trial. Existing image preload and explicit hero rules take precedence."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2794
+#: src/Admin/AdminModule.php:2828
 msgid "Font to test for text LCP"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2794
+#: src/Admin/AdminModule.php:2828
 msgid "Choose the WOFF2 file used above the fold, using its same-origin path. A font trial compares this preload with loading the font normally."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2799
+#: src/Admin/AdminModule.php:2833
 msgid "Field measurements"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2800
+#: src/Admin/AdminModule.php:2834
 msgid "75th percentile of the latest 120 sampled visits per cohort. A dash means the metric was unavailable. Settings changes start a fresh measurement period."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2802
+#: src/Admin/AdminModule.php:2836
 msgid "Template / viewport"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2802
+#: src/Admin/AdminModule.php:2836
 msgid "Cohort"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2802
+#: src/Admin/AdminModule.php:2836
 msgid "Visits"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2802
+#: src/Admin/AdminModule.php:2836
 msgid "LCP element"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2814
+#: src/Admin/AdminModule.php:2848
 msgid "Collect at least 30 observations per arm with layout shift data before comparing."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2816
+#: src/Admin/AdminModule.php:2850
 msgid "This trial does not show a clear preload benefit. Keep the original policy or continue measuring."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2818
+#: src/Admin/AdminModule.php:2852
 msgid "The preload improved p75 LCP by at least 100 ms with no increase in p75 layout shift. Consider applying it to this group."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2820
+#: src/Admin/AdminModule.php:2854
 msgid "Loading the font normally improved p75 LCP by at least 100 ms with no increase in p75 layout shift. Consider omitting this font preload for the selected group."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2828
+#: src/Admin/AdminModule.php:2862
 msgid "Repeat-visit compression"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2828
+#: src/Admin/AdminModule.php:2862
 msgid "Deliver one published, self-contained classic JavaScript bundle with a Zstandard dictionary when a returning browser holds its previous release."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2829
+#: src/Admin/AdminModule.php:2863
 msgid "Enable dictionary delivery"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2829
+#: src/Admin/AdminModule.php:2863
 msgid "Publish a bundle with WP-CLI first. Requires same-origin assets, HTTPS or localhost, and pretty permalinks. Other browsers receive the complete script."
 msgstr ""
 
 #. translators: 1: registered script handle, 2: original bytes, 3: gzip bytes, 4: dictionary bytes.
-#: src/Admin/AdminModule.php:2832
+#: src/Admin/AdminModule.php:2866
 #, php-format
 msgid "%1$s: %2$d source bytes, %3$d gzip bytes, %4$d dictionary bytes. Zero dictionary bytes means no smaller patch has been published."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2846
+#: src/Admin/AdminModule.php:2880
 msgid "Autoloaded options"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2847
+#: src/Admin/AdminModule.php:2881
 msgid "Rank the 20 largest option values WordPress loads together. The report stores option names and byte counts."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2849
+#: src/Admin/AdminModule.php:2883
 msgid "Scan autoloaded options"
 msgstr ""
 
 #. translators: 1: scan time, 2: option count, 3: byte count.
-#: src/Admin/AdminModule.php:2856
+#: src/Admin/AdminModule.php:2890
 #, php-format
 msgid "Scanned %1$s. %2$s options total %3$s bytes."
 msgstr ""
 
 #. translators: %s: signed change in bytes.
-#: src/Admin/AdminModule.php:2863
+#: src/Admin/AdminModule.php:2897
 #, php-format
 msgid "Change since previous scan: %s bytes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2867
+#: src/Admin/AdminModule.php:2901
 msgid "Option"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2867
+#: src/Admin/AdminModule.php:2901
 msgid "Bytes"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2867
+#: src/Admin/AdminModule.php:2901
 msgid "Share of total"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2881
+#: src/Admin/AdminModule.php:2915
 msgid "Homepage"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2886
+#: src/Admin/AdminModule.php:2920
 msgid "Shop"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2893
+#: src/Admin/AdminModule.php:2927
 msgid "Outbound HTTP calls"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2894
+#: src/Admin/AdminModule.php:2928
 msgid "Open a page to time WordPress HTTP API calls during that signed-in request. Then refresh Tools. Administrators can see the latest capture for 24 hours."
 msgstr ""
 
 #. translators: 1: capture time, 2: request area.
-#: src/Admin/AdminModule.php:2907
+#: src/Admin/AdminModule.php:2941
 #, php-format
 msgid "Captured %1$s (%2$s)."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2911
+#: src/Admin/AdminModule.php:2945
 msgid "No completed HTTP calls recorded."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2915
+#: src/Admin/AdminModule.php:2949
 msgid "Host"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2915
+#: src/Admin/AdminModule.php:2949
 msgid "Calls"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2915
+#: src/Admin/AdminModule.php:2949
 msgid "Total ms"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2915
+#: src/Admin/AdminModule.php:2949
 msgid "Slowest ms"
 msgstr ""
 
 #. translators: %d: omitted calls.
-#: src/Admin/AdminModule.php:2925
+#: src/Admin/AdminModule.php:2959
 #, php-format
 msgid "Calls to additional hosts omitted: %d."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2939
+#: src/Admin/AdminModule.php:2973
 msgid "Fail"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2940
+#: src/Admin/AdminModule.php:2974
 msgid "Info"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2946
+#: src/Admin/AdminModule.php:2980
 msgid "Health"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2947
+#: src/Admin/AdminModule.php:2981
 msgid "Saved and local evidence only. This check requests no pages and contacts no edge provider."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2949
+#: src/Admin/AdminModule.php:2983
 msgid "Download support report"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2952
+#: src/Admin/AdminModule.php:2986
 msgid "Check"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2952
+#: src/Admin/AdminModule.php:2986
 msgid "Observed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2959
+#: src/Admin/AdminModule.php:2993
 msgid "Saved"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2978
+#: src/Admin/AdminModule.php:3012
 msgid "A successful response is not proof of a warm cache. Each URL reports whether the origin stored a fresh page or only the edge answered."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2980
+#: src/Admin/AdminModule.php:3014
 msgid "Start warm run"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2983
+#: src/Admin/AdminModule.php:3017
 msgid "No warm run yet. One starts automatically after a full purge when warming is on."
 msgstr ""
 
-#: src/Admin/AdminModule.php:2989
+#: src/Admin/AdminModule.php:3023
 msgid "Discovering"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2990
+#: src/Admin/AdminModule.php:3024
 msgid "Warming"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2991
+#: src/Admin/AdminModule.php:3025
 msgid "Complete"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2992
+#: src/Admin/AdminModule.php:3026
 msgid "Partial"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2993
+#: src/Admin/AdminModule.php:3027
 msgid "Capacity limited"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2994
+#: src/Admin/AdminModule.php:3028
 msgid "Superseded"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2997
+#: src/Admin/AdminModule.php:3031
 msgid "Origin ready"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2998
+#: src/Admin/AdminModule.php:3032
 msgid "Edge only"
 msgstr ""
 
-#: src/Admin/AdminModule.php:2999
+#: src/Admin/AdminModule.php:3033
 msgid "Waiting"
 msgstr ""
 
 #. translators: 1: requested-only count, 2: skipped count, 3: sitemaps read, 4: sitemaps failed, 5: time since the run changed.
-#: src/Admin/AdminModule.php:3008
+#: src/Admin/AdminModule.php:3042
 #, php-format
 msgid "%1$s answered without a stored page, %2$s skipped. %3$s sitemap(s) read, %4$s failed. Updated %5$s ago."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3017
+#: src/Admin/AdminModule.php:3051
 msgid "Warnings:"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3036
+#: src/Admin/AdminModule.php:3070
 msgid "Settings history"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3037
+#: src/Admin/AdminModule.php:3071
 msgid "The last 20 saves, kept up to 90 days. Credentials, Cloudflare and xCloud identity, Redis, and agent access are never stored, exported, or restored."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3039
+#: src/Admin/AdminModule.php:3073
 msgid "Export settings"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3043
+#: src/Admin/AdminModule.php:3077
 msgid "Import preview"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3051
+#: src/Admin/AdminModule.php:3085
 msgid "Apply imported settings"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3057
+#: src/Admin/AdminModule.php:3091
 msgid "No earlier settings recorded yet. The next save starts the history."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3060
+#: src/Admin/AdminModule.php:3094
 msgid "Replaced"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3060
+#: src/Admin/AdminModule.php:3094
 msgid "By"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3060
+#: src/Admin/AdminModule.php:3094
 msgid "Differences from now"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3069
+#: src/Admin/AdminModule.php:3103
 msgid "Same as current"
 msgstr ""
 
 #. translators: %d: number of changed settings.
-#: src/Admin/AdminModule.php:3075
+#: src/Admin/AdminModule.php:3109
 #, php-format
 msgid "%d setting"
 msgid_plural "%d settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminModule.php:3085
+#: src/Admin/AdminModule.php:3119
 msgid "Restore these values"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3099
+#: src/Admin/AdminModule.php:3133
 msgid "Import an exported settings file"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3101
+#: src/Admin/AdminModule.php:3135
 msgid "Preview import"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3112
+#: src/Admin/AdminModule.php:3146
 msgid "No differences from the current settings."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3256
+#: src/Admin/AdminModule.php:3290
 msgid "Verified purge receipts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3257
+#: src/Admin/AdminModule.php:3291
 msgid "What a purge actually removed, and what the public response looked like afterwards."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3261
+#: src/Admin/AdminModule.php:3295
 msgid "No purge has been verified yet. Use \"Purge and verify this URL\" in the admin bar."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3268
+#: src/Admin/AdminModule.php:3302
 msgid "Edge"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3269
+#: src/Admin/AdminModule.php:3303
 msgid "When"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3302
+#: src/Admin/AdminModule.php:3336
 msgid "Operations"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3303
+#: src/Admin/AdminModule.php:3337
 msgid "Install drop-ins, clear caches, and reconcile Cloudflare without leaving this screen."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3307
+#: src/Admin/AdminModule.php:3341
 msgid "Purge GT cache"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3307
+#: src/Admin/AdminModule.php:3341
 msgid "Remove every page GT Performance has stored, and purge Cloudflare or xCloud when connected."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3308
+#: src/Admin/AdminModule.php:3342
 msgid "Cloudflare rule"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3308
+#: src/Admin/AdminModule.php:3342
 msgid "Discover the zone when needed and reconcile the managed Cloudflare Free cache rule."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3309
+#: src/Admin/AdminModule.php:3343
 msgid "Page cache drop-in"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3309
+#: src/Admin/AdminModule.php:3343
 msgid "Install or refresh GT Performance advanced-cache.php and safely manage WP_CACHE."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3309
+#: src/Admin/AdminModule.php:3343
 msgid "Install page-cache drop-in"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3310
+#: src/Admin/AdminModule.php:3344
 msgid "Test the saved Redis credentials, then install the owned object-cache.php when no other drop-in conflicts."
 msgstr ""
 
 #. translators: %s: what was found, such as "4 classes, 1 ID, 5 CSS rules".
-#: src/Admin/AdminModule.php:3379
+#: src/Admin/AdminModule.php:3413
 #, php-format
 msgid "Done. Found %s to keep."
 msgstr ""
 
 #. translators: %s: number of CSS classes.
-#: src/Admin/AdminModule.php:3390
+#: src/Admin/AdminModule.php:3424
 #, php-format
 msgid "%s class"
 msgid_plural "%s classes"
@@ -3744,7 +3806,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of element IDs.
-#: src/Admin/AdminModule.php:3392
+#: src/Admin/AdminModule.php:3426
 #, php-format
 msgid "%s ID"
 msgid_plural "%s IDs"
@@ -3752,177 +3814,177 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of CSS rules.
-#: src/Admin/AdminModule.php:3394
+#: src/Admin/AdminModule.php:3428
 #, php-format
 msgid "%s CSS rule"
 msgid_plural "%s CSS rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminModule.php:3421
+#: src/Admin/AdminModule.php:3455
 msgid "Fetch important CSS classes"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3421
+#: src/Admin/AdminModule.php:3455
 msgid "Some parts of a page are added by JavaScript after it loads, like a table of contents, an ad, or a slider. Unused CSS cannot see them, so it could remove the styles they need. This check finds those parts on your pages so their styles are always kept."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3429
+#: src/Admin/AdminModule.php:3463
 msgid "Fetch classes now"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3430
+#: src/Admin/AdminModule.php:3464
 msgid "This runs by itself after you change unused CSS settings. It opens two recent pages from each public post type (up to eight types), on desktop and mobile, and usually takes one to three minutes. Keep this page open until it finishes. Parts that only appear after a click, like an open menu, still need a safelist entry."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3439
+#: src/Admin/AdminModule.php:3473
 msgid "No pages checked yet."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3445
+#: src/Admin/AdminModule.php:3479
 msgid "Post type"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3446
+#: src/Admin/AdminModule.php:3480
 msgid "Pages checked"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3448
+#: src/Admin/AdminModule.php:3482
 msgid "Checked"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3458
+#: src/Admin/AdminModule.php:3492
 msgid "Nothing to keep"
 msgstr ""
 
 #. translators: %s: time since the check, such as "5 mins".
-#: src/Admin/AdminModule.php:3481
-#: src/Admin/AdminModule.php:3609
+#: src/Admin/AdminModule.php:3515
+#: src/Admin/AdminModule.php:3643
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3492
+#: src/Admin/AdminModule.php:3526
 msgid "What unused CSS generation has built, what is queued or failed, and how much CSS it removed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3496
+#: src/Admin/AdminModule.php:3530
 msgid "Change unused CSS settings on Optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3501
+#: src/Admin/AdminModule.php:3535
 msgid "Unused CSS status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3501
+#: src/Admin/AdminModule.php:3535
 msgid "Save settings before running a build. Background jobs use WordPress cron and the saved rollout and exclusions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3506
+#: src/Admin/AdminModule.php:3540
 msgid "Refresh status"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3513
+#: src/Admin/AdminModule.php:3547
 msgid "Public page URL"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3516
+#: src/Admin/AdminModule.php:3550
 msgid "Force regenerate URL"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3523
+#: src/Admin/AdminModule.php:3557
 msgid "Force regenerate all CSS"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3524
+#: src/Admin/AdminModule.php:3558
 msgid "Invalidates every CSS result and clears page caches. Rebuilds known eligible URLs in batches, starting with the homepage. Existing files stay available for cached pages."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3542
-#: src/Admin/AdminModule.php:3689
-#: src/Admin/AdminModule.php:4490
+#: src/Admin/AdminModule.php:3576
+#: src/Admin/AdminModule.php:3723
+#: src/Admin/AdminModule.php:4524
 msgid "Generated file"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3543
-#: src/Admin/AdminModule.php:3693
+#: src/Admin/AdminModule.php:3577
+#: src/Admin/AdminModule.php:3727
 msgid "Inline all used CSS"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3544
-#: src/Admin/AdminModule.php:3697
+#: src/Admin/AdminModule.php:3578
+#: src/Admin/AdminModule.php:3731
 msgid "Critical inline + remaining file"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3551
+#: src/Admin/AdminModule.php:3585
 msgid "Generation"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3551
+#: src/Admin/AdminModule.php:3585
 msgid "Needs cache setup"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3551
+#: src/Admin/AdminModule.php:3585
 msgid "Paused / disabled"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3555
+#: src/Admin/AdminModule.php:3589
 #: src/Optimization/Css/ReportExplainer.php:42
 msgid "Out of date"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3556
+#: src/Admin/AdminModule.php:3590
 #: src/Optimization/Css/ReportExplainer.php:46
 msgid "Queued"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3557
+#: src/Admin/AdminModule.php:3591
 #: src/Optimization/Css/ReportExplainer.php:50
 msgid "Building"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3559
+#: src/Admin/AdminModule.php:3593
 #: src/Optimization/Css/ReportExplainer.php:54
 msgid "Skipped"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3560
+#: src/Admin/AdminModule.php:3594
 msgid "Pages tracked"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3568
+#: src/Admin/AdminModule.php:3602
 msgid "Generation needs the GT Performance page-cache drop-in and WP_CACHE. Install or repair the drop-in from the dashboard."
 msgstr ""
 
 #. translators: 1: number of pages, 2: original CSS size, 3: generated CSS size, 4: reduction percentage.
-#: src/Admin/AdminModule.php:3571
+#: src/Admin/AdminModule.php:3605
 #, php-format
 msgid "Across %1$s ready pages: %2$s of CSS reduced to %3$s (%4$s%% less). These are sizes before compression, summed per page, not measured visitor bandwidth."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3573
+#: src/Admin/AdminModule.php:3607
 msgid "No page has current reduced CSS yet. Pages are built in the background after their first visit, or when you queue them below."
 msgstr ""
 
 #. translators: 1: delivery mode, 2: rollout percentage.
-#: src/Admin/AdminModule.php:3575
+#: src/Admin/AdminModule.php:3609
 #, php-format
 msgid "Delivery: %1$s. Rollout: %2$s%% of pages."
 msgstr ""
 
 #. translators: %s: UTC cron timestamp.
-#: src/Admin/AdminModule.php:3576
+#: src/Admin/AdminModule.php:3610
 #, php-format
 msgid "Next background queue run: %s UTC."
 msgstr ""
 
 #. translators: %s: UTC cron timestamp.
-#: src/Admin/AdminModule.php:3576
+#: src/Admin/AdminModule.php:3610
 msgid "The background queue is not scheduled. Reload after WordPress initializes it."
 msgstr ""
 
 #. translators: %s: number of pages.
-#: src/Admin/AdminModule.php:3580
+#: src/Admin/AdminModule.php:3614
 #, php-format
 msgid "%s page is out of date"
 msgid_plural "%s pages are out of date"
@@ -3930,318 +3992,318 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of pages.
-#: src/Admin/AdminModule.php:3581
+#: src/Admin/AdminModule.php:3615
 msgid "A settings save, plugin update, or CSS change happened after they were built. Visitors get the original CSS on those pages until the next visit queues a rebuild. Force regenerate all rebuilds known pages now."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3586
+#: src/Admin/AdminModule.php:3620
 msgid "Hybrid inline limit"
 msgstr ""
 
 #. translators: %s: number of results.
-#: src/Admin/AdminModule.php:3591
+#: src/Admin/AdminModule.php:3625
 #, php-format
 msgid "%s older result built for a different delivery mode is not counted."
 msgid_plural "%s older results built for a different delivery mode are not counted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminModule.php:3594
+#: src/Admin/AdminModule.php:3628
 msgid "No CSS results yet. Queue a public URL below. Generation needs an active page-cache drop-in and an eligible public HTML response."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3597
+#: src/Admin/AdminModule.php:3631
 msgid "The 50 most recent results, newest first."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3599
+#: src/Admin/AdminModule.php:3633
 msgid "Page"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3599
+#: src/Admin/AdminModule.php:3633
 msgid "What visitors get"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3599
+#: src/Admin/AdminModule.php:3633
 msgid "Last activity"
 msgstr ""
 
 #. translators: %s: build time in milliseconds.
-#: src/Admin/AdminModule.php:3609
+#: src/Admin/AdminModule.php:3643
 #, php-format
 msgid "built in %s ms"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3615
+#: src/Admin/AdminModule.php:3649
 msgid "Regenerate"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3629
+#: src/Admin/AdminModule.php:3663
 msgid "Maximum impact"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3630
+#: src/Admin/AdminModule.php:3664
 msgid "1h · 24h · 5m"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3637
+#: src/Admin/AdminModule.php:3671
 msgid "Balanced"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3638
+#: src/Admin/AdminModule.php:3672
 msgid "30m · 12h · 5m"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3645
+#: src/Admin/AdminModule.php:3679
 msgid "Frequently updated"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3646
+#: src/Admin/AdminModule.php:3680
 msgid "5m · 1h · 5m"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3656
+#: src/Admin/AdminModule.php:3690
 msgid "One-click presets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3657
+#: src/Admin/AdminModule.php:3691
 msgid "Times show fresh cache, shared retention, and browser max-age. Apply a preset, review the fields, then save changes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3659
+#: src/Admin/AdminModule.php:3693
 msgid "Cache lifetime presets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3690
+#: src/Admin/AdminModule.php:3724
 msgid "Smallest pages. Browsers can reuse the CSS file between visits."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3694
+#: src/Admin/AdminModule.php:3728
 msgid "Saves a request, but puts the CSS in every page, so pages are bigger."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3698
+#: src/Admin/AdminModule.php:3732
 msgid "Puts the CSS needed for the top of the page in the page itself, and the rest in a file."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3705
+#: src/Admin/AdminModule.php:3739
 msgid "Choose how the reduced, page-specific CSS is added to the response."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3729
+#: src/Admin/AdminModule.php:3763
 msgid "WordPress presets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3730
+#: src/Admin/AdminModule.php:3764
 msgid "The site baseline matches the active request-removal settings on gauravtiwari.org. It keeps the main feed live and indexable while disabling secondary feeds, and it does not change comments, global styles, Heartbeat, revisions, or REST access."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3732
+#: src/Admin/AdminModule.php:3766
 msgid "WordPress optimization presets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3733
+#: src/Admin/AdminModule.php:3767
 msgid "Apply site baseline"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3734
+#: src/Admin/AdminModule.php:3768
 msgid "Clear quick toggles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3749
+#: src/Admin/AdminModule.php:3783
 msgid "Scheduled tasks"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3750
+#: src/Admin/AdminModule.php:3784
 msgid "Choose what automatic maintenance may remove. Clearing all transients is available only as a manual action."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3780
+#: src/Admin/AdminModule.php:3814
 msgid "Manual database optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3781
+#: src/Admin/AdminModule.php:3815
 msgid "Scan results are current. Select only the cleanup tasks you want to run now."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3783
+#: src/Admin/AdminModule.php:3817
 msgid "Manual control"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3789
+#: src/Admin/AdminModule.php:3823
 msgid "Manual database optimization tasks"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3802
+#: src/Admin/AdminModule.php:3836
 msgid "These changes are permanent. Back up the database before deleting content or clearing all transients."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3803
+#: src/Admin/AdminModule.php:3837
 msgid "Run selected optimization"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3823
+#: src/Admin/AdminModule.php:3857
 msgid "Waiting for the background queue"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3824
+#: src/Admin/AdminModule.php:3858
 msgid "Running in the background"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3825
+#: src/Admin/AdminModule.php:3859
 msgid "Latest run finished"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3826
+#: src/Admin/AdminModule.php:3860
 msgid "Latest run was stopped"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3827
+#: src/Admin/AdminModule.php:3861
 msgid "Latest run failed"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3829
+#: src/Admin/AdminModule.php:3863
 msgid "Latest run stopped making progress"
 msgstr ""
 
 #. translators: 1: manual or scheduled, 2: time since.
-#: src/Admin/AdminModule.php:3838
+#: src/Admin/AdminModule.php:3872
 #, php-format
 msgid "%1$s run, updated %2$s ago."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3839
+#: src/Admin/AdminModule.php:3873
 msgid "Scheduled"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3839
+#: src/Admin/AdminModule.php:3873
 msgid "Manual"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3844
+#: src/Admin/AdminModule.php:3878
 msgid "It keeps going if you leave this page."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3847
+#: src/Admin/AdminModule.php:3881
 msgid "Nothing advanced it for 30 minutes, so a new run can start. Check the background queue on Tools."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3858
+#: src/Admin/AdminModule.php:3892
 msgid "working"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3858
+#: src/Admin/AdminModule.php:3892
 msgid "waiting"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3859
+#: src/Admin/AdminModule.php:3893
 msgid "done"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3861
+#: src/Admin/AdminModule.php:3895
 msgid "not run"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3871
+#: src/Admin/AdminModule.php:3905
 msgid "Stop after this batch"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3883
+#: src/Admin/AdminModule.php:3917
 msgid "Post revisions"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3884
+#: src/Admin/AdminModule.php:3918
 msgid "Delete saved revisions. Manual cleanup removes all selected revisions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3887
+#: src/Admin/AdminModule.php:3921
 msgid "Auto-drafts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3888
+#: src/Admin/AdminModule.php:3922
 msgid "Delete abandoned automatic drafts."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3891
+#: src/Admin/AdminModule.php:3925
 msgid "Spam comments"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3892
+#: src/Admin/AdminModule.php:3926
 msgid "Permanently delete comments marked as spam."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3895
+#: src/Admin/AdminModule.php:3929
 msgid "Trashed posts"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3896
+#: src/Admin/AdminModule.php:3930
 msgid "Permanently delete posts and pages in Trash."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3899
+#: src/Admin/AdminModule.php:3933
 msgid "Trashed comments"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3900
+#: src/Admin/AdminModule.php:3934
 msgid "Permanently delete comments in Trash."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3903
+#: src/Admin/AdminModule.php:3937
 msgid "Expired transients"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3904
+#: src/Admin/AdminModule.php:3938
 msgid "Remove expired temporary cache entries."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3907
+#: src/Admin/AdminModule.php:3941
 msgid "All transients"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3908
+#: src/Admin/AdminModule.php:3942
 msgid "Clear every transient row, including active temporary caches."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3911
+#: src/Admin/AdminModule.php:3945
 msgid "Database tables"
 msgstr ""
 
-#: src/Admin/AdminModule.php:3912
+#: src/Admin/AdminModule.php:3946
 msgid "Optimize WordPress tables that report reclaimable space."
 msgstr ""
 
-#: src/Admin/AdminModule.php:3926
+#: src/Admin/AdminModule.php:3960
 msgid "Save changes"
 msgstr ""
 
-#: src/Admin/AdminModule.php:4128
+#: src/Admin/AdminModule.php:4162
 msgid "Saved; leave blank to keep"
 msgstr ""
 
 #. translators: 1: setting label, 2: brief help text.
-#: src/Admin/AdminModule.php:4164
+#: src/Admin/AdminModule.php:4198
 #, php-format
 msgid "More information about %1$s: %2$s"
 msgstr ""
 
-#: src/Admin/AdminModule.php:4300
+#: src/Admin/AdminModule.php:4334
 msgid "Installed by GT Performance"
 msgstr ""
 
-#: src/Admin/AdminModule.php:4304
+#: src/Admin/AdminModule.php:4338
 msgid "Owned by another plugin"
 msgstr ""
 
-#: src/Admin/AdminModule.php:4322
+#: src/Admin/AdminModule.php:4356
 msgid "The object cache, where WordPress keeps transients on this site, was flushed as well."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4323
+#: src/Admin/AdminModule.php:4357
 msgid "Transients in the object cache expire on their own."
 msgstr ""
 
 #. translators: %s: number of transients removed from the database.
-#: src/Admin/AdminModule.php:4331
+#: src/Admin/AdminModule.php:4365
 #, php-format
 msgid "Cleared %s transient from the database."
 msgid_plural "Cleared %s transients from the database."
@@ -4249,7 +4311,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of expired transients removed from the database.
-#: src/Admin/AdminModule.php:4333
+#: src/Admin/AdminModule.php:4367
 #, php-format
 msgid "Cleared %s expired transient from the database."
 msgid_plural "Cleared %s expired transients from the database."
@@ -4257,456 +4319,456 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of database records removed.
-#: src/Admin/AdminModule.php:4347
+#: src/Admin/AdminModule.php:4381
 #, php-format
 msgid "Database cleanup removed %s record."
 msgid_plural "Database cleanup removed %s records."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AdminModule.php:4355
+#: src/Admin/AdminModule.php:4389
 msgid "Autoload report updated."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4356
+#: src/Admin/AdminModule.php:4390
 msgid "Another autoload scan is running."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4357
+#: src/Admin/AdminModule.php:4391
 msgid "The autoload report could not be saved."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4358
+#: src/Admin/AdminModule.php:4392
 msgid "The page-cache drop-in was installed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4359
+#: src/Admin/AdminModule.php:4393
 msgid "The Redis object-cache drop-in was installed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4360
+#: src/Admin/AdminModule.php:4394
 msgid "Redis accepted the saved credentials and passed the connection test."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4361
+#: src/Admin/AdminModule.php:4395
 msgid "GT Performance cache was purged."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4362
+#: src/Admin/AdminModule.php:4396
 msgid "Server rules added. Stored pages are now served by the web server where the rules allow it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4363
+#: src/Admin/AdminModule.php:4397
 msgid "Server rules removed. Every hit goes through the PHP drop-in again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4364
+#: src/Admin/AdminModule.php:4398
 msgid "The local page cache was cleared, but Cloudflare could not finish its purge. Review the latest Cloudflare purge below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4365
+#: src/Admin/AdminModule.php:4399
 msgid "Cloudflare connected, the managed cache rule was synchronized, and this site's pages were purged from Cloudflare so nothing cached under an earlier rule is served."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4366
+#: src/Admin/AdminModule.php:4400
 msgid "The managed cache rule was synchronized, but purging this site's pages from Cloudflare failed. Pages Cloudflare stored earlier may be served until they expire; purge them from the Cloudflare tab."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4367
+#: src/Admin/AdminModule.php:4401
 msgid "Your home page was fetched as a visitor; the host cache results are below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4368
+#: src/Admin/AdminModule.php:4402
 msgid "This server could not fetch its own home page. Host caches found in the environment are still listed below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4369
+#: src/Admin/AdminModule.php:4403
 msgid "GT Performance now stores pages: the drop-in is installed and WP_CACHE is on. Verify below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4370
+#: src/Admin/AdminModule.php:4404
 msgid "Optimize-only mode is on. Your host's cache stores pages; purge it once so it keeps optimized copies."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4371
+#: src/Admin/AdminModule.php:4405
 msgid "Setup verified: the home page was served as expected."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4372
+#: src/Admin/AdminModule.php:4406
 msgid "Verification did not pass. The result below says which layer did not answer."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4373
+#: src/Admin/AdminModule.php:4407
 msgid "Cloudflare disconnected. The managed cache rule is gone and this site's pages were purged from Cloudflare."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4374
+#: src/Admin/AdminModule.php:4408
 msgid "Cloudflare disconnected and the managed cache rule is gone, but the Cloudflare purge failed. Purge this site's pages in the Cloudflare dashboard, or pages it stored stay until they expire."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4375
+#: src/Admin/AdminModule.php:4409
 msgid "The live Cloudflare rule plan was checked without changing it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4376
+#: src/Admin/AdminModule.php:4410
 msgid "Every Cloudflare connection stage passed, including writing cache rules."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4377
+#: src/Admin/AdminModule.php:4411
 msgid "A zone-scoped Cloudflare API token was created and saved. The Global API Key is no longer needed here and can be cleared."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4378
+#: src/Admin/AdminModule.php:4412
 msgid "The Cloudflare connection check stopped at a failing stage. The results below name the exact cause."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4379
+#: src/Admin/AdminModule.php:4413
 msgid "The origin artifact was removed and the refreshed public response passed verification."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4380
+#: src/Admin/AdminModule.php:4414
 msgid "The purge completed, but one or more verification signals need review."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4381
+#: src/Admin/AdminModule.php:4415
 msgid "CSS regeneration queued. The report will update when the build finishes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4382
+#: src/Admin/AdminModule.php:4416
 msgid "CSS results invalidated and page caches purged. Known eligible URLs will rebuild in the background; other pages rebuild when visited."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4383
+#: src/Admin/AdminModule.php:4417
 msgid "CSS could not be queued. Check that page caching and unused CSS are enabled, rollout includes the URL, and no build is already active."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4384
+#: src/Admin/AdminModule.php:4418
 msgid "Enter a valid public URL from this WordPress site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4385
+#: src/Admin/AdminModule.php:4419
 msgid "Review exactly what will be sent below, then send or discard it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4386
+#: src/Admin/AdminModule.php:4420
 msgid "The adviser answered. Findings are suggestions, not facts; each lists the report items it relies on."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4387
+#: src/Admin/AdminModule.php:4421
 msgid "Nothing was sent."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4388
+#: src/Admin/AdminModule.php:4422
 msgid "A settings proposal was created. Review and apply it below within 15 minutes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4389
+#: src/Admin/AdminModule.php:4423
 msgid "The AI request failed. Details below."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4390
+#: src/Admin/AdminModule.php:4424
 msgid "Today's adviser limit is used up."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4391
+#: src/Admin/AdminModule.php:4425
 msgid "Proposal applied. The replaced values were saved to settings history."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4392
+#: src/Admin/AdminModule.php:4426
 msgid "Proposal applied locally. Sync Cloudflare to apply the cache changes at the edge."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4393
+#: src/Admin/AdminModule.php:4427
 msgid "Proposal rejected."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4394
+#: src/Admin/AdminModule.php:4428
 msgid "That proposal expired or settings changed since it was made, so nothing was applied."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4395
+#: src/Admin/AdminModule.php:4429
 msgid "Settings restored. The replaced values were saved to history."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4396
+#: src/Admin/AdminModule.php:4430
 msgid "Settings restored locally. Sync Cloudflare to apply the cache changes at the edge; the managed rule was not changed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4397
+#: src/Admin/AdminModule.php:4431
 msgid "Settings imported. The replaced values were saved to history."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4398
+#: src/Admin/AdminModule.php:4432
 msgid "Settings imported locally. Sync Cloudflare to apply the cache changes at the edge; the managed rule was not changed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4399
+#: src/Admin/AdminModule.php:4433
 #: src/Operations/ProposalService.php:102
 msgid "Those values already match the current settings."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4400
+#: src/Admin/AdminModule.php:4434
 msgid "Review the import below before applying it. The preview expires in 15 minutes."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4401
+#: src/Admin/AdminModule.php:4435
 msgid "The import preview expired. Upload the file again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4402
+#: src/Admin/AdminModule.php:4436
 msgid "Settings changed after that preview, so nothing was applied. Review the current values and try again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4403
+#: src/Admin/AdminModule.php:4437
 msgid "Database cleanup started in the background. Progress updates below; you can leave this page."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4404
+#: src/Admin/AdminModule.php:4438
 msgid "The cleanup will stop after the batch it is working on."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4405
+#: src/Admin/AdminModule.php:4439
 msgid "No database cleanup is running."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4406
+#: src/Admin/AdminModule.php:4440
 msgid "A database cleanup is already running."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4407
+#: src/Admin/AdminModule.php:4441
 #: src/Database/CleanupRun.php:55
 msgid "Select at least one cleanup task."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4408
+#: src/Admin/AdminModule.php:4442
 msgid "Warm run queued. Discovery and preloads run in bounded background jobs."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4409
+#: src/Admin/AdminModule.php:4443
 msgid "Warming stores pages, and in optimize-only mode your host's cache stores them instead. Nothing was queued."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4410
+#: src/Admin/AdminModule.php:4444
 msgid "The warm run could not be queued. Check that the queue upgrade has finished."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4411
+#: src/Admin/AdminModule.php:4445
 msgid "Optional queue work is paused. Cache invalidation continues."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4412
+#: src/Admin/AdminModule.php:4446
 msgid "The background queue is running again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4413
+#: src/Admin/AdminModule.php:4447
 msgid "The failed job was queued for another attempt."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4414
+#: src/Admin/AdminModule.php:4448
 msgid "The job was cancelled. A running job stops at its next safe boundary."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4415
+#: src/Admin/AdminModule.php:4449
 msgid "That job could not be changed. Refresh and try the current row."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4416
+#: src/Admin/AdminModule.php:4450
 msgid "Enter a Cloudflare API token, save the settings, then connect again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4417
+#: src/Admin/AdminModule.php:4451
 msgid "Enter the Cloudflare account email used with the Global API Key."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4418
+#: src/Admin/AdminModule.php:4452
 msgid "Enter a Cloudflare Global API Key, save the settings, then connect again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4419
+#: src/Admin/AdminModule.php:4453
 msgid "No active Cloudflare zone matched this domain. Check the domain or enter the Zone ID."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4420
+#: src/Admin/AdminModule.php:4454
 msgid "Cloudflare returned an unreadable response. Try again in a moment."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4421
+#: src/Admin/AdminModule.php:4455
 msgid "Cloudflare rejected the request. Editing cache rules needs an API token with Zone → Cache Rules → Edit (permission group \"Cache Settings Write\"), plus Zone Read and Cache Purge. Run the connection check for the failing stage."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4422
+#: src/Admin/AdminModule.php:4456
 msgid "WordPress could not reach the Cloudflare API at all, so this is a network or firewall problem rather than a credential problem."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4423
+#: src/Admin/AdminModule.php:4457
 msgid "Cloudflare did not return the cache ruleset needed to finish setup."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4424
+#: src/Admin/AdminModule.php:4458
 msgid "The Cloudflare Free Cache Rules budget is full. Remove an unused rule or reconnect the existing GT Performance rule."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4425
+#: src/Admin/AdminModule.php:4459
 msgid "Enter an xCloud API token with read:sites and write:sites scopes, save, then connect again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4426
+#: src/Admin/AdminModule.php:4460
 msgid "No exact xCloud site matched this domain or UUID."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4427
+#: src/Admin/AdminModule.php:4461
 msgid "xCloud did not expose the numeric site identifiers required by the Cloudflare Enterprise add-on. Refresh and try again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4428
+#: src/Admin/AdminModule.php:4462
 msgid "xCloud did not return cache-layer settings for this site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4429
+#: src/Admin/AdminModule.php:4463
 msgid "xCloud returned an unreadable response. Try again in a moment."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4430
+#: src/Admin/AdminModule.php:4464
 msgid "xCloud rejected the request. Check the token scopes and team permissions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4431
+#: src/Admin/AdminModule.php:4465
 msgid "Cloudflare Enterprise purge is not available through the xCloud Public API token. Install automatic cache purge from the site's Cloudflare Enterprise page in xCloud, or use the Purge control in the xCloud dashboard."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4432
+#: src/Admin/AdminModule.php:4466
 msgid "xCloud Cloudflare Enterprise serves this site, so direct Cloudflare is paused and no cache rule was synchronized. GT Performance purges through xCloud's automatic cache purge plugin instead."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4433
+#: src/Admin/AdminModule.php:4467
 msgid "xCloud Cloudflare Enterprise is the active owner. Disable it or the direct Cloudflare integration before synchronizing another cache rule."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4434
+#: src/Admin/AdminModule.php:4468
 msgid "xCloud site, host cache, and Cloudflare Enterprise status refreshed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4435
+#: src/Admin/AdminModule.php:4469
 msgid "xCloud connected, but Cloudflare Enterprise and direct Cloudflare are both enabled. Choose one edge-cache owner before synchronizing rules."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4436
+#: src/Admin/AdminModule.php:4470
 msgid "Enter a valid URL from this WordPress site."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4437
+#: src/Admin/AdminModule.php:4471
 msgid "The purge ran, but GT Performance could not fetch the public page for verification."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4438
+#: src/Admin/AdminModule.php:4472
 msgid ".htaccess could not be updated, so the server rules were not changed. Check its file permissions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4439
+#: src/Admin/AdminModule.php:4473
 msgid "Server rules were not added: LiteSpeed does not apply them reliably. Hits keep going through the PHP drop-in, with stored compressed copies."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4440
+#: src/Admin/AdminModule.php:4474
 msgid ".htaccess could not be read."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4441
+#: src/Admin/AdminModule.php:4475
 #: src/Cache/ServerRules.php:520
 msgid ".htaccess is a symbolic link, so GT Performance leaves it alone."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4442
+#: src/Admin/AdminModule.php:4476
 msgid "This file is shared by every site on the network. A network administrator has to install it."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4443
+#: src/Admin/AdminModule.php:4477
 msgid "Cloudflare and xCloud edge rules are not available on a multisite network yet. Each site's own page cache still works."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4444
+#: src/Admin/AdminModule.php:4478
 msgid "The network site map could not be written. Check the cache directory permissions."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4445
+#: src/Admin/AdminModule.php:4479
 msgid "Another plugin owns advanced-cache.php. Disable or migrate that cache before installing this drop-in."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4446
+#: src/Admin/AdminModule.php:4480
 msgid "The WordPress content directory is not writable, so the page-cache drop-in could not be installed."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4447
+#: src/Admin/AdminModule.php:4481
 msgid "GT Performance could not write the page-cache drop-in."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4448
+#: src/Admin/AdminModule.php:4482
 msgid "GT Performance could not publish the page-cache drop-in safely."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4450
+#: src/Admin/AdminModule.php:4484
 #: src/Cache/WpCacheConstant.php:42
 msgid "GT Performance could not read wp-config.php."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4451
+#: src/Admin/AdminModule.php:4485
 msgid "wp-config.php contains a custom WP_CACHE declaration. Enable WP_CACHE manually, then try again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4452
+#: src/Admin/AdminModule.php:4486
 #: src/Cache/WpCacheConstant.php:74
 msgid "GT Performance could not add WP_CACHE to wp-config.php."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4453
+#: src/Admin/AdminModule.php:4487
 msgid "wp-config.php is not writable. Add the WP_CACHE constant manually, then try again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4454
+#: src/Admin/AdminModule.php:4488
 msgid "GT Performance could not write the temporary wp-config.php update."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4455
+#: src/Admin/AdminModule.php:4489
 msgid "GT Performance could not publish the wp-config.php update safely."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4456
+#: src/Admin/AdminModule.php:4490
 msgid "The PHP Redis extension is not installed on this server."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4457
+#: src/Admin/AdminModule.php:4491
 msgid "Enable Redis object caching and save the settings before testing the connection."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4458
+#: src/Admin/AdminModule.php:4492
 msgid "Redis could not be reached with the saved host, TLS, or credentials."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4459
+#: src/Admin/AdminModule.php:4493
 #: src/Redis/ConnectionTester.php:30
 msgid "Redis accepted the connection but did not answer the health check."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4460
+#: src/Admin/AdminModule.php:4494
 msgid "Another plugin owns object-cache.php. Remove that conflict before installing the Redis drop-in."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4461
+#: src/Admin/AdminModule.php:4495
 msgid "GT Performance could not install the Redis object-cache drop-in."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4462
+#: src/Admin/AdminModule.php:4496
 msgid "That quick action is not available."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4483
+#: src/Admin/AdminModule.php:4517
 msgid "The requested GT Performance action could not be completed. Check the settings and try again."
 msgstr ""
 
-#: src/Admin/AdminModule.php:4491
+#: src/Admin/AdminModule.php:4525
 msgid "Fully inline"
 msgstr ""
 
-#: src/Admin/AdminModule.php:4492
+#: src/Admin/AdminModule.php:4526
 msgid "Critical inline + file"
 msgstr ""
 
@@ -5438,15 +5500,15 @@ msgstr ""
 msgid "Rebuild site map"
 msgstr ""
 
-#: src/Core/Plugin.php:216
+#: src/Core/Plugin.php:218
 msgid "Every minute (GT Performance)"
 msgstr ""
 
-#: src/Core/Plugin.php:220
+#: src/Core/Plugin.php:222
 msgid "Weekly (GT Performance)"
 msgstr ""
 
-#: src/Core/Plugin.php:224
+#: src/Core/Plugin.php:226
 msgid "Monthly (GT Performance)"
 msgstr ""
 

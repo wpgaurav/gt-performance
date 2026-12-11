@@ -31,7 +31,8 @@ final class MediaOptimizerTest extends TestCase {
 		self::assertStringContainsString( 'loading="eager"', $a );
 		self::assertStringContainsString( 'decoding="async"', $a );
 
-		self::assertStringContainsString( 'fetchpriority="auto"', $b );
+		// The default priority is written as no attribute at all.
+		self::assertStringNotContainsString( 'fetchpriority', $b );
 		self::assertStringContainsString( 'loading="eager"', $b );
 
 		self::assertStringContainsString( 'loading="lazy"', $c );
@@ -52,6 +53,29 @@ final class MediaOptimizerTest extends TestCase {
 		self::assertStringContainsString( 'src="/pixel.gif" loading="lazy" fetchpriority="low"', $out );
 		self::assertStringContainsString( 'src="/hero.jpg" loading="eager" fetchpriority="high"', $out );
 		self::assertStringNotContainsString( 'fetchpriority="auto"', $out );
+	}
+
+	/**
+	 * The defect on gauravtiwari.org: core marked the first content image high,
+	 * then this class added loading="lazy" because it had no loading attribute,
+	 * and gave the header logo a second fetchpriority="high".
+	 */
+	public function test_an_image_marked_high_is_never_made_lazy_and_keeps_the_only_high(): void {
+		$html = '<img src="/logo.png"><img src="/menu-thumb.jpg"><img src="/thumb-2.jpg"><img src="/post-hero.jpg" fetchpriority="high" width="1024" height="576">';
+
+		[ $logo, , , $hero ] = self::images( ( new MediaOptimizer() )->optimize( $html ) );
+
+		self::assertStringNotContainsString( 'loading="lazy"', $hero );
+		self::assertStringContainsString( 'fetchpriority="high"', $hero );
+		self::assertStringNotContainsString( 'fetchpriority', $logo );
+		self::assertStringContainsString( 'loading="eager"', $logo );
+	}
+
+	public function test_a_vector_logo_first_in_the_document_is_not_prioritised(): void {
+		[ $logo ] = self::images( ( new MediaOptimizer() )->optimize( '<img src="https://example.com/logo.svg?v=2"><img src="/b.jpg">' ) );
+
+		self::assertStringNotContainsString( 'fetchpriority', $logo );
+		self::assertStringContainsString( 'loading="eager"', $logo );
 	}
 
 	public function test_an_explicitly_eager_image_below_the_threshold_stays_eager(): void {

@@ -79,6 +79,7 @@
 			"blank_favicon",
 			"remove_global_styles",
 			"separate_block_styles",
+			"disable_admin_prefetch",
 		];
 		const siteBaseline = new Set([
 			"disable_emojis",

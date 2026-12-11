@@ -1426,6 +1426,22 @@ final class AdminModule implements Module {
 		);
 		$this->number( 'media', 'compression', __( 'Image quality', 'gt-performance' ), __( 'Higher values retain more detail and create larger files.', 'gt-performance' ), $settings, 30, 100, '%' );
 		$this->checkbox( 'media', 'youtube_previews', __( 'Lightweight YouTube previews', 'gt-performance' ), __( 'Replace eligible embeds with a click-to-load preview.', 'gt-performance' ), $settings );
+		if ( \GTPerformance\Database\CoreFeatureControls::browserProcessingAvailable() ) {
+			$this->select(
+				'media',
+				'browser_processing',
+				__( 'Browser image processing', 'gt-performance' ),
+				__( 'In Chrome and Edge, WordPress resizes uploads in the browser instead of on the server. Its files can be much larger than the server\'s.', 'gt-performance' ),
+				$settings,
+				array(
+					'default'     => __( 'WordPress default', 'gt-performance' ),
+					'static_only' => __( 'No animated thumbnails', 'gt-performance' ),
+					'disabled'    => __( 'Resize on the server', 'gt-performance' ),
+				),
+				__( 'Resize on the server gives the same files from every browser, and generated variants cover every upload. No animated thumbnails keeps browser resizing but stops animated GIF and WebP sub-sizes.', 'gt-performance' )
+			);
+		}
+		$this->checkbox( 'media', 'cap_bit_depth', __( 'Save PNGs at 8 bits per channel', 'gt-performance' ), __( 'Reduce 16-bit PNG uploads to 8 bits when WordPress makes their smaller sizes.', 'gt-performance' ), $settings );
 		$this->panelClose();
 
 		if ( \GTPerformance\Optimization\SpeculationPolicy::available() ) {
@@ -1520,6 +1536,24 @@ final class AdminModule implements Module {
 			__( 'Restricting it can break the block editor, the mobile app, and other plugins.', 'gt-performance' )
 		);
 		$this->checkbox( 'bloat', 'disable_comments', __( 'Disable comments', 'gt-performance' ), __( 'Close comments and pingbacks across all public post types.', 'gt-performance' ), $settings );
+		if ( \GTPerformance\Database\CoreFeatureControls::randomAvailable() ) {
+			$this->select(
+				'bloat',
+				'random_content',
+				__( 'Random content links', 'gt-performance' ),
+				__( 'WordPress 7.2 sends /random/ and /?random to a random published item, including store products and custom post types.', 'gt-performance' ),
+				$settings,
+				array(
+					'default'    => __( 'WordPress default', 'gt-performance' ),
+					'posts_only' => __( 'Blog posts only', 'gt-performance' ),
+					'disabled'   => __( 'Turn off', 'gt-performance' ),
+				),
+				__( 'Every random request skips the page cache. Turning it off makes /random/ a 404. Permalinks are rebuilt for you when this changes.', 'gt-performance' )
+			);
+		}
+		if ( \GTPerformance\Database\CoreFeatureControls::prefetchAvailable() ) {
+			$this->checkbox( 'bloat', 'disable_admin_prefetch', __( 'Stop prefetching editor files', 'gt-performance' ), __( 'WordPress 7.2 prefetches block editor scripts and styles from the Dashboard, the post lists and the login screen.', 'gt-performance' ), $settings, __( 'Useful on slow staging servers or metered connections. Opening the editor for the first time takes a little longer.', 'gt-performance' ) );
+		}
 		$this->panelClose();
 
 		$this->panelOpen( __( 'Diagnostics', 'gt-performance' ), __( 'Only turn these on while you are troubleshooting.', 'gt-performance' ) );
