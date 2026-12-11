@@ -14,152 +14,93 @@ Page caching, unused CSS removal, and Cloudflare Free edge caching that never ca
 
 ### What is GT Performance?
 
-GT Performance is a free WordPress performance plugin that speeds up every step between your server and your visitor's screen. It caches finished pages on your server, trims the CSS and JavaScript each page sends, and lets Cloudflare's free plan serve your HTML from its edge network. One plugin does all three, and every step knows about the others.
+GT Performance is a free WordPress performance plugin. It caches finished pages on your server, trims the CSS and JavaScript each page sends, and lets Cloudflare's free plan serve your HTML from its edge. One set of rules decides what is cached at your server and at Cloudflare, what stays out of both, and what is purged when content changes.
 
-Most sites get fast by combining a page cache plugin, an unused CSS service, a script optimizer, and a Cloudflare add-on. Each tool guesses at what the others are doing, and when a post changes, not all of them notice. In GT Performance one set of rules decides what is cached at your server and at Cloudflare, what is left out of both, and what gets purged when content changes.
+Safety comes first. WooCommerce, Easy Digital Downloads, and FluentCart carts, checkouts, accounts, and session cookies are never cached. Riskier optimizations stay off until you turn them on, and one `wp-config.php` constant switches everything off.
 
-It works in three layers:
-
-* **On your server**: An `advanced-cache.php` drop-in serves stored pages before WordPress loads. Redis object caching and background database cleanup reduce the work WordPress does when a page isn't cached.
-* **In the page**: Unused CSS is removed per page, JavaScript is deferred or delayed without breaking dependencies, Google Fonts are hosted locally, hero images can be preloaded, and YouTube embeds load the player only after a click.
-* **At the edge**: A single managed Cloudflare Cache Rule lets the Free plan cache your HTML, and edits are purged URL by URL. An optional origin-pull CDN serves the static file types you choose.
-
-Speed doesn't matter if the site breaks, so safety comes first. WooCommerce, Easy Digital Downloads, and FluentCart carts, checkouts, accounts, and session cookies are never cached at your server or at Cloudflare. Cached pages keep their security headers. Riskier optimizations are off until you turn them on, and one `wp-config.php` constant switches everything off if something looks wrong.
-
-It also shows its work. Explain this page tells you why any URL is or isn't cached. Each purge comes with a receipt showing whether it actually reached Cloudflare, the health report lists what needs attention, and settings history lets you roll back a change.
-
-GT Performance suits blogs, content sites, online stores, and anyone who manages sites from WP-CLI or deploy scripts. Everything runs on your own WordPress server. There's no account to create. Optional field measurements stay on your WordPress site. The plugin never contacts servers of its own.
+Everything runs on your own server. There's no account to create, and the plugin never contacts servers of its own.
 
 ### Feature highlights
 
-* **Page cache**: Pages are served from an `advanced-cache.php` drop-in before WordPress loads. Files are written atomically, so a visitor never gets a half-written page, and stale pages rebuild in the background.
+* **Page cache**: Served from an `advanced-cache.php` drop-in before WordPress loads. Atomic writes, background rebuilds, and gzip and Brotli copies stored once.
 * **Unused CSS removal**: Each page gets only the CSS it uses, built on your server. On one measured page, CSS dropped from 320 KB to 101 KB.
-* **Cloudflare edge caching on the Free plan**: One narrowly scoped Cache Rule and exact-URL purges. No Workers, no APO subscription.
-* **Safe for stores**: WooCommerce, Easy Digital Downloads, and FluentCart carts, checkouts, accounts, receipts, and session cookies are kept out of both the origin cache and Cloudflare.
-* **Purges that follow your content**: Updating a post also clears the listings, query loops, widgets, reusable blocks, and shop pages that showed it. Unrelated pages stay cached.
-* **Cache warming**: Reads your sitemaps in resumable background batches, warms recently changed pages first, and stops at your cache size budget.
-* **JavaScript defer and delay**: Defer follows WordPress's own script dependencies, so inline jQuery keeps working. Analytics plugin scripts are protected automatically.
-* **Explain this page**: Shows why any URL is or isn't cached, what your server holds, and whether Cloudflare agrees.
-* **Safe mode**: One constant in `wp-config.php` switches off every optimization and cache read without touching a setting.
-* **Multisite**: Each site on a network keeps its own settings, bypass rules, and page cache, on subfolder and subdomain networks alike.
-* **LiteSpeed's own cache**: On LiteSpeed and OpenLiteSpeed, the server keeps the pages GT Performance would cache and answers hits without starting PHP. Edits and purges clear the server's copies too.
-* **Compressed once**: Every stored page keeps a gzip copy, plus Brotli when PHP has the extension, so no visit compresses it again.
-* **Random post links under your control**: WordPress 7.2 sends `/random/` and `/?random` to a random published item, including store products and custom post types, and every one of those requests skips the page cache. Keep it, limit it to blog posts, or turn it off. Permalinks are rebuilt for you.
+* **Cloudflare Free edge caching**: One managed Cache Rule and exact-URL purges. No Workers, no APO.
+* **Purges that follow your content**: Updating a post also clears the listings, query loops, widgets, and shop pages that showed it.
+* **Cache warming**: Reads your sitemaps in resumable batches, changed pages first, within your cache size budget.
+* **JavaScript defer and delay**: Follows WordPress's script dependencies, so inline jQuery keeps working. Analytics scripts are protected.
+* **Explain this page**: Shows why any URL is or isn't cached, and whether Cloudflare agrees.
+* **Random post links**: WordPress 7.2 sends `/random/` to a random item, store products included, and every such request skips the page cache. Keep it, limit it to blog posts, or turn it off.
 
 ### Page caching
 
-* Atomic origin cache served before WordPress loads.
-* Stale pages rebuild in the background instead of in a visitor's page load.
-* Security and indexing headers survive caching: Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, Referrer-Policy, Permissions-Policy, X-Robots-Tag, and more.
-* Optional separate caches for desktop, mobile, and tablet, purged together.
-* Hourly cleanup of expired entries, with a configurable cap on cached entries.
-* Core, plugin, and theme updates purge the cache, so cached pages never point at replaced asset files.
-* Every purge produces a verified receipt, including partial failures.
-* Optimize-only mode for hosts that already cache pages, such as LiteSpeed, Hostinger, xCloud, and Kinsta: pages are optimized on their way into your host's cache, and nothing is stored twice.
-* Query parameters that change the page, such as `orderby` or `lang`, can get a cached copy per value instead of skipping the cache. Purging the page clears every copy.
-* Saving a setting purges only when the change affects cached pages, so a new API token or cleanup schedule leaves the cache and Cloudflare alone.
-* Each stored page keeps a gzip copy, and a Brotli copy when PHP has the brotli extension. The drop-in sends the one the browser accepts.
-* Optional server rules let Apache answer hits, compressed copies included, without starting PHP. Nginx gets a copy-ready snippet. LiteSpeed is left out of these rules on purpose: in testing, OpenLiteSpeed served such copies to signed-in visitors.
-* On LiteSpeed Web Server and OpenLiteSpeed, "Let LiteSpeed cache pages" marks every page GT Performance would cache for the server's own cache, tagged per site and per URL, and purges it on every edit. Signed-in visitors, commenters, and shoppers get LiteSpeed's `_lscache_vary` cookie, so they never receive the public copy. Purges from WP-CLI or a system cron reach the server through a loopback request.
-
-### Multisite
-
-* Works on subfolder and subdomain networks, including sites on their own domains.
-* Each site has its own settings, compiled configuration, and page store. One site's checkout rules or purges never reach another.
-* The shared `advanced-cache.php` drop-in finds the site from the host and path before WordPress loads, the way WordPress routes the request.
-* The network admin screen and `wp gt-performance network` purge every site, rebuild the site map, and set defaults for sites that have not saved their own settings.
-* The drop-in, `WP_CACHE`, and server rules are installed by a network administrator, and the Redis object cache is configured from the main site. Cloudflare and xCloud edge rules are not available on a network yet.
+* Security and indexing headers survive caching.
+* Optional separate caches for desktop, mobile, and tablet.
+* Core, plugin, and theme updates purge the cache. Every purge gets a verified receipt.
+* Optimize-only mode for hosts that already cache pages, such as LiteSpeed, Hostinger, xCloud, and Kinsta.
+* A cached copy per value for parameters such as `orderby` or `lang`.
+* Settings that don't change cached pages don't purge them.
+* Optional server rules let Apache answer hits without PHP. Nginx gets a ready snippet.
+* LiteSpeed Web Server and OpenLiteSpeed can keep pages in their own cache, purged per URL.
+* Multisite: each site keeps its own settings, rules, and page store, on subfolder and subdomain networks.
 
 ### Unused CSS, built on your server
 
-Stylesheet collection, selector analysis, and pruning all happen on your WordPress server. Nothing is sent to an outside service.
-
-* Three delivery modes: a generated file, all used CSS inline, or critical CSS inline with the rest in a file.
+* Three delivery modes: a file, all inline, or critical CSS inline with the rest in a file.
 * Built in the background and reused across pages that share a template.
-* Page builder state styles are kept for Elementor, Bricks, Divi, Beaver Builder, Oxygen, Breakdance, WPBakery, Brizy, Kadence Blocks, Spectra, GenerateBlocks, and SiteOrigin: open menus, active tabs, sticky headers, popups, sliders, and animations.
-* Fetch important CSS classes checks sample pages in your browser and keeps styles that JavaScript adds later, such as tables of contents, ads, and sliders.
-* Keeps `:focus-visible` rules, Tailwind's escaped class names, inline SVG, and non-Latin text intact. Stylesheets it can't safely analyze pass through untouched.
-* CSS Status shows savings, build timings, and failures in plain language, with per-URL and full regeneration.
+* Keeps the state styles of Elementor, Bricks, Divi, and other page builders, plus styles JavaScript adds later.
+* Stylesheets it can't analyze safely pass through untouched. CSS Status shows savings and failures.
 
 ### Cloudflare and CDN
 
-* Compiles and syncs one managed Cache Rule on Cloudflare Free. Your other Cloudflare rules are left alone.
-* Purges exact URLs, retries temporary failures up to three times, and honors Retry-After.
-* Connects with a scoped API token or a Global API Key with account email.
-* The connection check also confirms that visitors actually pass through Cloudflare (proxied DNS) and that APO isn't caching HTML alongside the managed rule.
-* Deactivating the plugin, or `wp gt-performance cloudflare disconnect`, deletes this site's managed rule and purges this site's pages, so Cloudflare never keeps serving pages nothing will refresh.
-* Detects xCloud's Cloudflare Enterprise add-on, reports its edge traffic, and avoids two systems owning the same edge cache. With xCloud's automatic cache purge installed, every purge also clears Cloudflare Enterprise.
-* Optional origin-pull CDN for static files. You pick the exact file extensions it serves, and HTML, API responses, and third-party URLs stay unchanged.
+* One managed Cache Rule on Cloudflare Free. Your other rules are left alone.
+* Exact-URL purges with retries.
+* Checks that DNS is proxied and that APO isn't caching HTML too.
+* Deactivating removes the rule and purges the site's pages.
+* Works with xCloud's Cloudflare Enterprise add-on.
+* Optional origin-pull CDN for the static file types you pick.
 
-### Built for stores
+### More optimizations
 
-* Dynamic paths, session cookies, and transactional query parameters from WooCommerce, Easy Digital Downloads, and FluentCart are compiled into both the origin and Cloudflare bypass rules.
-* Product pages and shop listings clear when price or stock changes through the store's own tools, not only when the product is saved.
-* Speculative loading stays away from cart, checkout, and account pages.
+* Product pages and shop listings clear when price or stock changes.
+* Opt-in JavaScript minification.
+* Hero image rules with responsive preload, and per-page options in the editor.
+* Local Google Fonts and click-to-load YouTube embeds.
+* WordPress 7.2 switches: random post links, editor prefetching, browser-side image processing, and an 8-bit cap for PNG uploads.
+* Background database cleanup and a Redis object cache with encrypted credentials.
 
-### Frontend optimization
+### Tools
 
-* JavaScript defer that respects script dependencies and inline code.
-* JavaScript delay until first interaction or five seconds. Off by default.
-* Opt-in JavaScript minification, with a fallback to the original script.
-* Hero image rules with optional responsive preload, plus per-page options in the editor: script handling, hero image, "Don't cache this page", and "Use original CSS".
-* Local hosting for Google Fonts your theme or plugins already load.
-* Lightweight YouTube embeds that load the player from youtube-nocookie.com only after a click.
-* Separate controls for the main feed and secondary feeds.
-* WordPress 7.2 controls: random post links (`/random/`) for blog posts only or off, no editor prefetching from the Dashboard, and browser-side image processing without animated thumbnails or back on the server, plus an 8-bit cap for 16-bit PNG uploads.
-
-### Database and object cache
-
-* Database cleanup runs in the background with live progress and a stop button, and keeps the number of revisions you choose.
-* Redis object cache with encrypted credentials. Reads the same `WP_REDIS_*` constants as Redis Object Cache.
-
-### See what your cache is doing
-
-* **Explain this page** in Tools and the admin bar, with a link to view any page with every optimization off.
-* **Health report** in Tools and Site Health, with a redacted export for support requests.
-* **Background queue** you can pause, retry, and cancel from Tools or WP-CLI.
-* **Settings history** keeps your last 20 saves for 90 days, with restore and JSON export and import. Credentials are never stored in history.
-* **WP-CLI** commands for cache, Cloudflare, database, and health. `wp gt-performance doctor` exits with status 1 when a check fails, so it fits deploy scripts.
-
-### Optional AI assistant access
-
-Off by default. On WordPress 6.9 or later, an administrator can let an external AI assistant read cache and health information and, with separate permission, purge or preload URLs and propose settings for approval. It works through the WordPress REST API or the official WordPress MCP Adapter plugin.
-
-On WordPress 7.0 or later, an optional adviser explains diagnostics using the AI provider you configured in WordPress. It shows exactly what will be sent before anything leaves your site.
+* Explain this page, a health report (also in Site Health), and a background queue you can pause and retry.
+* Settings history keeps your last 20 saves, with restore, export, and import. Credentials are never stored.
+* WP-CLI for cache, Cloudflare, database, and health. `wp gt-performance doctor` exits with status 1 on a failed check.
+* Optional AI access, off by default. On WordPress 6.9 or later, an assistant can read cache and health data and, with separate permission, purge or propose settings, through the REST API or the MCP Adapter.
 
 ### Works with
 
-* WooCommerce, Easy Digital Downloads, and FluentCart
-* Cloudflare Free and xCloud, including xCloud's Cloudflare Enterprise add-on
-* Elementor, Bricks, Divi, Beaver Builder, Oxygen, Breakdance, WPBakery, Brizy, Kadence Blocks, Spectra, GenerateBlocks, SiteOrigin, GT Page Blocks Builder, and Thrive Architect
-* Perfmatters, with coordination over which plugin owns each overlapping optimization
-* Akismet and Jetpack
-* Site Kit by Google and PixelYourSite, whose scripts are never deferred or delayed
-* Redis Object Cache `wp-config.php` constants
-* WordPress Studio and WordPress Playground (SQLite)
-* Apache, Nginx, LiteSpeed Web Server, and OpenLiteSpeed
-* WordPress multisite, subfolder and subdomain
+* WooCommerce, Easy Digital Downloads, FluentCart, Akismet, Jetpack, and Perfmatters
+* Cloudflare Free and xCloud, including its Cloudflare Enterprise add-on
+* Elementor, Bricks, Divi, Beaver Builder, Oxygen, Breakdance, and other page builders
+* Apache, Nginx, LiteSpeed, OpenLiteSpeed, multisite, WordPress Studio, and Playground
 
 ### Before you turn it on
 
-* Page caching starts from the Setup tab, which checks your server, detects a host page cache, installs the drop-in (or switches to optimize-only mode), and confirms a real cached page.
-* Language and currency plugins such as WPML, Polylang, TranslatePress, Weglot, and WooCommerce currency switchers can show visitors different pages at the same URL. The Integrations tab says what to set for each.
-* Riskier optimizations such as unused CSS removal and JavaScript delay are off by default. Test them on staging first.
-* On a multisite network, network-activate GT Performance, then install the page-cache drop-in from the network admin screen or with `wp gt-performance cache install-dropin`. Each site sets itself up on its first visit.
-* On LiteSpeed, leave the LiteSpeed Cache plugin off if you want GT Performance to drive the server cache. Hosting panels such as xCloud activate it when you switch their LiteSpeed cache on; GT Performance steps aside while it is active.
+* Start page caching from the Setup tab. It checks your server and confirms a real cached page.
+* Language and currency plugins can show different pages at one URL. The Integrations tab says what to set.
+* Test unused CSS and JavaScript delay on staging first.
+* On multisite, network-activate, then install the drop-in from the network admin screen.
+* On LiteSpeed, leave the LiteSpeed Cache plugin off if GT Performance should drive the server cache.
 
 ### Privacy
 
-Field measurements are disabled by default. When enabled, a sample of public visitors sends template, viewport class, LCP element type or image slot, cohort, and timings to your own site. The plugin stores no visitor identifiers, page text, referrers, or visited URLs in this report. Samples age out after 28 days during scheduled maintenance. It contacts a third-party service only after you turn on an integration that needs one. Each service, what it receives, and when is listed under External Services below.
+Field measurements are off by default. When on, a sample of visitors sends template, viewport class, LCP element type, cohort, and timings to your own site, with no visitor identifiers or URLs. Samples expire after 28 days. Third-party services are contacted only for integrations you turn on, as listed under External Services.
 
 ### Links
 
-* [GT Performance Home](https://gauravtiwari.org/product/gt-performance/) - features, setup guides, and answers to common questions.
-* [Changelog](https://products.gatilab.com/changelogs/gt-performance/) - every release with its fixes and upgrade notes.
-* [Roadmap](https://products.gatilab.com/roadmaps/gt-performance/) - what is planned next.
-* [GT Performance Community](https://gauravtiwari.org/portal/) - ask questions and get setup help from other users.
-* [GitHub](https://github.com/wpgaurav/gt-performance) - bug reports and pull requests are welcome.
-* [More WordPress Plugins](https://gauravtiwari.org/wordpress-plugins/) - other plugins by Gaurav Tiwari.
+* [GT Performance Home](https://gauravtiwari.org/product/gt-performance/)
+* [Changelog](https://products.gatilab.com/changelogs/gt-performance/)
+* [Roadmap](https://products.gatilab.com/roadmaps/gt-performance/)
+* [Community](https://gauravtiwari.org/portal/)
+* [GitHub](https://github.com/wpgaurav/gt-performance)
 
 == Installation ==
 
