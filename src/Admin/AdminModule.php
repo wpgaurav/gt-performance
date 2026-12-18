@@ -2814,7 +2814,7 @@ PHP;
 			'delivery',
 			'mode',
 			__( 'Loading experiment', 'gt-performance' ),
-			__( 'Observe first. A candidate appears after at least 30 samples when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload.', 'gt-performance' ),
+			__( 'Observe first. A candidate appears after at least 30 samples from at least 5 different visitor networks, when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload.', 'gt-performance' ),
 			$settings,
 			array(
 				'off' => __( 'Off', 'gt-performance' ),
@@ -3729,7 +3729,7 @@ PHP;
 			),
 			'hybrid' => array(
 				'label'       => __( 'Critical inline + remaining file', 'gt-performance' ),
-				'description' => __( 'Puts the CSS needed for the top of the page in the page itself, and the rest in a file.', 'gt-performance' ),
+				'description' => __( 'Puts the CSS needed for the top of the page in the page itself, and the rest in a file. Moving rules apart can change which of two equally specific rules wins, so check your pages after switching. Generated file is the safest choice.', 'gt-performance' ),
 			),
 		);
 		?>

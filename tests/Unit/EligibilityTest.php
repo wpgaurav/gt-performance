@@ -87,6 +87,18 @@ final class EligibilityTest extends TestCase {
 		yield 'unknown query' => array( '/', array( 'anything' => '1' ), array(), 'unknown_query:' );
 	}
 
+	public function test_only_the_sites_own_port_is_cacheable(): void {
+		$config          = $this->config();
+		$config['ports'] = array();
+		$decide          = static fn ( string $host ): \GTPerformance\Cache\Decision => ( new Eligibility() )->decide( new RequestContext( 'GET', 'https', $host, '/', array(), array(), array(), '' ), $config );
+
+		self::assertTrue( $decide( 'example.com' )->cacheable );
+		self::assertSame( 'foreign_port', $decide( 'example.com:8443' )->reason, 'Every port would otherwise be its own stored copy.' );
+
+		$config['ports'] = array( '8881' );
+		self::assertTrue( ( new Eligibility() )->decide( new RequestContext( 'GET', 'http', 'example.com:8881', '/', array(), array(), array(), '' ), $config )->cacheable, 'A local site on a port still caches.' );
+	}
+
 	public function test_sibling_of_a_bypass_path_stays_cacheable(): void {
 		// `/checkout-summary` must not be captured by the `/checkout/` bypass.
 		$request  = new RequestContext( 'GET', 'https', 'example.com', '/checkout-summary', array(), array(), array(), '' );

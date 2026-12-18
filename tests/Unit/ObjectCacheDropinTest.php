@@ -20,6 +20,10 @@ final class ObjectCacheDropinTest extends TestCase {
 		self::assertTrue( $this->scenario( 'notoptions' ) );
 	}
 
+	public function testObjectsAreCopiedInAndOutAsCoreDoes(): void {
+		self::assertTrue( $this->scenario( 'copies' ) );
+	}
+
 	public function testForceGetBypassesTheRequestLocalValue(): void {
 		self::assertTrue( $this->scenario( 'force' ) );
 	}

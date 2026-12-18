@@ -29,6 +29,26 @@ final class ScriptPlanTest extends TestCase {
 		self::assertSame( ScriptPlan::DELAY, $plan['isolated']['action'] );
 	}
 
+	public function test_raw_inline_jquery_keeps_jquery_and_its_dependents_in_place(): void {
+		$registry = array(
+			'jquery-core' => $this->script( '/jquery.min.js' ),
+			'jquery'      => $this->script( '', array( 'jquery-core' ) ),
+			'slider'      => $this->script( '/slider.js', array( 'jquery' ) ),
+			'analytics'   => $this->script( '/analytics.js' ),
+		);
+		$plan = static fn ( string $html ): array => ScriptPlan::build( JavaScriptOptimizer::protectJquery( $registry, $html ), true, false, static fn () => false, static fn () => false );
+
+		$clean = $plan( '<script src="/analytics.js"></script><script id="slider-js-after">jQuery(1)</script>' );
+		self::assertSame( ScriptPlan::DEFER, $clean['jquery-core']['action'], 'Control: no raw inline jQuery, jQuery may be deferred.' );
+
+		$raw = $plan( '<p>x</p><script>jQuery(function($){ $(".s").slider(); });</script>' );
+		self::assertSame( ScriptPlan::KEEP, $raw['jquery-core']['action'] );
+		self::assertSame( ScriptPlan::KEEP, $raw['slider']['action'], 'A plugin the inline code calls must be there too.' );
+		self::assertSame( ScriptPlan::DEFER, $raw['analytics']['action'], 'Unrelated scripts are still deferred.' );
+
+		self::assertSame( ScriptPlan::DEFER, $plan( '<script type="application/ld+json">{"a":"$(x)"}</script>' )['jquery-core']['action'], 'Data blocks are not code.' );
+	}
+
 	/**
 	 * @param list<string> $deps Dependencies.
 	 * @return array{src:string,deps:list<string>,after:bool}

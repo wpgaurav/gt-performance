@@ -148,6 +148,7 @@ final class Preloader {
 		$policy               = (array) Settings::get( 'cache', array() );
 		$policy['generation'] = (int) Settings::get( 'generation', 1 );
 		$policy['hosts']      = Settings::canonicalHosts();
+		$policy['ports']      = Settings::canonicalPorts();
 
 		return (array) apply_filters( 'gt_performance_cache_policy', $policy );
 	}

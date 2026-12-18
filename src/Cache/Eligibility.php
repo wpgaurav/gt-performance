@@ -56,6 +56,13 @@ final class Eligibility {
 			}
 		}
 
+		// The port stays in the key, so Host: example.com:1 through :65535 each stored
+		// a copy. Browsers send a port only when the site's address has one.
+		if ( isset( $config['ports'] ) && 1 === preg_match( '/:(\d+)$/', $request->host, $port )
+			&& ! in_array( $port[1], array_map( 'strval', (array) $config['ports'] ), true ) ) {
+			return Decision::deny( 'foreign_port' );
+		}
+
 		if ( '' !== trim( (string) ( $request->headers['authorization'] ?? '' ) ) ) {
 			return Decision::deny( 'authorization' );
 		}

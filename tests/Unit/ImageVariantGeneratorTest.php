@@ -22,6 +22,44 @@ final class ImageVariantGeneratorTest extends TestCase {
 		$GLOBALS['gtperf_test_options'] = array( Settings::OPTION => Settings::defaults() );
 	}
 
+	public function test_variant_urls_never_borrow_another_images_conversion(): void {
+		$dir = WP_CONTENT_DIR . '/uploads/gtperf-variants';
+		@mkdir( $dir, 0o777, true );
+		$settings                             = Settings::defaults();
+		$settings['media']['rewrite_variants'] = true;
+		$GLOBALS['gtperf_test_options'][ Settings::OPTION ] = $settings;
+		$put = static function ( string $name, int $age ) use ( $dir ): void {
+			file_put_contents( $dir . '/' . $name, 'x' );
+			touch( $dir . '/' . $name, time() - $age );
+		};
+		$url = static fn ( string $name ): string => content_url( '/uploads/gtperf-variants/' . $name );
+		$rewrite = static fn ( string $name ): string => ( new ImageVariantGenerator( new Logger() ) )->rewriteHtml( '<img src="' . $url( $name ) . '">' );
+
+		try {
+			// New names belong to exactly one source.
+			$put( 'a.jpg', 100 );
+			$put( 'a.jpg.webp', 50 );
+			self::assertStringContainsString( $url( 'a.jpg.webp' ), $rewrite( 'a.jpg' ) );
+
+			// A legacy photo.webp is used only when it can only be this image's.
+			$put( 'b.jpg', 100 );
+			$put( 'b.webp', 50 );
+			self::assertStringContainsString( $url( 'b.webp' ), $rewrite( 'b.jpg' ) );
+
+			$put( 'c.jpg', 100 );
+			$put( 'c.png', 100 );
+			$put( 'c.webp', 50 );
+			self::assertStringContainsString( $url( 'c.png' ), $rewrite( 'c.png' ), 'Two sources share c.webp: neither may use it.' );
+
+			$put( 'd.jpg', 50 );
+			$put( 'd.webp', 100 );
+			self::assertStringContainsString( $url( 'd.jpg' ), $rewrite( 'd.jpg' ), 'An older photo.webp is an unrelated upload.' );
+		} finally {
+			array_map( 'unlink', (array) glob( $dir . '/*' ) );
+			@rmdir( $dir );
+		}
+	}
+
 	public function testUploadMetadataReturnsImmediatelyAndQueuesAttachment(): void {
 		$settings                              = Settings::defaults();
 		$settings['media']['optimize_uploads'] = true;

@@ -35,7 +35,7 @@ final class JavaScriptOptimizer {
 		$staged     = $delay && Settings::get( 'javascript.staged', false );
 		$handles    = (array) Settings::get( 'javascript.ready_handles', array() );
 		$ready      = static fn( string $handle, string $src ): bool => in_array( $handle, $handles, true ) || 1 === preg_match( '~(?:^|[/_.-])(?:menu|navigation|form|forms|checkout|cart|payment)(?:[/_.?&-]|$)~i', $handle . '/' . $src );
-		$plan       = ScriptPlan::build( self::registry( $staged ), $defer, $delay, $excluded, $selected, $staged ? $ready : null );
+		$plan       = ScriptPlan::build( self::protectJquery( self::registry( $staged ), $html ), $defer, $delay, $excluded, $selected, $staged ? $ready : null );
 
 		$processor  = new \WP_HTML_Tag_Processor( $html );
 		$hasDelayed = false;
@@ -89,6 +89,67 @@ final class JavaScriptOptimizer {
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Keep jQuery, and every script built on it, in place when raw inline code uses it.
+	 *
+	 * Only inline code registered with wp_add_inline_script() was checked. A theme or
+	 * plugin that echoes <script>jQuery(...)</script> into the page threw "jQuery is
+	 * not defined" once jQuery was deferred past it. The page is here, so look.
+	 *
+	 * @param array<string, array{src:string,deps:list<string>,after:bool}> $scripts Registry.
+	 * @return array<string, array{src:string,deps:list<string>,after:bool}>
+	 */
+	public static function protectJquery( array $scripts, string $html ): array {
+		if ( ! isset( $scripts['jquery'] ) && ! isset( $scripts['jquery-core'] ) ) {
+			return $scripts;
+		}
+		if ( ! preg_match_all( '#<script\b([^>]*)>(.*?)</script\s*>#is', $html, $tags, PREG_SET_ORDER ) ) {
+			return $scripts;
+		}
+
+		$uses = false;
+		foreach ( $tags as $tag ) {
+			$attributes = $tag[1];
+			if ( preg_match( '#(?<![\w-])src\s*=#i', $attributes ) ) {
+				continue;
+			}
+			if ( preg_match( '#(?<![\w-])type\s*=\s*["\']?([^"\'\s>]+)#i', $attributes, $type ) && ! in_array( strtolower( $type[1] ), array( 'text/javascript', 'application/javascript', 'module' ), true ) ) {
+				continue;
+			}
+			// Registered inline code is already part of the plan.
+			if ( preg_match( '#(?<![\w-])id\s*=\s*["\'][^"\']*-js-(?:after|before|extra|translations)["\']#i', $attributes ) ) {
+				continue;
+			}
+			if ( preg_match( '/\bjQuery\b|(?<![\w$.])\$\s*\(|(?<![\w$.])\$\.\w/', $tag[2] ) ) {
+				$uses = true;
+				break;
+			}
+		}
+		if ( ! $uses ) {
+			return $scripts;
+		}
+
+		// jQuery and everything that depends on it, directly or not.
+		$keep    = array_fill_keys( array( 'jquery', 'jquery-core', 'jquery-migrate' ), true );
+		$changed = true;
+		while ( $changed ) {
+			$changed = false;
+			foreach ( $scripts as $handle => $script ) {
+				if ( ! isset( $keep[ $handle ] ) && array_intersect( $script['deps'], array_keys( $keep ) ) ) {
+					$keep[ $handle ] = true;
+					$changed         = true;
+				}
+			}
+		}
+		foreach ( array_keys( $keep ) as $handle ) {
+			if ( isset( $scripts[ $handle ] ) ) {
+				$scripts[ $handle ]['after'] = true;
+			}
+		}
+
+		return $scripts;
 	}
 
 	/**

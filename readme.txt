@@ -277,6 +277,12 @@ Upgrading from 1.0.0 or earlier requires replacing the cache drop-in first. Run 
 * Security: installing the Redis object cache clears old entries first, so outdated sessions and settings are not served.
 * Security: the Cloudflare Global API Key is removed once a scoped token has replaced it.
 * Database updates after an automatic plugin update now run in the background without waiting for an admin visit.
+* Security: requests on an unexpected port are no longer cached, so they cannot fill the cache with copies.
+* Security: the token that starts an unused-CSS build is single-use and tied to one page.
+* Fixed: WebP and AVIF copies are named after the full original file, so two images with the same name never show each other.
+* Fixed: with Defer on, jQuery stays in place when the page's own inline code uses it.
+* Loading measurements are harder to fake: daily tokens, an hourly limit per visitor network, and at least 5 networks behind a candidate.
+* The Redis object cache hands out copies of objects, as WordPress itself does.
 
 = 1.4.1 =
 * Fixed: an image marked fetchpriority="high" by WordPress, the theme or the author was also given loading="lazy" when it was not among the first two images on the page, which delayed the main image (LCP). Such an image now loads right away.

@@ -149,8 +149,11 @@ final class ImageVariantGenerator {
 
 		$format = (string) Settings::get( 'media.format', 'webp' );
 		$mime   = 'avif' === $format ? 'image/avif' : 'image/webp';
-		$target = preg_replace( '/\\.(?:jpe?g|png)$/i', '.' . ( 'image/avif' === $mime ? 'avif' : 'webp' ), $file );
-		if ( ! is_string( $target ) || $target === $file || ( is_file( $target ) && filesize( $target ) > 0 ) ) {
+		// photo.jpg.webp, not photo.webp: photo.jpg and photo.png in one folder both
+		// mapped to photo.webp, so whichever converted first stood in for the other,
+		// and an unrelated photo.webp upload stood in for both.
+		$target = $file . '.' . ( 'image/avif' === $mime ? 'avif' : 'webp' );
+		if ( is_file( $target ) && filesize( $target ) > 0 ) {
 			return false;
 		}
 
@@ -260,13 +263,39 @@ final class ImageVariantGenerator {
 			return null;
 		}
 
-		$relative = substr( $url, strlen( $baseUrl ) );
-		$format   = (string) Settings::get( 'media.format', 'webp' );
-		$relative = preg_replace( '/\\.(?:jpe?g|png)$/i', '.' . ( 'avif' === $format ? 'avif' : 'webp' ), $relative );
-		if ( ! is_string( $relative ) || ! is_file( $baseDir . $relative ) || ! filesize( $baseDir . $relative ) ) {
+		$relative  = substr( $url, strlen( $baseUrl ) );
+		$extension = 'avif' === (string) Settings::get( 'media.format', 'webp' ) ? 'avif' : 'webp';
+		$source    = $baseDir . $relative;
+		$sourceAge = is_file( $source ) ? (int) filemtime( $source ) : 0;
+		if ( 0 === $sourceAge ) {
 			return null;
 		}
 
-		return $baseUrl . $relative;
+		if ( self::usableVariant( $source . '.' . $extension, $sourceAge ) ) {
+			return $baseUrl . $relative . '.' . $extension;
+		}
+
+		// Variants from before 1.4.2 are named photo.webp. One is used only when it can
+		// only be this image's: no other JPEG or PNG shares the base name, and it is not
+		// older than the source (an earlier, unrelated upload would be).
+		$stem   = (string) preg_replace( '/\\.(?:jpe?g|png)$/i', '', $relative );
+		$legacy = $baseDir . $stem . '.' . $extension;
+		$twins  = array();
+		foreach ( array( 'jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG' ) as $ext ) {
+			// By inode: on a case-insensitive filesystem photo.JPG is photo.jpg.
+			$inode = is_file( $baseDir . $stem . '.' . $ext ) ? fileinode( $baseDir . $stem . '.' . $ext ) : false;
+			if ( false !== $inode ) {
+				$twins[ $inode ] = true;
+			}
+		}
+		if ( 1 === count( $twins ) && self::usableVariant( $legacy, $sourceAge ) ) {
+			return $baseUrl . $stem . '.' . $extension;
+		}
+
+		return null;
+	}
+
+	private static function usableVariant( string $path, int $sourceAge ): bool {
+		return is_file( $path ) && filesize( $path ) > 0 && (int) filemtime( $path ) >= $sourceAge;
 	}
 }

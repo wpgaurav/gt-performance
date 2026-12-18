@@ -52,8 +52,8 @@ final class UnusedCssEngineTest extends TestCase {
 	 * loopback request, carrying a per-site token, reaches the pruner.
 	 */
 	private function optimize( string $html ): string {
-		$token = new \ReflectionMethod( UnusedCssOptimizer::class, 'generatorToken' );
-		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = $token->invoke( null );
+		$token = new \ReflectionMethod( UnusedCssOptimizer::class, 'issueGeneratorToken' );
+		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = $token->invoke( null, 'https://example.com' . (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH ) );
 
 		try {
 			return ( new UnusedCssOptimizer( new \GTPerformance\Core\Logger() ) )->optimize( $html );
@@ -126,7 +126,7 @@ final class UnusedCssEngineTest extends TestCase {
 	 */
 	public function test_the_build_request_renders_under_the_visitors_url(): void {
 		$claimed = new \ReflectionProperty( UnusedCssOptimizer::class, 'claimed' );
-		$token   = ( new \ReflectionMethod( UnusedCssOptimizer::class, 'generatorToken' ) )->invoke( null );
+		$token   = ( new \ReflectionMethod( UnusedCssOptimizer::class, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com/post-1/' );
 		$server  = $_SERVER;
 
 		try {
@@ -147,9 +147,20 @@ final class UnusedCssEngineTest extends TestCase {
 			self::assertSame( 'replytocom=4', $_SERVER['QUERY_STRING'] );
 			self::assertSame( array( 'replytocom' => '4' ), $_GET );
 
+			// Single use: replaying the consumed token is an ordinary visit.
 			$_SERVER['REQUEST_URI'] = '/post-1/?' . UnusedCssOptimizer::GENERATOR_PARAM . '=' . $token;
 			$_GET                   = array( UnusedCssOptimizer::GENERATOR_PARAM => $token );
 			$claimed->setValue( null, false );
+			UnusedCssOptimizer::claimGeneratorRequest();
+			self::assertFalse( UnusedCssOptimizer::isGeneratorRequest(), 'A used token cannot start another build.' );
+
+			// Bound to its page: a fresh token for /post-1/ does nothing on /post-2/.
+			$fresh                  = ( new \ReflectionMethod( UnusedCssOptimizer::class, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com/post-1/' );
+			$_SERVER['REQUEST_URI'] = '/post-2/?' . UnusedCssOptimizer::GENERATOR_PARAM . '=' . $fresh;
+			$_GET                   = array( UnusedCssOptimizer::GENERATOR_PARAM => $fresh );
+			self::assertFalse( UnusedCssOptimizer::isGeneratorRequest() );
+
+			$_SERVER['REQUEST_URI'] = '/post-1/?' . UnusedCssOptimizer::GENERATOR_PARAM . '=' . $fresh;
 			UnusedCssOptimizer::claimGeneratorRequest();
 			self::assertSame( '/post-1/', $_SERVER['REQUEST_URI'] );
 		} finally {

@@ -70,7 +70,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 					return false;
 				}
 
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			}
 
@@ -91,7 +91,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 					return false;
 				}
 
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			} catch ( \Throwable ) {
 				return false;
@@ -105,7 +105,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 					return false;
 				}
 
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			}
 
@@ -126,7 +126,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 					return false;
 				}
 
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			} catch ( \Throwable ) {
 				return false;
@@ -136,7 +136,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 		public function set( $key, $value, $group = 'default', $expire = 0 ): bool {
 			$cacheKey = $this->key( $key, $group );
 			if ( $this->nonPersistent( $group ) || null === $this->redis ) {
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			}
 
@@ -149,10 +149,10 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 					return false;
 				}
 
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			} catch ( \Throwable ) {
-				$this->local[ $cacheKey ] = $value;
+				$this->local[ $cacheKey ] = self::copy( $value );
 				return true;
 			}
 		}
@@ -162,7 +162,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 			if ( ! $force && array_key_exists( $cacheKey, $this->local ) ) {
 				$found = true;
 				++$this->cache_hits;
-				return $this->local[ $cacheKey ];
+				return self::copy( $this->local[ $cacheKey ] );
 			}
 
 			if ( $force ) {
@@ -210,7 +210,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 			++$this->cache_hits;
 			$this->local[ $cacheKey ] = $data['value'];
 
-			return $data['value'];
+			return self::copy( $data['value'] );
 		}
 
 		/**
@@ -323,6 +323,21 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 			}
 
 			return true;
+		}
+
+		/**
+		 * A copy of an object, as core's WP_Object_Cache hands out.
+		 *
+		 * Without it, changing an object after wp_cache_set(), or one wp_cache_get()
+		 * returned, changed the cached copy for the rest of the request while Redis
+		 * held the original, so later reads in the request and the next request
+		 * disagreed. Plugins written against core rely on getting copies.
+		 *
+		 * @param mixed $value Cached value.
+		 * @return mixed
+		 */
+		private static function copy( $value ) {
+			return is_object( $value ) ? clone $value : $value;
 		}
 
 		/**

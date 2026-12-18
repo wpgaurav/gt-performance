@@ -527,6 +527,7 @@ final class PageCacheModule implements Module {
 		// Must match what Settings::compile() writes for the drop-in, or the two sides
 		// of the cache disagree about which requests are eligible.
 		$config['hosts']      = Settings::canonicalHosts();
+		$config['ports']      = Settings::canonicalPorts();
 
 		return apply_filters( 'gt_performance_cache_policy', $config );
 	}

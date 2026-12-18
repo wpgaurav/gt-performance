@@ -81,7 +81,13 @@ final class SpeculationPolicy {
 	 * @return list<string>
 	 */
 	public function exclusions( array $paths ): array {
-		$policy = (array) apply_filters( 'gt_performance_cache_policy', array( 'hosts' => Settings::canonicalHosts() ) + (array) Settings::get( 'cache', array() ) );
+		$policy = (array) apply_filters(
+			'gt_performance_cache_policy',
+			array(
+				'hosts' => Settings::canonicalHosts(),
+				'ports' => Settings::canonicalPorts(),
+			) + (array) Settings::get( 'cache', array() )
+		);
 
 		return array_values( array_unique( array_merge( $paths, self::patterns( (array) ( $policy['bypass_paths'] ?? array() ), '' !== (string) get_option( 'permalink_structure' ) ) ) ) );
 	}

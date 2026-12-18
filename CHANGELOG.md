@@ -35,6 +35,13 @@ Security and correctness fixes from a full audit:
 - **Schema upgrades** also run from cron, so an automatic update that changes the schema is applied within a minute instead of dropping every queued purge and preload until someone opens wp-admin.
 - **Cloudflare:** after a zone-scoped token is created and verified, the Global API Key and email are removed from settings; a token that fails verification is revoked in Cloudflare instead of being left live.
 - **JavaScript minifier** remembers scripts that do not get smaller or cannot be parsed, so they are not re-minified on every uncached render.
+- **Ports:** a request whose Host carries a port the site's own address does not use is no longer cached (`foreign_port`). The port is part of the cache key, so `Host: example.com:1` through `:65535` could each store a copy. Sites on a port, such as local development sites, keep caching; the compiled policy now carries the site's ports.
+- **Image variants** are named after their whole source file (`photo.jpg.webp`), so `photo.jpg` and `photo.png` in one folder no longer share a conversion and an unrelated `photo.webp` upload is never served in their place. An existing `photo.webp` is still used when it can only belong to that image: no other JPEG or PNG shares the base name, and it is not older than the source.
+- **Deferred scripts:** when raw inline code in the page uses jQuery (`<script>jQuery(...)</script>`, `$(...)`), jQuery and every script built on it stay in place. Only inline code registered with `wp_add_inline_script()` was considered, so a theme or plugin echoing its own inline jQuery threw "jQuery is not defined" with defer on.
+- **CSS build token** is random, bound to the page it builds, consumed by the build, and gone after two minutes. It was one per-site value that never changed, travelled in a loopback URL through the edge and logs, and let whoever held it force uncached 20-second builds of any page.
+- **Loading measurements:** the page token changes every UTC day (yesterday's is still accepted for cached pages), each visitor network may add 20 samples an hour, and a candidate needs samples from at least 5 different networks, so one script cannot elect a winner.
+- **Hybrid CSS delivery** explains in its setting that moving rules apart can change which of two equally specific rules wins, and recommends Generated file.
+- **Redis object cache** copies objects in and out as core's `WP_Object_Cache` does, so changing an object after `wp_cache_set()` or one `wp_cache_get()` returned no longer changes the cached copy for the rest of the request.
 
 ## 1.4.1 - 2026-12-11
 

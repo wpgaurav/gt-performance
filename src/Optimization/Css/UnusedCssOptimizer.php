@@ -342,10 +342,44 @@ final class UnusedCssOptimizer {
 		if ( self::$claimed ) {
 			return true;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence only; the value is a shared secret checked below.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence only; the value is a single-use secret checked below.
 		$token = isset( $_GET[ self::GENERATOR_PARAM ] ) ? sanitize_text_field( wp_unslash( (string) $_GET[ self::GENERATOR_PARAM ] ) ) : '';
+		if ( '' === $token || strlen( $token ) > 64 ) {
+			return false;
+		}
+		$bound = get_transient( self::tokenSlot( $token ) );
 
-		return '' !== $token && hash_equals( self::generatorToken(), $token );
+		return is_string( $bound ) && hash_equals( $bound, self::pathHash( self::currentPath() ) );
+	}
+
+	/**
+	 * Issue a token for one build of one URL.
+	 *
+	 * The token was one per-site value that never changed. It travels in the query
+	 * string of a loopback request, through the edge and into any log that records
+	 * URLs, and whoever held it could force a 20-second uncached build of any page.
+	 * Now it is random, bound to the page's path, consumed by the build that uses it,
+	 * and gone after two minutes regardless.
+	 */
+	private static function issueGeneratorToken( string $url ): string {
+		$token = wp_generate_password( 32, false );
+		set_transient( self::tokenSlot( $token ), self::pathHash( (string) wp_parse_url( $url, PHP_URL_PATH ) ), 2 * MINUTE_IN_SECONDS );
+
+		return $token;
+	}
+
+	private static function tokenSlot( string $token ): string {
+		return 'gtperf_css_gen_' . substr( hash( 'sha256', $token ), 0, 40 );
+	}
+
+	private static function pathHash( string $path ): string {
+		return hash( 'sha256', '/' . ltrim( '' === $path ? '/' : $path, '/' ) );
+	}
+
+	private static function currentPath(): string {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only hashed and compared.
+
+		return (string) wp_parse_url( $uri, PHP_URL_PATH );
 	}
 
 	/**
@@ -361,6 +395,9 @@ final class UnusedCssOptimizer {
 		if ( ! self::isGeneratorRequest() ) {
 			return;
 		}
+		// Single use: a replay of this URL is an ordinary visit.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified by isGeneratorRequest() above.
+		delete_transient( self::tokenSlot( sanitize_text_field( wp_unslash( (string) ( $_GET[ self::GENERATOR_PARAM ] ?? '' ) ) ) ) );
 		self::$claimed = true;
 		unset( $_GET[ self::GENERATOR_PARAM ], $_REQUEST[ self::GENERATOR_PARAM ], $_GET[ self::GENERATOR_RUN_PARAM ], $_REQUEST[ self::GENERATOR_RUN_PARAM ] );
 
@@ -385,13 +422,6 @@ final class UnusedCssOptimizer {
 		$query = $request->query;
 		unset( $query[ self::GENERATOR_PARAM ], $query[ self::GENERATOR_RUN_PARAM ] );
 		return new RequestContext( $request->method, $request->scheme, $request->host, $request->path, $query, $request->cookies, $request->headers, $request->userAgent, $request->arrayQuery );
-	}
-
-	/**
-	 * A per-site token so only this plugin can ask for the expensive path.
-	 */
-	private static function generatorToken(): string {
-		return substr( hash_hmac( 'sha256', 'gtperf-css-generator', wp_salt( 'auth' ) ), 0, 32 );
 	}
 
 	/**
@@ -445,7 +475,7 @@ final class UnusedCssOptimizer {
 		$response = wp_safe_remote_get(
 			add_query_arg(
 				array(
-					self::GENERATOR_PARAM     => self::generatorToken(),
+					self::GENERATOR_PARAM     => self::issueGeneratorToken( $url ),
 					self::GENERATOR_RUN_PARAM => wp_generate_password( 12, false ),
 				),
 				$url

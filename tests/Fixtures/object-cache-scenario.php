@@ -212,6 +212,19 @@ if ( 'write-through' === $scenario ) {
 	exit;
 }
 
+if ( 'copies' === $scenario ) {
+	$object        = new stdClass();
+	$object->price = 10;
+	$cache->set( 'product', $object, 'group' );
+	$object->price = 99;
+	$first         = $cache->get( 'product', 'group' );
+	$first->price  = 50;
+	$second        = $cache->get( 'product', 'group' );
+
+	echo (string) json_encode( array( 'ok' => 10 === $first->price - 40 && 10 === $second->price ) );
+	exit;
+}
+
 if ( 'force' === $scenario ) {
 	$cache->set( 'key', 'local', 'group' );
 	Redis::replaceFirstValue( 'backend' );

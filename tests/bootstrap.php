@@ -476,6 +476,15 @@ if ( ! function_exists( 'is_search' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_get_upload_dir' ) ) {
+	function wp_get_upload_dir(): array {
+		return array(
+			'basedir' => WP_CONTENT_DIR . '/uploads',
+			'baseurl' => content_url( '/uploads' ),
+		);
+	}
+}
+
 if ( ! function_exists( 'is_user_logged_in' ) ) {
 	function is_user_logged_in(): bool {
 		return ! empty( $GLOBALS['gtperf_test_logged_in'] );

@@ -819,7 +819,12 @@ final class Settings {
 			$cache['enabled'] = false;
 		}
 
-		return Network::scopePolicy( array( 'hosts' => self::canonicalHosts() ) + $cache );
+		return Network::scopePolicy(
+			array(
+				'hosts' => self::canonicalHosts(),
+				'ports' => self::canonicalPorts(),
+			) + $cache
+		);
 	}
 
 	/**
@@ -827,6 +832,23 @@ final class Settings {
 	 */
 	public static function optimizeOnly(): bool {
 		return (bool) self::get( 'cache.enabled', true ) && 'optimize' === self::get( 'cache.mode', 'store' );
+	}
+
+	/**
+	 * Explicit ports in the home and site URLs, as strings; empty for default ports.
+	 *
+	 * @return list<string>
+	 */
+	public static function canonicalPorts(): array {
+		$ports = array();
+		foreach ( array( home_url( '/' ), site_url( '/' ) ) as $url ) {
+			$port = wp_parse_url( (string) $url, PHP_URL_PORT );
+			if ( is_int( $port ) && $port > 0 ) {
+				$ports[] = (string) $port;
+			}
+		}
+
+		return array_values( array_unique( $ports ) );
 	}
 
 	/**

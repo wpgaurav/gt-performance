@@ -22,8 +22,29 @@ final class LoadingMetrics {
 		return substr( hash( 'sha256', wp_json_encode( array( get_stylesheet(), Settings::get( 'generation' ), Settings::get( 'delivery' ) ) ) ), 0, 16 );
 	}
 
-	public static function token( string $template, string $epoch ): string {
-		return hash_hmac( 'sha256', get_current_blog_id() . '|loading|' . $template . '|' . $epoch, wp_salt( 'auth' ) );
+	/**
+	 * The token printed in pages, which changes every UTC day.
+	 *
+	 * It was fixed per template and epoch, so one copied from any page worked for a
+	 * script for as long as the settings stayed the same. Yesterday's token is still
+	 * accepted, for pages cached across midnight.
+	 */
+	public static function token( string $template, string $epoch, ?string $day = null ): string {
+		return hash_hmac( 'sha256', get_current_blog_id() . '|loading|' . $template . '|' . $epoch . '|' . ( $day ?? gmdate( 'Ymd' ) ), wp_salt( 'auth' ) );
+	}
+
+	/** Samples one visitor network may add per hour. */
+	private const SOURCE_HOURLY_LIMIT = 20;
+
+	/** Different visitor networks a candidate needs, so one script cannot elect it. */
+	public const MIN_SOURCES = 5;
+
+	/** A short, salted tag for the sender's network; the address itself is never stored. */
+	private static function sourceTag(): string {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only hashed.
+		$ip = (string) ( $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '' );
+
+		return substr( hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) ), 0, 8 );
 	}
 
 	public static function register(): void {
@@ -57,7 +78,8 @@ final class LoadingMetrics {
 		}
 		$template = $d['template'];
 		$epoch = self::epoch();
-		if ( ! preg_match( '/^[a-z0-9_-]{1,64}$/D', $template ) || $epoch !== $d['epoch'] || ! hash_equals( self::token( $template, $epoch ), $d['token'] )
+		if ( ! preg_match( '/^[a-z0-9_-]{1,64}$/D', $template ) || $epoch !== $d['epoch']
+			|| ! ( hash_equals( self::token( $template, $epoch ), $d['token'] ) || hash_equals( self::token( $template, $epoch, gmdate( 'Ymd', time() - DAY_IN_SECONDS ) ), $d['token'] ) )
 			|| ! in_array( $d['viewport'], array( 'mobile', 'desktop' ), true ) || ! in_array( $d['arm'], array( 'observe', 'control', 'hint' ), true )
 			|| ! preg_match( '/^(?:text|other|img-(?:[0-9]|1[01]))$/D', $d['winner'] ) ) {
 			return $reject;
@@ -75,6 +97,13 @@ final class LoadingMetrics {
 				return $reject;
 			}
 		}
+		$source = self::sourceTag();
+		$quota  = 'gtperf_loading_src_' . $source;
+		$used   = (int) get_transient( $quota );
+		if ( $used >= self::SOURCE_HOURLY_LIMIT ) {
+			return $ok;
+		}
+		set_transient( $quota, $used + 1, HOUR_IN_SECONDS );
 		if ( ! NamedLock::acquire( 'loading_samples', 10 ) ) {
 			return $ok;
 		}
@@ -105,7 +134,7 @@ final class LoadingMetrics {
 			}
 			$arm = $d['arm'];
 			$items = (array) ( $data[ $arm ] ?? array() );
-			$items[] = array( $now, $d['winner'], $d['lcp'], $d['cls'] ?? null, $d['inp'] ?? null );
+			$items[] = array( $now, $d['winner'], $d['lcp'], $d['cls'] ?? null, $d['inp'] ?? null, $source );
 			$data[ $arm ] = array_slice( $items, -self::MAX_SAMPLES );
 			$data['last'] = $now;
 			update_option( $name, $data, false );
@@ -180,7 +209,10 @@ final class LoadingMetrics {
 					'arm' => $arm,
 					'n' => count( $items ),
 					'winner' => $winner,
-					'candidate' => count( $items ) >= 30 && reset( $votes ) >= 0.8 * count( $items ) && 'other' !== $winner ? $group . '|' . $winner : '',
+					'sources' => count( array_unique( array_filter( array_map( static fn ( array $item ): string => (string) ( $item[5] ?? '' ), $items ) ) ) ),
+					'candidate' => count( $items ) >= 30 && reset( $votes ) >= 0.8 * count( $items ) && 'other' !== $winner
+						&& count( array_unique( array_filter( array_map( static fn ( array $item ): string => (string) ( $item[5] ?? '' ), $items ) ) ) ) >= self::MIN_SOURCES
+						? $group . '|' . $winner : '',
 				);
 				foreach ( array(
 					'lcp' => 2,

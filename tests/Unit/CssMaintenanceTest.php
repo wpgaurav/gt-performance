@@ -64,7 +64,7 @@ final class CssMaintenanceTest extends TestCase {
 
 	public function test_signed_builds_preserve_commerce_and_query_protections(): void {
 		$engine = new UnusedCssOptimizer( new Logger() );
-		$token = ( new \ReflectionMethod( $engine, 'generatorToken' ) )->invoke( null );
+		$token = ( new \ReflectionMethod( $engine, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com' . (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH ) );
 		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = $token;
 		$config = Settings::get( 'cache' );
 		$eligibility = new \GTPerformance\Cache\Eligibility();
@@ -83,7 +83,7 @@ final class CssMaintenanceTest extends TestCase {
 
 	public function test_url_invalidation_drops_every_shape_even_without_a_report(): void {
 		$engine = new UnusedCssOptimizer( new Logger() );
-		$token  = ( new \ReflectionMethod( $engine, 'generatorToken' ) )->invoke( null );
+		$token  = ( new \ReflectionMethod( $engine, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com' . (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH ) );
 		$pages  = array(
 			'<html><head><style>.a{color:red}.unused{color:blue}</style></head><body><p class="a">Desktop</p></body></html>',
 			'<html><head><style>.a{color:red}.unused{color:blue}</style></head><body><p class="a m">Mobile</p></body></html>',
@@ -123,7 +123,7 @@ final class CssMaintenanceTest extends TestCase {
 
 	public function test_generator_token_does_not_split_report_identity_or_reuse(): void {
 		$engine = new UnusedCssOptimizer( new Logger() );
-		$token = ( new \ReflectionMethod( $engine, 'generatorToken' ) )->invoke( null );
+		$token = ( new \ReflectionMethod( $engine, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com/css-test/' );
 		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = $token;
 		$_SERVER['REQUEST_URI'] = '/css-test/?gtperf_css_build=' . $token;
 		$html = '<html><head><style>.present{color:red}.unused{color:blue}</style></head><body><p class="present">Test</p></body></html>';
@@ -149,7 +149,7 @@ final class CssMaintenanceTest extends TestCase {
 		$key = ( new \ReflectionMethod( $engine, 'reuseKey' ) )->invoke( $engine, $html, 'inline' );
 		set_transient( 'gtperf_css_shapes_' . hash( 'sha256', 'https://example.com/css-test/' ), array( $key => array( 'placements' => array( '0' => '<style>stale-forced-result</style>' ), 'markers' => array( '0' ), 'files' => array() ) ) );
 		self::assertStringContainsString( 'stale-forced-result', $engine->optimize( $html ), 'A visitor is served the stored shape.' );
-		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = ( new \ReflectionMethod( $engine, 'generatorToken' ) )->invoke( null );
+		$_GET[ UnusedCssOptimizer::GENERATOR_PARAM ] = ( new \ReflectionMethod( $engine, 'issueGeneratorToken' ) )->invoke( null, 'https://example.com' . (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH ) );
 		self::assertStringNotContainsString( 'stale-forced-result', $engine->optimize( $html ) );
 	}
 

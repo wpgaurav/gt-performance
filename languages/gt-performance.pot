@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T15:49:21+00:00\n"
+"POT-Creation-Date: 2026-12-18T16:02:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gt-performance\n"
@@ -22,8 +22,8 @@ msgstr ""
 #: src/Admin/AdminModule.php:150
 #: src/Admin/AdminModule.php:974
 #: src/Admin/PageOptionsBox.php:29
-#: src/Core/Network.php:344
-#: src/Core/Network.php:345
+#: src/Core/Network.php:347
+#: src/Core/Network.php:348
 msgid "GT Performance"
 msgstr ""
 
@@ -366,7 +366,7 @@ msgid "Turn on \"Keep copies the web server can serve\" above and save first."
 msgstr ""
 
 #: src/Admin/AdminModule.php:525
-#: src/Core/Network.php:469
+#: src/Core/Network.php:472
 msgid "Server rules"
 msgstr ""
 
@@ -411,7 +411,7 @@ msgid "Remove"
 msgstr ""
 
 #: src/Admin/AdminModule.php:562
-#: src/Core/Network.php:474
+#: src/Core/Network.php:477
 msgid "Add server rules"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgid "Paste inside the site's server block, use its try_files line in your \"lo
 msgstr ""
 
 #: src/Admin/AdminModule.php:597
-#: src/Core/Network.php:478
+#: src/Core/Network.php:481
 msgid "Nginx configuration"
 msgstr ""
 
@@ -2740,7 +2740,7 @@ msgid "Status is refreshed only on request. Enterprise settings stay in the xClo
 msgstr ""
 
 #: src/Admin/AdminModule.php:2139
-#: src/Core/Network.php:431
+#: src/Core/Network.php:434
 msgid "Site"
 msgstr ""
 
@@ -3396,7 +3396,7 @@ msgid "Loading experiment"
 msgstr ""
 
 #: src/Admin/AdminModule.php:2817
-msgid "Observe first. A candidate appears after at least 30 samples when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload."
+msgid "Observe first. A candidate appears after at least 30 samples from at least 5 different visitor networks, when the same text or image slot wins at least 80% of visits. Trial assigns sampled visitors equally to the original resource loading without the tested hint or to a preload."
 msgstr ""
 
 #: src/Admin/AdminModule.php:2821
@@ -4083,7 +4083,7 @@ msgid "Saves a request, but puts the CSS in every page, so pages are bigger."
 msgstr ""
 
 #: src/Admin/AdminModule.php:3732
-msgid "Puts the CSS needed for the top of the page in the page itself, and the rest in a file."
+msgid "Puts the CSS needed for the top of the page in the page itself, and the rest in a file. Moving rules apart can change which of two equally specific rules wins, so check your pages after switching. Generated file is the safest choice."
 msgstr ""
 
 #: src/Admin/AdminModule.php:3739
@@ -5358,153 +5358,153 @@ msgstr ""
 msgid "GT Performance requires WordPress 6.6 or newer."
 msgstr ""
 
-#: src/Core/Network.php:356
+#: src/Core/Network.php:359
 msgid "You are not allowed to manage GT Performance for this network."
 msgstr ""
 
-#: src/Core/Network.php:395
+#: src/Core/Network.php:398
 msgid "Every site's page cache was emptied."
 msgstr ""
 
-#: src/Core/Network.php:396
+#: src/Core/Network.php:399
 msgid "Network defaults saved. Sites that never saved their own settings pick them up on their next request."
 msgstr ""
 
-#: src/Core/Network.php:397
+#: src/Core/Network.php:400
 msgid "Network defaults cleared."
 msgstr ""
 
-#: src/Core/Network.php:398
+#: src/Core/Network.php:401
 msgid "Site map rebuilt."
 msgstr ""
 
-#: src/Core/Network.php:399
+#: src/Core/Network.php:402
 msgid "The site map could not be written. Check the cache directory permissions, PHP OpenSSL, and AUTH_KEY."
 msgstr ""
 
-#: src/Core/Network.php:400
+#: src/Core/Network.php:403
 msgid "Server rules added for every site that keeps web-server copies."
 msgstr ""
 
-#: src/Core/Network.php:401
+#: src/Core/Network.php:404
 msgid "Server rules removed."
 msgstr ""
 
-#: src/Core/Network.php:402
+#: src/Core/Network.php:405
 msgid ".htaccess could not be updated. Check its file permissions."
 msgstr ""
 
-#: src/Core/Network.php:403
+#: src/Core/Network.php:406
 msgid "Nothing was changed."
 msgstr ""
 
-#: src/Core/Network.php:412
+#: src/Core/Network.php:415
 msgid "GT Performance: network"
 msgstr ""
 
-#: src/Core/Network.php:416
+#: src/Core/Network.php:419
 msgid "Each site keeps its own settings, bypass rules, and page cache. Configure a site from its own dashboard. The page-cache drop-in and WP_CACHE are shared by the network and are managed here or with WP-CLI."
 msgstr ""
 
 #. translators: %s: drop-in status: owned, missing, or conflict.
-#: src/Core/Network.php:420
+#: src/Core/Network.php:423
 #, php-format
 msgid "Page-cache drop-in: %s"
 msgstr ""
 
 #. translators: %s: yes or no.
-#: src/Core/Network.php:425
+#: src/Core/Network.php:428
 #, php-format
 msgid "Site map: %s"
 msgstr ""
 
 #. translators: %s: yes or no.
-#: src/Core/Network.php:425
+#: src/Core/Network.php:428
 msgid "written"
 msgstr ""
 
 #. translators: %s: yes or no.
-#: src/Core/Network.php:425
+#: src/Core/Network.php:428
 msgid "missing"
 msgstr ""
 
-#: src/Core/Network.php:429
+#: src/Core/Network.php:432
 msgid "Sites"
 msgstr ""
 
-#: src/Core/Network.php:431
+#: src/Core/Network.php:434
 msgid "ID"
 msgstr ""
 
-#: src/Core/Network.php:431
+#: src/Core/Network.php:434
 msgid "Configuration"
 msgstr ""
 
-#: src/Core/Network.php:437
+#: src/Core/Network.php:440
 msgid "Compiled"
 msgstr ""
 
-#: src/Core/Network.php:437
+#: src/Core/Network.php:440
 msgid "Not compiled yet (compiles on the site's next request)"
 msgstr ""
 
-#: src/Core/Network.php:443
+#: src/Core/Network.php:446
 msgid "Purge"
 msgstr ""
 
-#: src/Core/Network.php:447
+#: src/Core/Network.php:450
 msgid "Empty the stored pages of every site on the network. CDN and edge caches are purged per site."
 msgstr ""
 
-#: src/Core/Network.php:448
+#: src/Core/Network.php:451
 msgid "Purge all sites"
 msgstr ""
 
-#: src/Core/Network.php:451
+#: src/Core/Network.php:454
 msgid "Network defaults"
 msgstr ""
 
-#: src/Core/Network.php:455
+#: src/Core/Network.php:458
 msgid "Sites that have never saved GT Performance settings use these defaults. Cloudflare, xCloud, Redis, and credentials are never copied."
 msgstr ""
 
-#: src/Core/Network.php:457
+#: src/Core/Network.php:460
 msgid "Copy settings from"
 msgstr ""
 
-#: src/Core/Network.php:459
+#: src/Core/Network.php:462
 msgid "None (built-in defaults)"
 msgstr ""
 
-#: src/Core/Network.php:465
+#: src/Core/Network.php:468
 msgid "Network defaults are set."
 msgstr ""
 
-#: src/Core/Network.php:465
+#: src/Core/Network.php:468
 msgid "No network defaults are set."
 msgstr ""
 
-#: src/Core/Network.php:466
+#: src/Core/Network.php:469
 msgid "Save network defaults"
 msgstr ""
 
-#: src/Core/Network.php:473
+#: src/Core/Network.php:476
 msgid "One .htaccess block serves every site that turned on \"Keep copies the web server can serve\", each with its own hosts, path, and bypass cookies. It is rewritten when a site's settings change and removed on network deactivation."
 msgstr ""
 
-#: src/Core/Network.php:474
+#: src/Core/Network.php:477
 msgid "Remove server rules"
 msgstr ""
 
-#: src/Core/Network.php:482
+#: src/Core/Network.php:485
 msgid "Site map"
 msgstr ""
 
-#: src/Core/Network.php:486
+#: src/Core/Network.php:489
 msgid "The page-cache drop-in reads this map to find which site a request belongs to. It is rebuilt whenever a site is added, moved, suspended, or deleted."
 msgstr ""
 
-#: src/Core/Network.php:487
+#: src/Core/Network.php:490
 msgid "Rebuild site map"
 msgstr ""
 

@@ -472,7 +472,13 @@ final class CacheWarmer {
 	 * @return array<string, mixed>
 	 */
 	private function policy(): array {
-		return (array) apply_filters( 'gt_performance_cache_policy', array( 'hosts' => Settings::canonicalHosts() ) + (array) Settings::get( 'cache', array() ) );
+		return (array) apply_filters(
+			'gt_performance_cache_policy',
+			array(
+				'hosts' => Settings::canonicalHosts(),
+				'ports' => Settings::canonicalPorts(),
+			) + (array) Settings::get( 'cache', array() )
+		);
 	}
 
 	private function isSameOrigin( string $url, string $home ): bool {
