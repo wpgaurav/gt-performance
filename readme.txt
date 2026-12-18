@@ -4,7 +4,7 @@ Tags: cache, performance, cloudflare, unused css, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -194,6 +194,9 @@ Cache warming, CSS generation, and purge verification request your own site's UR
 
 == Upgrade Notice ==
 
+= 1.4.2 =
+Security and reliability release: logged-in pages are never cached, PHP stylesheets are never read from disk, and FluentCart private pages are protected. Also fixes the Stackless header after unused CSS removal.
+
 = 1.4.1 =
 The image a page marks as most important is no longer lazy-loaded. Adds switches for WordPress 7.2's random content links, admin editor prefetching and browser-side image processing.
 
@@ -249,6 +252,31 @@ Removes the automatic revision limit and multisite activation. Cloudflare edge c
 Upgrading from 1.0.0 or earlier requires replacing the cache drop-in first. Run the standalone repair script linked in the 1.0.4 changelog entry before updating.
 
 == Changelog ==
+
+= 1.4.2 =
+* Fixed: with the Stackless theme and Stackless Theme Pro, unused CSS removal dropped the styles for the submenu buttons the menu script adds after load. Empty buttons appeared under the header menu and the desktop mega menus stopped opening.
+* The Stackless theme's collapsed navigation, hidden header, side rail and search result styles are now kept.
+* Stackless theme: the stylesheet "One stylesheet for each page's blocks" builds is left whole.
+* Unblock: the CSS Unblock generates for each page is left whole, and its block scripts are not delayed.
+* Security: pages rendered for a logged-in user are never stored, whatever the login cookie is called.
+* Security: a stylesheet served by PHP is fetched over HTTP, never read from disk, so its source can't end up in the page.
+* Fixed: FluentCart cart, checkout, account, order review and other private pages are read from the store settings, so renamed pages are no longer cached.
+* Fixed: bypass paths match in any letter case or percent-encoding.
+* Fixed: spam and held comments no longer purge the cache.
+* Fixed: automatic xCloud purges are limited to one a minute; later ones are batched into a single follow-up purge.
+* Fixed: cache warming no longer floods the queue with preloads that have not run yet.
+* Fixed: tracking parameters such as fbclid no longer split a page into separate CSS builds.
+* Fixed: stylesheets using @import are left whole so the imported CSS still loads.
+* Fixed: YouTube previews respect data-src consent placeholders and leave iframes inside scripts alone.
+* Fixed: the Redis object cache no longer fatals on a slow flush, and counters keep their expiry.
+* Fixed: database cleanup deletes only auto-drafts older than seven days, and multisite subsites clear only their own transients.
+* Uninstall removes all remaining plugin data when Remove all data is on.
+* Fixed: the background queue keeps a postponed job's place, so cache warming and stale-page refreshes catch up.
+* Fixed: cleanup of expired cached pages now covers the whole cache, not only the first 4,000 entries.
+* Fixed: a stylesheet edited without a new version number gets fresh unused-CSS results.
+* Security: installing the Redis object cache clears old entries first, so outdated sessions and settings are not served.
+* Security: the Cloudflare Global API Key is removed once a scoped token has replaced it.
+* Database updates after an automatic plugin update now run in the background without waiting for an admin visit.
 
 = 1.4.1 =
 * Fixed: an image marked fetchpriority="high" by WordPress, the theme or the author was also given loading="lazy" when it was not among the first two images on the page, which delayed the main image (LCP). Such an image now loads right away.

@@ -1004,8 +1004,8 @@ final class AdminModule implements Module {
 
 		// The mapped sentence says which stage failed; this says what the upstream
 		// service actually reported. Without it every failure reads the same.
-		$reason    = get_transient( self::ERROR_DETAIL_TRANSIENT );
-		delete_transient( self::ERROR_DETAIL_TRANSIENT );
+		$reason    = get_transient( self::errorDetailKey() );
+		delete_transient( self::errorDetailKey() );
 		$hasReason = is_string( $reason ) && '' !== $reason;
 
 		$tones = array(
@@ -3919,7 +3919,7 @@ PHP;
 			),
 			'auto_drafts'        => array(
 				'label'       => __( 'Auto-drafts', 'gt-performance' ),
-				'description' => __( 'Delete abandoned automatic drafts.', 'gt-performance' ),
+				'description' => __( 'Delete automatic drafts older than seven days, which nobody is still writing.', 'gt-performance' ),
 			),
 			'spam_comments'      => array(
 				'label'       => __( 'Spam comments', 'gt-performance' ),
@@ -4268,6 +4268,11 @@ PHP;
 		}
 	}
 
+	/** One administrator's upstream error detail, so two admins never see or clear each other's. */
+	private static function errorDetailKey(): string {
+		return self::ERROR_DETAIL_TRANSIENT . '_' . get_current_user_id();
+	}
+
 	/**
 	 * Return to the admin screen after an operation.
 	 *
@@ -4286,7 +4291,7 @@ PHP;
 	private function redirectError( \WP_Error $error, string $tab ): never {
 		$reason = trim( $error->get_error_message() );
 		if ( '' !== $reason ) {
-			set_transient( self::ERROR_DETAIL_TRANSIENT, $reason, 5 * MINUTE_IN_SECONDS );
+			set_transient( self::errorDetailKey(), $reason, 5 * MINUTE_IN_SECONDS );
 		}
 
 		$this->redirect( $error->get_error_code(), $tab );

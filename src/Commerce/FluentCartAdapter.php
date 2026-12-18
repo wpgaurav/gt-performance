@@ -22,26 +22,46 @@ final class FluentCartAdapter extends AbstractAdapter {
 
 	public function bypassPaths(): array {
 		$defaults = array( '/cart/', '/checkout/', '/account/', '/receipt/' );
-		$settings = get_option( 'fluent_cart_settings', array() );
-		$pageIds  = array();
-
-		if ( is_array( $settings ) ) {
-			foreach ( array( 'cart_page_id', 'checkout_page_id', 'customer_profile_page_id', 'receipt_page_id' ) as $key ) {
-				if ( isset( $settings[ $key ] ) ) {
-					$pageIds[] = (int) $settings[ $key ];
-				}
-			}
-		}
 
 		return array_values(
 			array_unique(
 				array_merge(
 					$defaults,
-					$this->pathsFromPageIds( $pageIds ),
+					$this->pathsFromPageIds( self::privatePageIds() ),
 					array( '/wp-json/fluent-cart/' )
 				)
 			)
 		);
+	}
+
+	/**
+	 * Page IDs FluentCart renders per visitor.
+	 *
+	 * FluentCart keeps its pages in `fluent_cart_store_settings`; `fluent_cart_settings`
+	 * is only its admin menu slug, so reading that option found no page and a renamed
+	 * cart, checkout or account page, and every page without a default slug (order
+	 * review, custom payment, login, registration), was cached. Every `*_page_id` is
+	 * private except the shop, which lists products the same way for everyone.
+	 *
+	 * @return list<int>
+	 */
+	public static function privatePageIds(): array {
+		$public  = array( 'shop_page_id' );
+		$pageIds = array();
+
+		foreach ( array( 'fluent_cart_store_settings', 'fluent_cart_settings' ) as $option ) {
+			$settings = get_option( $option, array() );
+			if ( ! is_array( $settings ) ) {
+				continue;
+			}
+			foreach ( $settings as $key => $value ) {
+				if ( is_string( $key ) && str_ends_with( $key, '_page_id' ) && ! in_array( $key, $public, true ) && is_numeric( $value ) && (int) $value > 0 ) {
+					$pageIds[] = (int) $value;
+				}
+			}
+		}
+
+		return array_values( array_unique( $pageIds ) );
 	}
 
 	public function bypassCookies(): array {

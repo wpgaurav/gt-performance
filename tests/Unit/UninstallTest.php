@@ -60,14 +60,16 @@ final class UninstallTest extends TestCase {
 		return $cache;
 	}
 
-	private function runUninstall( bool $removeData ): string {
+	private function runUninstall( bool $removeData, bool $settingsOnly = false ): string {
 		$script = $this->root . '/runner.php';
 		$body   = "<?php\n"
 			. 'define( \'WP_UNINSTALL_PLUGIN\', true );' . "\n"
 			. 'define( \'WP_CONTENT_DIR\', ' . var_export( $this->root . '/wp-content', true ) . " );\n"
 			. 'define( \'ABSPATH\', ' . var_export( $this->root . '/', true ) . " );\n"
 			. '$GLOBALS[\'gtperf_remove_data\'] = ' . var_export( $removeData, true ) . ";\n"
-			. 'function get_option( $name, $default = false ) { return \'gt_performance_remove_data_on_uninstall\' === $name ? $GLOBALS[\'gtperf_remove_data\'] : $default; }' . "\n"
+			. '$GLOBALS[\'gtperf_settings_only\'] = ' . var_export( $settingsOnly, true ) . ";\n"
+			. 'function get_option( $name, $default = false ) { if ( \'gt_performance_settings\' === $name ) { return array( \'remove_data_on_uninstall\' => $GLOBALS[\'gtperf_remove_data\'] ); } return \'gt_performance_remove_data_on_uninstall\' === $name && ! $GLOBALS[\'gtperf_settings_only\'] ? $GLOBALS[\'gtperf_remove_data\'] : $default; }' . "\n"
+			. 'function delete_post_meta_by_key( $key ) { return true; }' . "\n"
 			. 'function delete_option( $name ) { return true; }' . "\n"
 			. 'function delete_transient( $name ) { return true; }' . "\n"
 			. 'function wp_unschedule_hook( $name ) { return 0; }' . "\n"
@@ -91,6 +93,16 @@ final class UninstallTest extends TestCase {
 			$cache,
 			'Opting in to data removal must not leave Redis credentials and cached content on disk.'
 		);
+	}
+
+	public function test_opting_in_through_the_settings_alone_still_removes_data(): void {
+		// Chosen through import or WP-CLI, or before the mirror option existed: only the
+		// settings array holds the choice, and uninstall must honor it.
+		$cache  = $this->seedCache();
+		$output = $this->runUninstall( true, true );
+
+		self::assertStringEndsWith( 'OK', trim( $output ) );
+		self::assertDirectoryDoesNotExist( $cache );
 	}
 
 	public function test_opting_in_leaves_the_shared_cache_directory_for_other_plugins(): void {

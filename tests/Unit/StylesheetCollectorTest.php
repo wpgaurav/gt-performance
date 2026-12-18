@@ -42,6 +42,46 @@ final class StylesheetCollectorTest extends TestCase {
 		);
 	}
 
+	public function testAPhpStylesheetIsFetchedNeverReadFromDisk(): void {
+		// Read from disk, a stylesheet served by PHP handed its source to the pruner,
+		// which published it in the page.
+		$dir = WP_CONTENT_DIR . '/themes/gtperf-dynamic';
+		@mkdir( $dir, 0o777, true );
+		file_put_contents( $dir . '/dynamic-css.php', "<?php define( 'SECRET', 'hunter2' ); echo '.x{}';" );
+		file_put_contents( $dir . '/static.css', '.static{color:red}' );
+
+		$document = new \DOMDocument();
+		$document->loadHTML(
+			'<!doctype html><html><head>'
+			. '<link rel="stylesheet" href="' . content_url( '/themes/gtperf-dynamic/dynamic-css.php?ver=1' ) . '">'
+			. '<link rel="stylesheet" href="' . content_url( '/themes/gtperf-dynamic/static.css?ver=1' ) . '">'
+			. '</head><body></body></html>'
+		);
+		$css = array_map( static fn( $sheet ): string => $sheet->css, ( new StylesheetCollector() )->collect( $document )['stylesheets'] );
+
+		self::assertSame( array( '.middle{color:green}', '.static{color:red}' ), $css, 'The PHP stylesheet comes from its HTTP response; the static file from disk.' );
+		self::assertStringNotContainsString( 'hunter2', implode( '', $css ) );
+
+		unlink( $dir . '/dynamic-css.php' );
+		unlink( $dir . '/static.css' );
+		rmdir( $dir );
+	}
+
+	public function testAStylesheetWithAnImportIsLeftInPlace(): void {
+		$document = new \DOMDocument();
+		$document->loadHTML(
+			'<!doctype html><html><head>'
+			. '<style>.before{color:red}</style>'
+			. '<style>@import url("https://fonts.googleapis.com/css2?family=Inter");body{font-family:Inter}</style>'
+			. '<style>/* @import is mentioned only in a comment */.after{color:blue}</style>'
+			. '</head><body></body></html>'
+		);
+
+		$css = array_map( static fn( $sheet ): string => $sheet->css, ( new StylesheetCollector() )->collect( $document )['stylesheets'] );
+
+		self::assertSame( array( '.before{color:red}', '/* @import is mentioned only in a comment */.after{color:blue}' ), $css );
+	}
+
 	public function testAsyncMediaIsPromotedAndNoscriptFallbackIsNotCollected(): void {
 		$document = new \DOMDocument();
 		$document->loadHTML(

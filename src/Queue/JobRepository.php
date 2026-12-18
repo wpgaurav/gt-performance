@@ -436,16 +436,24 @@ final class JobRepository {
 	}
 
 	/** Release an owned claim before its work starts, without consuming a retry. */
-	public function defer( int $id, string $token, int $delay = 60 ): bool {
+	/**
+	 * Hand a job back because this tick ran out of time for it.
+	 *
+	 * The job keeps its place: available_at only moves later when a delay asks for
+	 * it. Pushing it a minute out reset the age that lets old work overtake newer
+	 * work, so a cold preload deferred tick after tick never reached the front.
+	 */
+	public function defer( int $id, string $token, int $delay = 0 ): bool {
 		global $wpdb;
 		$table = $wpdb->prefix . 'gtperf_jobs';
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$changed = $wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$table} SET status = 'pending', attempts = GREATEST(0, attempts - 1),
-			available_at = %s, locked_at = NULL, lock_token = NULL, lease_expires_at = NULL, updated_at = %s
+			available_at = CASE WHEN %d > 0 THEN %s ELSE available_at END, locked_at = NULL, lock_token = NULL, lease_expires_at = NULL, updated_at = %s
 			WHERE id = %d AND lock_token = %s AND status = 'running' AND cancel_requested = 0
 			AND lease_expires_at >= UTC_TIMESTAMP()",
+				max( 0, $delay ),
 				gmdate( 'Y-m-d H:i:s', time() + max( 0, $delay ) ),
 				current_time( 'mysql', true ),
 				$id,

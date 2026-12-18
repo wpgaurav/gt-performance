@@ -214,6 +214,12 @@ final class PageCacheModule implements Module {
 		if ( $decision->cacheable && self::prettySearch() ) {
 			$decision = Decision::deny( 'query:s' );
 		}
+		// The bypass cookies are the first guard against storing a member's page, but
+		// they are names: a custom LOGGED_IN_COOKIE, or a bypass list edited without
+		// wordpress_logged_in_, let a logged-in page through. WordPress knows the user.
+		if ( $decision->cacheable && function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) {
+			$decision = Decision::deny( 'logged-in' );
+		}
 
 		if ( ! $decision->cacheable ) {
 			if ( ! headers_sent() ) {
@@ -474,15 +480,17 @@ final class PageCacheModule implements Module {
 		if ( in_array( (string) $comment->comment_approved, array( 'spam', 'trash' ), true ) ) {
 			return;
 		}
-		$this->purgeCommentPost( $comment );
+		$this->purgeCommentPost( $comment, false );
 	}
 
 	public function purgeCommentTransition( string $newStatus, string $oldStatus, \WP_Comment $comment ): void {
-		if ( $newStatus === $oldStatus ) {
+		// Only a comment entering or leaving the approved list changes the public page;
+		// spam moving to trash, or a pending comment marked spam, does not.
+		if ( $newStatus === $oldStatus || ! in_array( 'approved', array( $newStatus, $oldStatus ), true ) ) {
 			return;
 		}
 
-		$this->purgeCommentPost( $comment );
+		$this->purgeCommentPost( $comment, false );
 	}
 
 	public function purgeAll(): void {
@@ -533,9 +541,15 @@ final class PageCacheModule implements Module {
 		return (bool) wp_verify_nonce( $nonce, 'gtperf_css_preview' );
 	}
 
-	private function purgeCommentPost( \WP_Comment $comment ): void {
+	private function purgeCommentPost( \WP_Comment $comment, bool $approvedOnly = true ): void {
 		// Order notes, including customer account notes, never change a public page.
 		if ( 'order_note' === $comment->comment_type ) {
+			return;
+		}
+		// A new spam or held comment is not on the page. Purging for it let any visitor,
+		// or a spam bot, purge the post, its archives and the home page with one POST,
+		// and with xCloud or Cloudflare on, make an edge purge call as well.
+		if ( $approvedOnly && '1' !== (string) $comment->comment_approved ) {
 			return;
 		}
 		$postId = (int) $comment->comment_post_ID;

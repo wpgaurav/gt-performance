@@ -52,6 +52,29 @@ final class EmbedOptimizerTest extends TestCase {
 		self::assertStringContainsString( '/assets/youtube.js', substr( $output, (int) strpos( $output, '</head>' ) ) );
 	}
 
+	public function test_consent_gated_and_scripted_iframes_are_left_alone(): void {
+		$page = '<!doctype html><html><head></head><body>'
+			. '<iframe data-src="https://www.youtube.com/embed/IVtqxDp0EX8" src="about:blank" class="consent-blocked"></iframe>'
+			. '<script>var t = "<iframe src=\\"https://www.youtube.com/embed/IVtqxDp0EX8\\"></iframe>";</script>'
+			. '<template><iframe src="https://www.youtube.com/embed/IVtqxDp0EX8"></iframe></template>'
+			. '</body></html>';
+
+		$output = ( new EmbedOptimizer() )->optimize( $page );
+
+		self::assertSame( $page, $output, 'A data-src waits for consent; markup inside script and template is text.' );
+		self::assertStringNotContainsString( 'i.ytimg.com', $output );
+	}
+
+	public function test_a_real_embed_next_to_a_script_is_still_replaced(): void {
+		$page   = '<!doctype html><html><head></head><body><script>var a = 1;</script>'
+			. '<iframe src="https://www.youtube.com/embed/IVtqxDp0EX8"></iframe><script>var b = 2;</script></body></html>';
+		$output = ( new EmbedOptimizer() )->optimize( $page );
+
+		self::assertStringContainsString( 'class="gtp-youtube"', $output );
+		self::assertStringContainsString( '<script>var a = 1;</script>', $output );
+		self::assertStringContainsString( '<script>var b = 2;</script>', $output );
+	}
+
 	public function test_play_button_is_youtubes_icon_covering_the_whole_thumbnail(): void {
 		$output = ( new EmbedOptimizer() )->optimize( self::BLOCK_PAGE );
 

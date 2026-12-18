@@ -245,16 +245,36 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 				return false;
 			}
 			$value = (int) $value + (int) $offset;
-			$this->set( $key, $value, $group );
+			$this->set( $key, $value, $group, $this->remainingTtl( $key, $group ) );
 
 			return $value;
+		}
+
+		/**
+		 * Seconds a stored key has left, or 0 when it has no expiry.
+		 *
+		 * Both incr() and decr() rewrite the value; without this a counter created with a
+		 * TTL (a rate limit or a lockout) became permanent after its first increment.
+		 */
+		private function remainingTtl( $key, $group ): int {
+			if ( $this->nonPersistent( $group ) || null === $this->redis ) {
+				return 0;
+			}
+
+			try {
+				$ttl = $this->redis->ttl( $this->key( $key, $group ) );
+			} catch ( \Throwable ) {
+				return 0;
+			}
+
+			return is_int( $ttl ) && $ttl > 0 ? $ttl : 0;
 		}
 
 		public function decr( $key, $offset = 1, $group = 'default' ) {
 			$value = $this->incr( $key, -1 * (int) $offset, $group );
 			if ( false !== $value && $value < 0 ) {
 				$value = 0;
-				$this->set( $key, $value, $group );
+				$this->set( $key, $value, $group, $this->remainingTtl( $key, $group ) );
 			}
 
 			return $value;
@@ -265,9 +285,25 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 			if ( null === $this->redis ) {
 				return true;
 			}
-			$keys = $this->scan( self::globEscape( $this->basePrefix() ) . '*' );
-			if ( $keys ) {
-				$this->redis->del( $keys );
+			return $this->deleteKeys( $this->scan( self::globEscape( $this->basePrefix() ) . '*' ) );
+		}
+
+		/**
+		 * Delete keys in bounded batches.
+		 *
+		 * One DEL over a large keyspace could outlast the read timeout, and an
+		 * uncaught RedisException then fataled wp_cache_flush(), which core calls
+		 * during upgrades. A failure now reports false instead.
+		 *
+		 * @param list<string> $keys Keys to delete.
+		 */
+		private function deleteKeys( array $keys ): bool {
+			try {
+				foreach ( array_chunk( $keys, 500 ) as $batch ) {
+					$this->redis->del( $batch );
+				}
+			} catch ( \Throwable ) {
+				return false;
 			}
 
 			return true;
@@ -283,10 +319,7 @@ if ( ! class_exists( 'WP_Object_Cache' ) ) {
 			if ( null !== $this->redis ) {
 				// sanitizeGroup() already restricts the group to [a-z0-9_-], so
 				// only the prefix can carry pattern characters.
-				$keys = $this->scan( self::globEscape( $this->basePrefix() ) . '*:' . $group . ':*' );
-				if ( $keys ) {
-					$this->redis->del( $keys );
-				}
+				return $this->deleteKeys( $this->scan( self::globEscape( $this->basePrefix() ) . '*:' . $group . ':*' ) );
 			}
 
 			return true;

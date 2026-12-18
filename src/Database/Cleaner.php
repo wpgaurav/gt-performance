@@ -45,7 +45,7 @@ final class Cleaner {
 
 		return array(
 			'revisions'          => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" ),
-			'auto_drafts'        => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft'" ),
+			'auto_drafts'        => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft' AND post_date_gmt < %s", self::autoDraftCutoff() ) ),
 			'spam_comments'      => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'spam'" ),
 			'trashed_posts'      => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'trash'" ),
 			'trashed_comments'   => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'trash'" ),
@@ -116,7 +116,7 @@ final class Cleaner {
 		$retain = $respectRevisionRetention ? max( 0, (int) Settings::get( 'database.retain_revisions', 5 ) ) : 0;
 		$ids    = match ( $task ) {
 			'revisions' => $this->revisionIds( $retain, $limit ),
-			'auto_drafts' => $this->postIdsByStatus( 'auto-draft', $limit ),
+			'auto_drafts' => $this->postIdsByStatus( 'auto-draft', $limit, self::autoDraftCutoff() ),
 			'trashed_posts' => $this->postIdsByStatus( 'trash', $limit ),
 			'spam_comments' => $this->commentIdsByStatus( 'spam', $limit ),
 			'trashed_comments' => $this->commentIdsByStatus( 'trash', $limit ),
@@ -183,18 +183,39 @@ final class Cleaner {
 	}
 
 	/**
+	 * Auto-drafts created before this GMT time are abandoned.
+	 *
+	 * WordPress makes an auto-draft the moment Add New opens and keeps it until the
+	 * first save, so a young one may be a post someone is writing now. Core's own
+	 * wp_delete_auto_drafts() waits seven days; deleting sooner broke the editor's
+	 * next save for whoever had it open.
+	 */
+	public static function autoDraftCutoff(): string {
+		return gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS );
+	}
+
+	/**
 	 * @return list<int>
 	 */
-	private function postIdsByStatus( string $status, int $limit ): array {
+	private function postIdsByStatus( string $status, int $limit, string $before = '' ): array {
 		global $wpdb;
 
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_status = %s ORDER BY ID ASC LIMIT %d",
-				$status,
-				$limit
+		$ids = '' === $before
+			? $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE post_status = %s ORDER BY ID ASC LIMIT %d",
+					$status,
+					$limit
+				)
 			)
-		);
+			: $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE post_status = %s AND post_date_gmt < %s ORDER BY ID ASC LIMIT %d",
+					$status,
+					$before,
+					$limit
+				)
+			);
 
 		return array_map( 'intval', is_array( $ids ) ? $ids : array() );
 	}
@@ -268,7 +289,9 @@ final class Cleaner {
 			)
 		);
 
-		if ( is_multisite() ) {
+		// Network transients belong to every site, so only the main site clears them,
+		// and a subsite flushes only its own transients from a shared object cache.
+		if ( self::ownsNetworkTransients() ) {
 			$wpdb->query(
 				$wpdb->prepare(
 					"DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s",
@@ -277,15 +300,38 @@ final class Cleaner {
 			);
 		}
 
-		wp_cache_flush();
+		if ( is_multisite() && function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
+			wp_cache_flush_group( 'transient' );
+			if ( self::ownsNetworkTransients() ) {
+				wp_cache_flush_group( 'site-transient' );
+			}
+		} elseif ( ! is_multisite() || self::ownsNetworkTransients() ) {
+			wp_cache_flush();
+		}
 
 		return $count;
+	}
+
+	/** Whether this site may clear network-wide transients: single sites and a network's main site. */
+	private static function ownsNetworkTransients(): bool {
+		return is_multisite() ? is_main_site() : false;
+	}
+
+	/** On a network's main site the prefix (wp_) also starts every subsite's tables (wp_2_). */
+	private static function isOwnTable( string $name ): bool {
+		global $wpdb;
+
+		if ( ! str_starts_with( $name, $wpdb->prefix ) ) {
+			return false;
+		}
+
+		return ! ( is_multisite() && is_main_site() && 1 === preg_match( '/^\d+_/', substr( $name, strlen( $wpdb->prefix ) ) ) );
 	}
 
 	private function optimizeTable( string $table ): bool {
 		global $wpdb;
 
-		if ( ! str_starts_with( $table, $wpdb->prefix ) || ! preg_match( '/^[A-Za-z0-9_]+$/', $table ) ) {
+		if ( ! self::isOwnTable( $table ) || ! preg_match( '/^[A-Za-z0-9_]+$/', $table ) ) {
 			return false;
 		}
 
@@ -341,7 +387,7 @@ final class Cleaner {
 			)
 		);
 
-		if ( is_multisite() ) {
+		if ( self::ownsNetworkTransients() ) {
 			$count += (int) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT COUNT(*) FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s AND meta_key NOT LIKE %s",
@@ -371,7 +417,7 @@ final class Cleaner {
 		foreach ( $rows as $row ) {
 			$name = (string) ( $row['Name'] ?? '' );
 			if (
-				str_starts_with( $name, $wpdb->prefix ) &&
+				self::isOwnTable( $name ) &&
 				(int) ( $row['Data_free'] ?? 0 ) > 0 &&
 				in_array( strtolower( (string) ( $row['Engine'] ?? '' ) ), array( 'innodb', 'myisam', 'aria' ), true )
 			) {

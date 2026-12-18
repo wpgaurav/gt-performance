@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e0ad41c8c338ee73a706b42ccee7b9ce",
+    "content-hash": "b0f85caf23f5c99ccbb8e6d5f460f5fd",
     "packages": [
         {
             "name": "matthiasmullie/minify",

@@ -161,6 +161,16 @@ final class CacheWarmer {
 			$batch = min( $batch, $room );
 		}
 
+		// Preloads still waiting in the queue, this run's timed-out ones included: a
+		// batch is only topped up to the batch size. Dispatching 200 more every half
+		// hour while the queue drained a few a minute grew it to thousands of jobs.
+		$backlog = $this->jobs->pendingCount( 'preload_url' );
+		if ( $backlog >= $batch ) {
+			$this->next( self::DISPATCH_JOB, $runId, $step + 1, 5 * MINUTE_IN_SECONDS );
+			return;
+		}
+		$batch -= $backlog;
+
 		$targets = $this->runs->pending( $runId, 'url', $batch );
 		if ( array() === $targets ) {
 			$this->finish( $runId );

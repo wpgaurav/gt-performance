@@ -537,8 +537,42 @@ final class UnusedCssOptimizer {
 			. (int) Settings::get( 'generation', 1 ) . '|'
 			. (string) get_option( 'gtperf_css_revision', 1 ) . '|'
 			. hash( 'sha256', (string) wp_json_encode( array( $exclusions, $safelist, array_keys( $keep ) ) ) ) . '|'
+			. self::localStylesheetStamp( $html ) . '|'
 			. $this->stableMarkup( $html, $exclusions )
 		);
+	}
+
+	/**
+	 * Modification time and size of every local stylesheet the page links.
+	 *
+	 * The key covered the links, not what they point at. A stylesheet edited in
+	 * place under the same URL (a theme file changed without a new ?ver=, or a
+	 * per-page compiled file rewritten) kept serving the old pruned build for up to
+	 * a week, and a purge only re-applied it. Remote stylesheets are not checked.
+	 */
+	private static function localStylesheetStamp( string $html ): string {
+		if ( ! preg_match_all( '#<link\b[^>]*\brel\s*=\s*["\']?stylesheet\b[^>]*>#i', $html, $links ) ) {
+			return '';
+		}
+
+		$base  = content_url( '/' );
+		$root  = realpath( WP_CONTENT_DIR );
+		$stamp = array();
+		foreach ( $links[0] as $link ) {
+			if ( ! preg_match( '#(?<![\w-])href\s*=\s*["\']([^"\']+)["\']#i', $link, $href ) ) {
+				continue;
+			}
+			$url = html_entity_decode( $href[1], ENT_QUOTES | ENT_HTML5 );
+			if ( ! is_string( $root ) || ! str_starts_with( $url, $base ) ) {
+				continue;
+			}
+			$path = realpath( WP_CONTENT_DIR . '/' . ltrim( (string) wp_parse_url( substr( $url, strlen( $base ) ), PHP_URL_PATH ), '/' ) );
+			if ( is_string( $path ) && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) && str_ends_with( strtolower( $path ), '.css' ) ) {
+				$stamp[] = $path . ':' . (int) @filemtime( $path ) . ':' . (int) @filesize( $path );
+			}
+		}
+
+		return array() === $stamp ? '' : hash( 'sha256', implode( '|', $stamp ) );
 	}
 
 	/**
@@ -782,7 +816,25 @@ final class UnusedCssOptimizer {
 		$path = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
 		$path = is_string( $path ) ? $path : '/';
 
-		return esc_url_raw( remove_query_arg( array( self::GENERATOR_PARAM, self::GENERATOR_RUN_PARAM, 'gtperf_css_preview' ), home_url( $path ) ) );
+		$url    = home_url( $path );
+		$remove = array( self::GENERATOR_PARAM, self::GENERATOR_RUN_PARAM, 'gtperf_css_preview' );
+
+		// Parameters the page cache ignores (fbclid, gclid, utm_*) leave the page as it
+		// is. Kept, each click's value was its own build, job and reuse slot: a page
+		// refilled mostly from ad or social clicks never got its CSS, and a loop of
+		// random values queued a build per request.
+		$ignored = array_map( 'strtolower', array_map( 'strval', (array) Settings::get( 'cache.ignored_query_params', array() ) ) );
+		$query   = (string) wp_parse_url( $url, PHP_URL_QUERY );
+		if ( '' !== $query && array() !== $ignored ) {
+			foreach ( explode( '&', $query ) as $pair ) {
+				$name = rawurldecode( (string) strstr( $pair . '=', '=', true ) );
+				if ( in_array( strtolower( $name ), $ignored, true ) ) {
+					$remove[] = $name;
+				}
+			}
+		}
+
+		return esc_url_raw( remove_query_arg( $remove, $url ) );
 	}
 
 	private function duration( float $started ): int {

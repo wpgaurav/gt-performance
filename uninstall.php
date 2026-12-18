@@ -19,7 +19,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 $gt_performance_remove_site = static function (): bool {
 	wp_unschedule_hook( 'gt_performance_cloudflare_retry' );
 
-	if ( ! (bool) get_option( 'gt_performance_remove_data_on_uninstall', false ) ) {
+	// The mirror option is written when settings are saved in wp-admin; a site that
+	// chose removal before the mirror existed, or only through import or WP-CLI, has
+	// it in the settings alone.
+	$gt_performance_settings = get_option( 'gt_performance_settings', array() );
+	if ( ! (bool) get_option( 'gt_performance_remove_data_on_uninstall', false )
+		&& empty( is_array( $gt_performance_settings ) ? $gt_performance_settings['remove_data_on_uninstall'] ?? false : false ) ) {
 		return false;
 	}
 
@@ -71,6 +76,16 @@ $gt_performance_remove_site = static function (): bool {
 	delete_option( 'gt_performance_server_rules' );
 	delete_option( 'gt_performance_server_rules_error' );
 	delete_option( 'gt_performance_artifact_keepalive_since' );
+	delete_option( 'gt_performance_litespeed_purge_token' );
+	delete_option( 'gt_performance_litespeed_purge_queue' );
+	delete_option( 'gt_performance_xcloud_enterprise_last_purge' );
+	delete_option( 'gt_performance_setup_probe' );
+	delete_option( 'gt_performance_setup_verified' );
+	delete_option( 'gt_performance_setup_completed' );
+	delete_option( 'gt_performance_gc_cursor' );
+	foreach ( array( '_gtperf_javascript', '_gtperf_hero', '_gtperf_no_cache', '_gtperf_original_css' ) as $gt_performance_meta ) {
+		delete_post_meta_by_key( $gt_performance_meta );
+	}
 	// Written by builds distributed before the WordPress.org release.
 	delete_option( 'gt_performance_license' );
 	delete_option( 'gt_performance_remove_data_on_uninstall' );
@@ -80,8 +95,9 @@ $gt_performance_remove_site = static function (): bool {
 	global $wpdb;
 	// SQLite advisory lock rows (NamedLock); MySQL locks leave no rows.
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'gtperf_lock_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	// Reusable CSS builds live for a week; nothing else would remove them.
-	foreach ( array( '_transient_gtperf_css_', '_transient_timeout_gtperf_css_' ) as $gt_performance_prefix ) {
+	// Reusable CSS builds (kept for a week) and each administrator's pending AI review;
+	// nothing else would remove them.
+	foreach ( array( '_transient_gtperf_css_', '_transient_timeout_gtperf_css_', '_transient_gtperf_ai_pending_', '_transient_timeout_gtperf_ai_pending_' ) as $gt_performance_prefix ) {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $gt_performance_prefix ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 

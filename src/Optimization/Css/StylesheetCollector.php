@@ -59,6 +59,9 @@ final class StylesheetCollector {
 					if ( '' !== $styleId && $this->excluded( $styleId, $exclusions ) ) {
 						continue;
 					}
+					if ( self::imports( $node->textContent ) ) {
+						continue;
+					}
 					$media          = $node->getAttribute( 'media' );
 					$stylesheets[] = new Stylesheet( 'inline', $node->textContent, '' === $media ? 'all' : $media );
 					$nodes[]       = $node;
@@ -74,6 +77,10 @@ final class StylesheetCollector {
 				if ( is_wp_error( $css ) ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Internal exception; never rendered.
 					throw new \RuntimeException( $css->get_error_message() );
+				}
+
+				if ( self::imports( $css ) ) {
+					continue;
 				}
 
 				$media = $this->effectiveMedia( $node );
@@ -100,6 +107,20 @@ final class StylesheetCollector {
 			'markers'     => $markers,
 			'runs'        => $this->runs( $xpath, $markers ),
 		);
+	}
+
+	/**
+	 * Whether a stylesheet loads another with @import.
+	 *
+	 * An @import only works before every other rule. Merged into a group behind
+	 * another stylesheet's rules, browsers ignore it, so a Google Fonts import in an
+	 * inline style, or a child theme importing its parent, silently lost that CSS.
+	 * Such a stylesheet is left where it is, whole, as an excluded one is.
+	 */
+	public static function imports( string $css ): bool {
+		$css = (string) preg_replace( '#/\*.*?\*/#s', '', $css );
+
+		return 1 === preg_match( '#@import\b#i', $css );
 	}
 
 	/**
@@ -285,7 +306,11 @@ final class StylesheetCollector {
 			$path     = realpath( WP_CONTENT_DIR . '/' . $relative );
 			$root     = realpath( WP_CONTENT_DIR );
 
-			if ( is_string( $path ) && is_string( $root ) && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) ) {
+			// Only a static .css file is read from disk. A stylesheet served by PHP
+			// (dynamic-css.php?ver=1) read this way handed its PHP source to the pruner,
+			// which then published it in the page or a public artifact; over HTTP it runs
+			// and must answer text/css.
+			if ( is_string( $path ) && is_string( $root ) && str_starts_with( $path, $root . DIRECTORY_SEPARATOR ) && str_ends_with( strtolower( $path ), '.css' ) ) {
 				return $path;
 			}
 		}

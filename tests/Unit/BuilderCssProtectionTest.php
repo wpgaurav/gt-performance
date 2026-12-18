@@ -124,13 +124,64 @@ final class BuilderCssProtectionTest extends TestCase {
 		self::assertNotContains( 'swiper-', $safelist, 'A theme alone does not pull in the builder runtime libraries.' );
 
 		$css    = '.js .site-nav{display:none}.nav-open .site-nav{display:block}.search-open .search-panel{opacity:1}'
-			. '.site-header.is-scrolled{box-shadow:0 1px 0 #ddd}.is-loading .results{opacity:.5}.json-viewer{color:red}';
+			. '.site-header.is-scrolled{box-shadow:0 1px 0 #ddd}.is-loading .results{opacity:.5}.json-viewer{color:red}'
+			. 'html.is-nav-collapsed .site-nav li{position:static}.site-nav li.is-dismissed>.sub-menu{opacity:0}'
+			. '.is-header-hidden .site-header{transform:translateY(-100%)}.rail-open .site-rail{display:block}'
+			. '.search-result__image{width:3rem}.search-results__empty{color:gray}.is-nav-collapsed-legacy{color:red}';
 		$output = ( new CssPruner() )->prune( $css, $this->document( '<header class="site-header"></header>' ), 'used', $safelist );
 
-		foreach ( array( '.js .site-nav', '.nav-open', '.search-open', '.is-scrolled', '.is-loading' ) as $kept ) {
+		foreach ( array( '.js .site-nav', '.nav-open', '.search-open', '.is-scrolled', '.is-loading', '.is-nav-collapsed .site-nav', '.is-dismissed', '.is-header-hidden', '.rail-open', '.search-result__image', '.search-results__empty' ) as $kept ) {
 			self::assertStringContainsString( $kept, $output, $kept );
 		}
 		self::assertStringNotContainsString( 'json-viewer', $output );
+		self::assertStringNotContainsString( 'is-nav-collapsed-legacy', $output );
+	}
+
+	public function test_stackless_compiled_block_stylesheet_is_left_whole(): void {
+		$detector   = new PluginDetector();
+		$exclusions = $detector->stylesheetExclusions( array(), array(), 'stackless-theme' );
+		$collector  = new \GTPerformance\Optimization\Css\StylesheetCollector();
+
+		self::assertFalse( $collector->reads( home_url( '/wp-content/uploads/stackless/blocks/post-42-0123456789ab.css' ), $exclusions ), 'The compiled block stylesheet is never collected.' );
+		self::assertTrue( $collector->reads( home_url( '/wp-content/themes/stackless-theme/assets/css/layout.min.css' ), $exclusions ), 'The theme\'s own stylesheets are still optimized.' );
+		self::assertNotContains( '/uploads/stackless/blocks/', $detector->stylesheetExclusions( array(), array(), 'twentytwentyfive' ) );
+	}
+
+	public function test_stackless_theme_pro_submenu_toggles_survive_pruning(): void {
+		// menus.js adds the toggle buttons after load. Pruned against server HTML, the
+		// rule hiding them on desktop went, and six empty buttons showed in the header.
+		$detector = new PluginDetector();
+		$safelist = $detector->cssSafelist( array( 'stackless-theme-pro/stackless-theme-pro.php' ), array(), 'twentytwentyfive' );
+
+		self::assertSame( array(), ( new SelectorSafelist() )->validate( $safelist )['invalid'] );
+		self::assertSame( array(), $detector->cssSafelist( array( 'akismet/akismet.php' ), array(), 'twentytwentyfive' ), 'Nothing is kept while Stackless Theme Pro is inactive.' );
+
+		$css    = '.sp-subnav-toggle{display:none}.sp-subnav .site-nav .sp-subnav-toggle{display:inline-flex}'
+			. '.sp-subnav .site-nav .is-sub-open>.sp-subnav-toggle:before{transform:rotate(-135deg)}.sp-subnav-toggles{color:red}';
+		$output = ( new CssPruner() )->prune( $css, $this->document( '<nav class="site-nav"><ul></ul></nav>' ), 'used', $safelist );
+
+		foreach ( array( '.sp-subnav-toggle{display:none}', '.sp-subnav .site-nav .sp-subnav-toggle', '.is-sub-open' ) as $kept ) {
+			self::assertStringContainsString( $kept, $output, $kept );
+		}
+		self::assertStringNotContainsString( 'sp-subnav-toggles', $output );
+	}
+
+	public function test_unblock_page_assets_are_left_whole_and_kept_out_of_script_delay(): void {
+		$detector   = new PluginDetector();
+		$exclusions = $detector->stylesheetExclusions( array( 'unblock/unblock.php' ), array(), '' );
+		$collector  = new \GTPerformance\Optimization\Css\StylesheetCollector();
+
+		self::assertFalse( $collector->reads( home_url( '/wp-content/uploads/unblock/css/059a949e.css' ), $exclusions ), 'The generated CSS file is never collected.' );
+		self::assertTrue( $collector->reads( home_url( '/wp-content/uploads/2026/12/style.css' ), $exclusions ), 'Other uploads are still optimized.' );
+		self::assertSame( array(), $detector->stylesheetExclusions( array( 'akismet/akismet.php' ), array(), '' ), 'Nothing is excluded while Unblock is inactive.' );
+
+		$document  = $this->document( '<style id="unbk-css-inline-css">.unbk-tabs.is-active{display:block}</style><style id="unbk-late-inline-css">.unbk-late{color:red}</style><style id="unbk-fonts-inline-css">.unbk-font{color:red}</style><style id="theme-inline-css">.theme-only{color:red}</style>' );
+		$collected = $collector->collect( $document, $exclusions );
+		$css       = implode( '', array_map( static fn ( $sheet ): string => $sheet->css, $collected['stylesheets'] ) );
+		self::assertStringContainsString( '.theme-only', $css );
+		self::assertStringNotContainsString( 'unbk-', $css, 'Inline Unblock CSS is never collected, so it is never pruned.' );
+
+		self::assertSame( array( '/uploads/unblock/' ), $detector->javascriptExclusionsForPlugins( array( 'unblock/unblock.php' ) ), 'Script delay matches script URLs only.' );
 	}
 
 	public function test_own_plugins_appear_only_when_active(): void {

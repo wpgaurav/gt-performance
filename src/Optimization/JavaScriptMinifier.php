@@ -44,6 +44,12 @@ final class JavaScriptMinifier {
 
 		$id = hash( 'sha256', GTPERF_VERSION . '|js-v1|' . $source );
 		$cached = get_transient( self::CACHE_PREFIX . $id );
+		// A script that does not get smaller, or that the minifier cannot parse, is
+		// remembered as such. Otherwise every uncached render ran the minifier on it
+		// again inside the visitor's request.
+		if ( is_array( $cached ) && ! empty( $cached['skip'] ) ) {
+			return null;
+		}
 		if ( ! $this->validArtifact( $cached ) ) {
 			try {
 				// Disable the library's automatic file loading: only the already
@@ -60,9 +66,11 @@ final class JavaScriptMinifier {
 				// No output path: this returns text and never writes a file.
 				$code = $minifier->minify();
 			} catch ( \Throwable ) {
+				set_transient( self::CACHE_PREFIX . $id, array( 'skip' => true ), self::CACHE_TTL );
 				return null;
 			}
 			if ( '' === trim( $code ) || strlen( $code ) >= strlen( $source ) ) {
+				set_transient( self::CACHE_PREFIX . $id, array( 'skip' => true ), self::CACHE_TTL );
 				return null;
 			}
 			$cached = array(

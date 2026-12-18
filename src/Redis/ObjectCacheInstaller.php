@@ -108,9 +108,17 @@ final class ObjectCacheInstaller {
 		if ( 'conflict' === $this->status() ) {
 			return new \WP_Error( 'gtperf_redis_conflict', __( 'Another object-cache.php drop-in is already installed.', 'gt-performance' ) );
 		}
-		$connection = ( new ConnectionTester() )->test();
+		$tester     = new ConnectionTester();
+		$connection = $tester->test();
 		if ( is_wp_error( $connection ) ) {
 			return $connection;
+		}
+		// Only a fresh install: an owned drop-in has kept Redis current all along.
+		if ( 'owned' !== $this->status() ) {
+			$flushed = $tester->flushDropinKeys();
+			if ( is_wp_error( $flushed ) ) {
+				return $flushed;
+			}
 		}
 
 		return $this->publish();

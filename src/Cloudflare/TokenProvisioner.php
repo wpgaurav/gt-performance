@@ -160,12 +160,22 @@ final class TokenProvisioner {
 
 		$unusable = $this->verify( $token, $zoneId );
 		if ( $unusable instanceof \WP_Error ) {
+			// The token exists in Cloudflare whether or not it works. Left there, nothing
+			// recorded it and it stayed live with zone permissions.
+			$tokenId = (string) ( $created['result']['id'] ?? '' );
+			if ( '' !== $tokenId ) {
+				$global->request( 'DELETE', 'user/tokens/' . rawurlencode( $tokenId ) );
+			}
 			return $unusable;
 		}
 
 		$settings['cloudflare']['api_token'] = ( new TokenCipher() )->encrypt( $token );
 		$settings['cloudflare']['auth_mode'] = 'token';
 		$settings['cloudflare']['zone_id']   = $zoneId;
+		// The account-wide key was only needed to mint this token. Keeping it stored
+		// defeated the point of a zone-scoped credential.
+		$settings['cloudflare']['global_api_key'] = '';
+		$settings['cloudflare']['email']          = '';
 		if ( ! Settings::saveChanges( $before, $settings ) ) {
 			return new \WP_Error( 'gtperf_config_write', __( 'Cloudflare created the token, but local settings could not be applied. Revoke the unused token in Cloudflare and retry after correcting the cache configuration error.', 'gt-performance' ) );
 		}

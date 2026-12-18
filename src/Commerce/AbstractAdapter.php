@@ -35,6 +35,13 @@ abstract class AbstractAdapter implements CommerceAdapter {
 	 * @return list<string>
 	 */
 	protected function pathsFromPageIds( array $postIds ): array {
+		// The cache policy is read as early as plugins_loaded, before WordPress creates
+		// $wp_rewrite; get_permalink() then fatals on every request. Page paths are only
+		// resolved once permalinks exist; the policy compiled on init carries them.
+		if ( array() === $postIds || ! ( ( $GLOBALS['wp_rewrite'] ?? null ) instanceof \WP_Rewrite ) ) {
+			return array();
+		}
+
 		$urls = array();
 		foreach ( $postIds as $postId ) {
 			if ( $postId > 0 ) {

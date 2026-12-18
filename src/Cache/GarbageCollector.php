@@ -42,6 +42,12 @@ final class GarbageCollector {
 	 */
 	public const KEEPALIVE_SINCE_OPTION = 'gt_performance_artifact_keepalive_since';
 
+	/** The two-character store directory the last capped pass stopped in. */
+	public const CURSOR_OPTION = 'gt_performance_gc_cursor';
+
+	/** Store directory being read, so a capped pass knows where to resume. */
+	private string $shard = '';
+
 
 	public function __construct(
 		private readonly Logger $logger = new Logger(),
@@ -66,9 +72,14 @@ final class GarbageCollector {
 		$budget     = max( 0, (int) Settings::get( 'cache.entry_budget', self::DEFAULT_ENTRY_BUDGET ) );
 		$now        = time();
 		$survivors  = array();
+		$complete   = true;
 
-		foreach ( $this->entries() as $hash => $metadata ) {
+		// Each pass resumes where the last capped one stopped. Always starting from
+		// the first directory meant entries past the first 4,000 were never expired,
+		// and the budget, counted over the scanned ones only, was never enforced.
+		foreach ( $this->entries( (string) get_option( self::CURSOR_OPTION, '' ) ) as $hash => $metadata ) {
 			if ( $stats['scanned'] >= self::SCAN_LIMIT ) {
+				$complete = false;
 				break;
 			}
 			++$stats['scanned'];
@@ -91,9 +102,16 @@ final class GarbageCollector {
 			$survivors[ $hash ] = (int) ( $metadata['stored_at'] ?? 0 );
 		}
 
+		if ( $complete ) {
+			delete_option( self::CURSOR_OPTION );
+		} else {
+			update_option( self::CURSOR_OPTION, $this->shard, false );
+		}
+
 		// Enforce the ceiling last, so expiry and orphan removal get the chance to
-		// free space before anything still-valid is evicted.
-		if ( $budget > 0 && count( $survivors ) > $budget ) {
+		// free space before anything still-valid is evicted. Only a pass that saw
+		// every entry knows the true count and the oldest.
+		if ( $complete && $budget > 0 && count( $survivors ) > $budget ) {
 			asort( $survivors );
 			foreach ( array_slice( array_keys( $survivors ), 0, count( $survivors ) - $budget ) as $hash ) {
 				$this->store->delete( $hash );
@@ -121,15 +139,35 @@ final class GarbageCollector {
 	 *
 	 * @return \Generator<string, array<string, mixed>>
 	 */
-	private function entries(): \Generator {
+	/**
+	 * Entries directory by directory, starting at $start and wrapping round.
+	 */
+	private function entries( string $start = '' ): \Generator {
 		$root = Paths::pages();
 		if ( ! is_dir( $root ) ) {
 			return;
 		}
 
-		$iterator = new \RecursiveIteratorIterator(
-			new \RecursiveDirectoryIterator( $root, \FilesystemIterator::SKIP_DOTS )
+		$shards = array_values(
+			array_filter(
+				(array) scandir( $root ),
+				static fn ( $name ): bool => is_string( $name ) && 1 === preg_match( '/^[0-9a-f]{2}$/', $name ) && is_dir( $root . '/' . $name ) && ! is_link( $root . '/' . $name )
+			)
 		);
+		sort( $shards );
+		$at = array_search( $start, $shards, true );
+		if ( false !== $at ) {
+			$shards = array_merge( array_slice( $shards, (int) $at ), array_slice( $shards, 0, (int) $at ) );
+		}
+
+		foreach ( $shards as $shard ) {
+			$this->shard = (string) $shard;
+			yield from $this->shardEntries( $root . '/' . $shard );
+		}
+	}
+
+	private function shardEntries( string $directory ): \Generator {
+		$iterator = new \FilesystemIterator( $directory, \FilesystemIterator::SKIP_DOTS );
 
 		foreach ( $iterator as $item ) {
 			if ( ! $item instanceof \SplFileInfo || ! $item->isFile() ) {

@@ -67,6 +67,20 @@ final class DatabaseCleanupTest extends TestCase {
 		self::assertFalse( CleanupRun::active() );
 	}
 
+	public function test_only_week_old_auto_drafts_are_deleted(): void {
+		global $wpdb;
+		$fresh = (int) wp_insert_post( array( 'post_title' => 'Being written', 'post_status' => 'auto-draft' ) );
+		$old   = (int) wp_insert_post( array( 'post_title' => 'Abandoned', 'post_status' => 'auto-draft' ) );
+		$wpdb->update( $wpdb->posts, array( 'post_date_gmt' => gmdate( 'Y-m-d H:i:s', time() - 8 * DAY_IN_SECONDS ) ), array( 'ID' => $old ) );
+		clean_post_cache( $old );
+
+		$slice = ( new Cleaner() )->slice( 'auto_drafts', 100 );
+
+		self::assertSame( 1, $slice['count'] );
+		self::assertNull( get_post( $old ) );
+		self::assertInstanceOf( \WP_Post::class, get_post( $fresh ), 'An auto-draft someone may be writing in now is kept.' );
+	}
+
 	public function test_a_manual_run_goes_ahead_of_warming_but_behind_purges(): void {
 		global $wpdb;
 		$jobs = new JobRepository();

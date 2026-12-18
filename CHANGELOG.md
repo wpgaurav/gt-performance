@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.4.2 - 2026-12-18
+
+Unused CSS removal keeps the styles that Stackless and Unblock scripts need after the page loads.
+
+- Unused CSS removal reads the server HTML, so classes a script adds after load looked unused and their rules were pruned. Stackless Theme Pro's `menus.js` adds `.sp-subnav-toggle` buttons to every menu item with a submenu. With their rules gone, including `.sp-subnav-toggle{display:none}`, gauravtiwari.org showed six empty buttons under the header menu. They widened the navigation, so `theme.js` added `is-nav-collapsed` at 1440px and the desktop mega menus stopped opening.
+- New **Stackless Theme Pro** compatibility entry: keeps `sp-subnav`, `sp-subnav-toggle` and `is-sub-open`.
+- The **Stackless theme** entry now covers every class `theme.js` adds: `is-open`, `is-busy`, `is-dismissed`, `is-nav-collapsed`, `is-header-hidden`, `has-header-on-dark`, `has-header-on-light`, `rail-open`, `rail-collapsed`, and the search result markup (`search-result`, `search-result__*`, `search-results__*`), alongside `js`, `nav-open`, `search-open`, `is-scrolled` and `is-loading`.
+- The **Stackless theme** entry leaves the compiled block stylesheet whole: with Customize > Stackless Theme > Performance > "One stylesheet for each page's blocks" on, each item's block CSS is one file under `/uploads/stackless/blocks/` (`stackless-blocks-compiled`), already limited to the blocks that item uses.
+- New **Unblock** compatibility entry: the CSS Unblock generates for each page (files under `/uploads/unblock/`, inline `unbk-css`, `unbk-late` and `unbk-fonts`) is left whole, and its block script file (`/uploads/unblock/`) is kept out of script delay.
+- Safelists and exclusions are part of the CSS reuse key, so affected pages rebuild on their next visit. The engine is unchanged.
+
+Security and correctness fixes from a full audit:
+
+- **Logged-in pages are never stored.** Capture now refuses any response rendered for a logged-in user (`is_user_logged_in()`), instead of relying only on the bypass cookie names. A custom `LOGGED_IN_COOKIE`, or a bypass list edited without `wordpress_logged_in_`, let a member's page through.
+- **Stylesheets served by PHP are fetched, never read from disk.** The collector read any wp-content URL from disk, so `dynamic-css.php?ver=1` gave the pruner its PHP source, which was then published in the page or a public artifact. Only `.css` files are read from disk now; anything else is fetched over HTTP and must answer `text/css`.
+- **FluentCart pages are read from `fluent_cart_store_settings`.** The adapter read `fluent_cart_settings`, an admin menu slug that holds no pages, so only the default `/cart/`, `/checkout/`, `/account/` and `/receipt/` slugs were protected. Every FluentCart `*_page_id` except the shop is now private, including order review, custom payment, login and registration pages.
+- **Bypass paths match regardless of case and percent-encoding.** `/CHECKOUT/` and `/%63heckout/` render the checkout page and were cacheable.
+- **Only approved comments purge.** A new spam or held comment purged the post, its archives and the home page, and with xCloud or Cloudflare on, made an edge purge call: one anonymous POST could do it.
+- **Automatic xCloud purges are throttled.** xCloud has no per-URL purge, so every URL purge was a blocking whole-site purge. Inside a 60-second window further purges are put off to one scheduled run (`gt_performance_xcloud_purge_deferred`). Purge everything still runs at once.
+- **Warm runs top up to the batch size.** A run queued its next 200 preloads whether or not the last ones had run, which grew the queue to thousands of jobs. Pending `preload_url` jobs now count against the batch.
+- **Unused CSS builds ignore tracking parameters.** `fbclid`, `gclid` and other ignored parameters made each click its own build, job and reuse slot, so a page refilled mostly from ad clicks never got its CSS, and random values queued a build per request.
+- **Stylesheets with `@import` are left whole.** Merged behind other rules, an `@import` is ignored by browsers, so a Google Fonts import or a child theme importing its parent lost that CSS.
+- **YouTube previews:** a `data-src` (lazy loaders, consent tools) is no longer taken for the embed URL, so the thumbnail no longer loads before consent, and iframes written inside `<script>`, `<template>`, `<textarea>` or `<noscript>` are left as text.
+- **Redis object cache:** `flush()` and `flush_group()` delete in batches of 500 and report failure instead of fataling on a timeout, and `incr()`/`decr()` keep the key's remaining TTL, so a rate-limit counter no longer becomes permanent.
+- **Database cleanup:** auto-drafts are deleted only after seven days, as core does; a younger one may be a post someone is writing. On a network, a subsite clears only its own transients and object-cache groups, and the main site's table optimization skips subsite tables.
+- **Uninstall** removes the LiteSpeed purge token and queue, the xCloud Enterprise receipt, the setup state, `_gtperf_*` post meta and pending AI reviews, and honors "Remove all data" set in the settings alone.
+- Upstream error details in wp-admin are kept per administrator.
+- **Boot safety:** commerce page paths are resolved only once `$wp_rewrite` exists. The cache policy is read as early as `plugins_loaded` (the object-cache drop-in republish compiles settings at boot), and `get_permalink()` there fataled every uncached request.
+- **Queue:** a job handed back because a tick ran out of time keeps its place instead of moving a minute out, which reset the age that lets old work overtake new. A cold preload deferred tick after tick now reaches the front.
+- **Garbage collection** resumes each pass in the store directory where the last capped pass stopped (`gt_performance_gc_cursor`). It always started from the first directory, so entries past the first 4,000 were never expired, and the entry budget, counted over scanned entries only, was never enforced. The budget now applies only after a pass has seen every entry.
+- **Reused CSS builds** are keyed to the modification time and size of the local stylesheets the page links, so a stylesheet edited in place under the same URL gets a new build instead of the old one for up to a week.
+- **Redis:** installing the object cache first deletes the keys a previous install left in Redis. While the drop-in was absent, the database changed underneath them, and keys with no expiry were served again, stale options and destroyed session tokens included.
+- **Schema upgrades** also run from cron, so an automatic update that changes the schema is applied within a minute instead of dropping every queued purge and preload until someone opens wp-admin.
+- **Cloudflare:** after a zone-scoped token is created and verified, the Global API Key and email are removed from settings; a token that fails verification is revoked in Cloudflare instead of being left live.
+- **JavaScript minifier** remembers scripts that do not get smaller or cannot be parsed, so they are not re-minified on every uncached render.
+
 ## 1.4.1 - 2026-12-11
 
 The page's main image is no longer lazy-loaded, and the features WordPress 7.2 turns on with no setting of their own get one.

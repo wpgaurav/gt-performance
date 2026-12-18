@@ -476,6 +476,12 @@ if ( ! function_exists( 'is_search' ) ) {
 	}
 }
 
+if ( ! function_exists( 'is_user_logged_in' ) ) {
+	function is_user_logged_in(): bool {
+		return ! empty( $GLOBALS['gtperf_test_logged_in'] );
+	}
+}
+
 if ( ! function_exists( 'content_url' ) ) {
 	function content_url( string $path = '' ): string {
 		return 'https://example.com/wp-content/' . ltrim( $path, '/' );

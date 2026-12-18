@@ -140,7 +140,10 @@ final class Eligibility {
 	 * siblings like `/checkout-summary`.
 	 */
 	private static function pathMatches( string $requestPath, string $bypassPath ): bool {
-		$prefix = rtrim( $bypassPath, '/' );
+		// WordPress resolves /CHECKOUT/ and /%63heckout/ to the checkout page, so a
+		// bypass compared byte for byte let those spellings be cached.
+		$requestPath = strtolower( rawurldecode( $requestPath ) );
+		$prefix      = rtrim( strtolower( rawurldecode( $bypassPath ) ), '/' );
 
 		if ( '' === $prefix ) {
 			// The bypass was configured for the site root only.

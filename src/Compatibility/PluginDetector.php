@@ -211,6 +211,19 @@ final class PluginDetector {
 				'css_stylesheet_exclusions' => array( '/plugins/core-tables/', 'ctb-page-styles' ),
 				'javascript_exclusions'     => array( '/plugins/core-tables/' ),
 			),
+			// From source (includes/assets/class-enqueue.php, includes/fonts/class-enqueue.php):
+			// each page's CSS is generated for that page, as a file under uploads/unblock/ or
+			// inline as unbk-css, unbk-late and unbk-fonts, and block scripts add state
+			// classes after load. Its script is a file under uploads/unblock/ (handle unbk);
+			// script delay never touches inline scripts, so the URL is all it needs.
+			'unblock'           => array(
+				'name'                      => 'Unblock',
+				'files'                     => array( 'unblock/unblock.php' ),
+				'group'                     => 'app',
+				'protection'                => __( 'Leaves the CSS Unblock generates for each page out of unused CSS removal and its block scripts out of delay.', 'gt-performance' ),
+				'css_stylesheet_exclusions' => array( '/uploads/unblock/', 'unbk-' ),
+				'javascript_exclusions'     => array( '/uploads/unblock/' ),
+			),
 			'stackless-edd'     => array(
 				'name'                      => 'Stackless for EDD',
 				'files'                     => array( 'stackless-edd/stackless-edd.php', 'stackless-lite-edd/stackless-lite-edd.php' ),
@@ -227,14 +240,30 @@ final class PluginDetector {
 				'css_stylesheet_exclusions' => array( '/plugins/stackless/', '/plugins/stackless-lite/' ),
 				'javascript_exclusions'     => array( '/plugins/stackless/', '/plugins/stackless-lite/' ),
 			),
-			// From source (theme.js): the menu, search and header states it toggles.
+			// From source (theme.js): the menu, search, header and rail states it toggles,
+			// and the search result markup it builds. From inc/blocks/compiled-css.php: with
+			// Customize > Stackless Theme > Performance > "One stylesheet for each page's
+			// blocks" on, each item's block CSS is one file in uploads/stackless/blocks,
+			// linked as stackless-blocks-compiled. It is already cut to the blocks the item
+			// uses, so it is left whole.
 			'stackless-theme'   => array(
-				'name'         => 'Stackless theme',
-				'files'        => array(),
-				'themes'       => array( 'stackless-theme' ),
+				'name'                      => 'Stackless theme',
+				'files'                     => array(),
+				'themes'                    => array( 'stackless-theme' ),
+				'group'                     => 'app',
+				'protection'                => __( 'Keeps the mobile menu, collapsed navigation, search panel, scrolled header and loading states out of unused CSS removal, and leaves each page\'s compiled block stylesheet whole.', 'gt-performance' ),
+				'css_stylesheet_exclusions' => array( '/uploads/stackless/blocks/' ),
+				'css_safelist'              => array( '/\.(js|nav-open|search-open|is-scrolled|is-loading|is-open|is-busy|is-dismissed|is-nav-collapsed|is-header-hidden|has-header-on-dark|has-header-on-light|rail-open|rail-collapsed|search-result(?:s?__[\w-]+)?)(?![\w-])/' ),
+			),
+			// From source (modules/menus/assets/menus.js): it adds the submenu toggle
+			// buttons after load, so their rules, including the one that hides them on
+			// desktop, never appear in the server HTML.
+			'stackless-theme-pro' => array(
+				'name'         => 'Stackless Theme Pro',
+				'files'        => array( 'stackless-theme-pro/stackless-theme-pro.php' ),
 				'group'        => 'app',
-				'protection'   => __( 'Keeps the mobile menu, search panel, scrolled header and loading states out of unused CSS removal.', 'gt-performance' ),
-				'css_safelist' => array( '/\.(js|nav-open|search-open|is-scrolled|is-loading)(?![\w-])/' ),
+				'protection'   => __( 'Keeps the submenu toggles and their open states out of unused CSS removal.', 'gt-performance' ),
+				'css_safelist' => array( '/\.(sp-subnav|sp-subnav-toggle|is-sub-open)(?![\w-])/' ),
 			),
 		);
 	}

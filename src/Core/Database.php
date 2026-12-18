@@ -18,7 +18,11 @@ final class Database {
 			return;
 		}
 
-		if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		// Cron too: the queue runner fires every minute, so a background update that
+		// changes the schema is installed within a minute instead of waiting for an
+		// administrator to open wp-admin while every enqueue (purges, preloads) is
+		// dropped. Visitor requests still never run DDL.
+		if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() ) {
 			self::install();
 		}
 	}

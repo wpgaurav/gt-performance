@@ -46,6 +46,16 @@ final class PageOptionsTest extends TestCase {
 		self::assertSame( self::PAGE, $this->capture() );
 	}
 
+	public function test_a_logged_in_page_is_never_stored_whatever_its_cookie_name(): void {
+		// A custom LOGGED_IN_COOKIE matches no bypass cookie, so the request reaches capture.
+		$GLOBALS['gtperf_test_logged_in'] = true;
+		try {
+			self::assertSame( self::PAGE, $this->capture(), 'A member\'s page is served as rendered and never stored.' );
+		} finally {
+			unset( $GLOBALS['gtperf_test_logged_in'] );
+		}
+	}
+
 	public function test_explain_reports_the_page_option(): void {
 		$GLOBALS['gtperf_test_url_posts']['https://example.com/pricing/'] = 7;
 		$inspector = new CacheInspector();

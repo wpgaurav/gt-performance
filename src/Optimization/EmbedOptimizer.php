@@ -76,11 +76,41 @@ final class EmbedOptimizer {
 	private function replaceYoutube( string $html ): string {
 		$replaced = 0;
 
+		// An iframe written inside a script string, a <template>, a <textarea> or a
+		// <noscript> fallback is text, not an embed: swapping a double-quoted <div> in
+		// there broke the script. Only markup outside those elements is rewritten.
+		$parts = preg_split( '#(<(script|template|textarea|noscript)\b.*?</\2\s*>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $parts ) ) {
+			return $html;
+		}
+		$out = '';
+		for ( $i = 0, $n = count( $parts ); $i < $n; ++$i ) {
+			if ( 1 === $i % 3 ) {
+				// The captured element, kept as it is; the next part is its tag name.
+				$out .= $parts[ $i ];
+				++$i;
+				continue;
+			}
+			$out .= $this->replaceYoutubeIn( $parts[ $i ], $replaced );
+		}
+
+		if ( 0 === $replaced ) {
+			return $html;
+		}
+
+		$out = $this->injectBeforeLast( $out, '</head>', BufferedAssets::style( 'youtube', self::STYLES ) );
+
+		return $this->injectBeforeLast( $out, '</body>', $this->playerScript() );
+	}
+
+	private function replaceYoutubeIn( string $html, int &$replaced ): string {
 		$out = preg_replace_callback(
 			'#<iframe\b([^>]*)>(?:\s*</iframe\s*>)?#i',
 			function ( array $matches ) use ( &$replaced ): string {
 				$attributes = $matches[1];
-				if ( ! preg_match( '#\bsrc\s*=\s*(["\'])(.*?)\1#is', $attributes, $src ) ) {
+				// (?<![\w-]): `src` only, never the `data-src` a lazy loader or a consent
+				// tool keeps the real URL in until the visitor agrees.
+				if ( ! preg_match( '#(?<![\w-])src\s*=\s*(["\'])(.*?)\1#is', $attributes, $src ) ) {
 					return $matches[0];
 				}
 
@@ -96,7 +126,7 @@ final class EmbedOptimizer {
 					return $matches[0];
 				}
 
-				$title = preg_match( '#\btitle\s*=\s*(["\'])(.*?)\1#is', $attributes, $t ) ? $t[2] : '';
+				$title = preg_match( '#(?<![\w-])title\s*=\s*(["\'])(.*?)\1#is', $attributes, $t ) ? $t[2] : '';
 				$label = '' !== $title
 					? sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'gt-performance' ), html_entity_decode( $title, ENT_QUOTES | ENT_HTML5 ) )
 					: __( 'Play YouTube video', 'gt-performance' );
@@ -121,13 +151,7 @@ final class EmbedOptimizer {
 			$html
 		);
 
-		if ( ! is_string( $out ) || 0 === $replaced ) {
-			return $html;
-		}
-
-		$out = $this->injectBeforeLast( $out, '</head>', BufferedAssets::style( 'youtube', self::STYLES ) );
-
-		return $this->injectBeforeLast( $out, '</body>', $this->playerScript() );
+		return is_string( $out ) ? $out : $html;
 	}
 
 	private function playerScript(): string {
