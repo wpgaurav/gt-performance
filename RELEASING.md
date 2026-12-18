@@ -13,6 +13,7 @@ Before tagging, update every version surface:
 - the default version in `bin/build-package.sh`
 - `GTPERF_VERSION` in `tests/phpstan-bootstrap.php`
 - a dated top section in `CHANGELOG.md`
+- the `readme.txt` Changelog under 5,000 characters: add the new release at the top and drop the oldest entry above `= Earlier versions =`, which links to `CHANGELOG.md` (WordPress.org truncates longer sections; `ReadmeLimitsTest` enforces it)
 
 Bump `UnusedCssOptimizer::ENGINE` only when the release can build different CSS for the same page: the pruner, the collector, or the markup a build places changed. The plugin version is no longer part of the CSS reuse key, so a release that leaves the engine alone keeps every page's build, and one that changes it without a bump keeps serving the old builds for up to a week or until Regenerate all.
 
